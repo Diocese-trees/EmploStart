@@ -25,10 +25,38 @@ All notable changes to EmploStart are recorded here. The format follows
   `color-mix(--teal-deep, --navy)`, with flat `--teal-deep` as the fallback, so
   the label stays above 5:1.
 
+### Fixed (dark mode contrast)
+
+Three dark-mode contrast failures that a light-only look never shows:
+
+- The inactive module tabs were navy text on a navy ground (1.04:1) — in dark
+  mode tabs 02–06 were effectively blank rectangles. They now use the soft ink
+  on a defined surface with a visible border; the active tab keeps its solid
+  navy chip and white label.
+- The "Path A / B / C" kickers and the prompt-card codes (`.library-card-top`)
+  used deep teal on the midnight surface (~3.1–3.2:1). They step up to the brand
+  aqua (`--d-accent`). Light mode is unchanged.
+
+### Polish and motion
+
+- Moving between steps now moves focus to that view's `h1` (given `tabindex="-1"`
+  on demand), so keyboard and screen-reader users land inside the new content
+  instead of at the top of the page. The initial load does not steal focus.
+- Programmatic scrolling (view changes, opening a path, jumping to the vault)
+  now respects `prefers-reduced-motion`: smooth when motion is welcome, instant
+  otherwise, instead of always animating.
+- The prompt search shows a plain-language empty state ("No prompt matches “x”.
+  Try a broader word like interview, salary or LinkedIn.") instead of a silent
+  blank list.
+- Copying a prompt announces "Prompt copied to your clipboard." through a single
+  polite, visually hidden status region, so the confirmation is not carried by
+  the button label alone.
+
 ### Verified
 
-- axe-core: zero violations across all four views and the dialogs, coach, open
-  paths and prompt workbench, in light and dark, at desktop and mobile widths.
+- axe-core: zero violations across all four views, in light and dark, at desktop
+  and mobile widths (4 views × 2 themes × 2 viewports). The three dark contrast
+  fixes above are the change that closed the previously uncaught gaps.
 - `npm test`: 51 passing. `generate-prompt-mirrors.mjs --check`: 14 files in
-  sync. No console errors.
+  sync. No console errors in any theme or width.
 - Copy, data, engines, routing and the Non-AI offline default are unchanged.
