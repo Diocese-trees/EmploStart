@@ -169,6 +169,22 @@ html[data-theme="dark"] .persona-title,
 html[data-theme="dark"] .library-card-title,
 html[data-theme="dark"] .dashboard-card h3 { color: #f2f7fd; }
 
+/* Teal-deep reads as a low-contrast smudge on the midnight surfaces, so the
+   small accent labels that use it in light mode step up to the brand aqua. */
+html[data-theme="dark"] .path-kicker { color: var(--d-accent) !important; }
+html[data-theme="dark"] .library-card-top { color: var(--d-accent); }
+
+/* Inactive module tabs were navy text on a navy ground — effectively invisible
+   in dark. Give them the soft ink and a defined surface; the active tab keeps
+   its solid navy chip with white text. */
+html[data-theme="dark"] .module-tab {
+  background: var(--d-surface);
+  border-color: var(--d-line);
+  color: var(--d-ink-soft);
+}
+html[data-theme="dark"] .module-tab:hover { background: var(--d-surface-2); color: var(--d-ink); }
+html[data-theme="dark"] .module-tab.is-active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+
 /* ---------------------------------------------------------------- forms */
 
 html[data-theme="dark"] input,
