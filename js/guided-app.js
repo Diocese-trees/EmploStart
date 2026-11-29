@@ -60,6 +60,21 @@
         return node;
     }
 
+    // Honour the OS "reduce motion" setting for our own programmatic scrolling.
+    function reducedMotion() {
+        return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    // Move focus to a view's single h1 so screen-reader and keyboard users land
+    // inside the content they just navigated to, not back at the page top.
+    function focusViewHeading(host) {
+        if (!host) { return; }
+        var heading = host.querySelector('h1');
+        if (!heading) { return; }
+        if (!heading.hasAttribute('tabindex')) { heading.setAttribute('tabindex', '-1'); }
+        heading.focus({ preventScroll: true });
+    }
+
     function read() {
         return vaultLib() ? vaultLib().read() : null;
     }
@@ -72,7 +87,7 @@
 
     // ---------------------------------------------------------------- views
 
-    function showView(name) {
+    function showView(name, moveFocus) {
         var target = name === 'challenge' ? 'challenge' : name;
         if (!document.getElementById('view-' + target)) { target = 'start'; }
         ['start', 'profile', 'challenge', 'tools'].forEach(function (key) {
@@ -84,7 +99,8 @@
             if (on) { button.setAttribute('aria-current', 'step'); }
             else { button.removeAttribute('aria-current'); }
         });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+        if (moveFocus !== false) { focusViewHeading(document.getElementById('view-' + target)); }
         if (target === 'tools') { refreshDash(); }
     }
 
@@ -98,7 +114,7 @@
             var who = document.getElementById('story-who');
             if (who) { who.focus(); }
         } else {
-            body.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            body.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
         }
     }
 
@@ -121,7 +137,7 @@
         if (target === 'vault') {
             showView('profile');
             var vault = document.querySelector('.vault');
-            if (vault) { vault.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            if (vault) { vault.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
             return;
         }
         if (target === 'library') {
@@ -656,7 +672,7 @@
         restoreStory();
         if (els.questions && window.EmploStartIntake) { renderQuiz(); }
         refreshDash();
-        showView('start');
+        showView('start', false);
     }
 
     window.EmploStartApp = {

@@ -313,11 +313,12 @@
         if (!promptList) { return; }
         var q = (promptSearch.value || '').toLowerCase().trim();
         promptList.textContent = '';
-        prompts.filter(function (p) {
+        var shown = prompts.filter(function (p) {
             if (!q) { return true; }
             var hay = [p.text, p.category, p.title, p.use].join(' ').toLowerCase();
             return hay.indexOf(q) >= 0;
-        }).forEach(function (p) {
+        });
+        shown.forEach(function (p) {
             var copy = el('button', { class: 'btn btn--ghost btn--sm', type: 'button', text: 'Copy prompt' });
             copy.addEventListener('click', function () {
                 copyText(p.text, copy);
@@ -329,11 +330,23 @@
                 copy
             ]));
         });
+        if (!shown.length) {
+            promptList.appendChild(el('li', { class: 'library-empty' },
+                [q ? 'No prompt matches “' + q + '”. Try a broader word like interview, salary or LinkedIn.' : 'No prompts are available right now. The rest of the page still works.']));
+        }
+    }
+
+    // A single polite live region announces transient confirmations (copied,
+    // saved) that would otherwise only change text the user has to notice.
+    function announce(message) {
+        var status = document.getElementById('a11y-status');
+        if (status) { status.textContent = message; }
     }
 
     function copyText(text, button) {
         var done = function () {
             button.textContent = 'Copied';
+            announce('Prompt copied to your clipboard.');
             window.setTimeout(function () { button.textContent = 'Copy prompt'; }, 1500);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
