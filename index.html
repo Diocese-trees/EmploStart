@@ -66,6 +66,7 @@
 
   <section class="view" id="view-profile" data-view="profile" hidden>
     <div class="view-head">
+      <h1 class="sr-only">Your profile</h1>
       <p class="kicker">Step 2</p>
       <h2>Three ways in. Pick one, not all three.</h2>
       <p class="lede">Every path writes to the same private vault, and a hand-typed value always wins over a parsed one.</p>
@@ -179,6 +180,7 @@
 
   <section class="view" id="view-tools" data-view="tools" hidden>
     <div class="view-head">
+      <h1 class="sr-only">Tools and prompts</h1>
       <p class="kicker">Step 3</p>
       <h2>Your action hub</h2>
       <p class="lede">One clear next step first. The six tools and the 14-prompt library sit behind it, not in front of you.</p>
@@ -225,14 +227,14 @@
       <span class="panel-hint" id="engine-bridge-note" aria-live="polite">Forms fill from your vault. Sync is off by default.</span>
     </section>
 
-    <nav class="module-nav" aria-label="Career modules">
-      <button type="button" class="module-tab is-active" id="tab-pivot" data-panel="pivot" aria-selected="true">01 · Pivot Planner</button>
-      <button type="button" class="module-tab" id="tab-reimagine" data-panel="reimagine" aria-selected="false">02 · Reimagine Lab</button>
-      <button type="button" class="module-tab" id="tab-market" data-panel="market" aria-selected="false">03 · Market &amp; Fair Wage</button>
-      <button type="button" class="module-tab" id="tab-ats" data-panel="ats" aria-selected="false">04 · ATS Analyzer</button>
-      <button type="button" class="module-tab" id="tab-interview" data-panel="interview" aria-selected="false">05 · Interview Prep</button>
-      <button type="button" class="module-tab" id="tab-profile" data-panel="profile" aria-selected="false">06 · Profile Builder</button>
-    </nav>
+    <div class="module-nav" role="tablist" aria-label="Career modules">
+      <button type="button" class="module-tab is-active" id="tab-pivot" role="tab" data-panel="pivot" aria-selected="true" aria-controls="panel-pivot" tabindex="0">01 · Pivot Planner</button>
+      <button type="button" class="module-tab" id="tab-reimagine" role="tab" data-panel="reimagine" aria-selected="false" aria-controls="panel-reimagine" tabindex="-1">02 · Reimagine Lab</button>
+      <button type="button" class="module-tab" id="tab-market" role="tab" data-panel="market" aria-selected="false" aria-controls="panel-market" tabindex="-1">03 · Market &amp; Fair Wage</button>
+      <button type="button" class="module-tab" id="tab-ats" role="tab" data-panel="ats" aria-selected="false" aria-controls="panel-ats" tabindex="-1">04 · ATS Analyzer</button>
+      <button type="button" class="module-tab" id="tab-interview" role="tab" data-panel="interview" aria-selected="false" aria-controls="panel-interview" tabindex="-1">05 · Interview Prep</button>
+      <button type="button" class="module-tab" id="tab-profile" role="tab" data-panel="profile" aria-selected="false" aria-controls="panel-profile" tabindex="-1">06 · Profile Builder</button>
+    </div>
 
     <section class="panel" id="panel-pivot" role="tabpanel" aria-labelledby="tab-pivot">
       <h2>Career Pivot Planner</h2>
@@ -371,6 +373,7 @@
 
   <section class="view" id="view-challenge" data-view="challenge" hidden>
     <div class="view-head">
+      <h1 class="sr-only">30-day challenge</h1>
       <p class="kicker">Step 4</p>
       <h2>The 30-day mindset &amp; profile challenge</h2>
       <p class="lede" id="challenge-intro">One small, honest action a day for four weeks. Every day saves to this browser, links to one tool or prompt, and changes its tip with your persona.</p>
@@ -391,7 +394,7 @@
       <p class="panel-hint">No salaries, percentiles or scraped data. Pay exercises ask you to collect real local evidence and say plainly when a number is unknown.</p>
     </div>
 
-    <div class="challenge-grid" id="challenge-grid" role="list" aria-label="30 challenge days"></div>
+    <div class="challenge-grid" id="challenge-grid" role="group" aria-label="30 challenge days"></div>
 
     <div class="card challenge-day" id="challenge-day" aria-labelledby="challenge-day-title">
       <p class="kicker" id="challenge-day-week">Week 1</p>

@@ -100,6 +100,7 @@
             var on = tab.getAttribute('data-panel') === name;
             tab.classList.toggle('is-active', on);
             tab.setAttribute('aria-selected', on ? 'true' : 'false');
+            tab.tabIndex = on ? 0 : -1;
             var panel = document.getElementById('panel-' + tab.getAttribute('data-panel'));
             if (panel) { panel.hidden = !on; }
         });
