@@ -71,7 +71,13 @@ img { max-width: 100%; height: auto; }
 }
 .btn[disabled] { opacity: .55; cursor: not-allowed; }
 .btn--teal { background: var(--teal-deep); color: #fff; }
-.btn--teal:hover:not([disabled]) { background: var(--teal); }
+/* Hover darkens (never lightens): white on --teal is only ~3.9:1 and fails
+   AA at this text size. teal-deep keeps ~5.5:1; the mix is a deeper shade of
+   the same hue, with the flat teal-deep as the no-color-mix fallback. */
+.btn--teal:hover:not([disabled]) {
+  background: var(--teal-deep);
+  background: color-mix(in srgb, var(--teal-deep) 88%, var(--navy));
+}
 .btn--ghost { background: transparent; color: var(--navy); border-color: var(--line-strong); }
 .btn--ghost:hover:not([disabled]) { background: var(--ice); }
 .btn--sm { min-height: 44px; padding: .4rem .7rem; font-size: .8rem; }
