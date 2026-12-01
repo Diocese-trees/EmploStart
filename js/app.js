@@ -319,7 +319,7 @@
             return hay.indexOf(q) >= 0;
         });
         shown.forEach(function (p) {
-            var copy = el('button', { class: 'btn btn--ghost btn--sm', type: 'button', text: 'Copy prompt' });
+            var copy = el('button', { class: 'btn btn--ghost btn--sm', type: 'button', text: 'Copy the letter' });
             copy.addEventListener('click', function () {
                 copyText(p.text, copy);
             });
@@ -332,7 +332,7 @@
         });
         if (!shown.length) {
             promptList.appendChild(el('li', { class: 'library-empty' },
-                [q ? 'No prompt matches “' + q + '”. Try a broader word like interview, salary or LinkedIn.' : 'No prompts are available right now. The rest of the page still works.']));
+                [q ? 'No letter matches “' + q + '”. Try a broader word like interview, salary or LinkedIn.' : 'No letters are available right now. The rest of the page still works.']));
         }
     }
 
@@ -347,7 +347,7 @@
         var done = function () {
             button.textContent = 'Copied';
             announce('Prompt copied to your clipboard.');
-            window.setTimeout(function () { button.textContent = 'Copy prompt'; }, 1500);
+            window.setTimeout(function () { button.textContent = 'Copy the letter'; }, 1500);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
@@ -373,7 +373,7 @@
             prompts = data.prompts || [];
             renderPrompts();
         }).catch(function () {
-            promptList.appendChild(el('li', { text: 'Prompts could not load. Everything else still works.' }));
+            promptList.appendChild(el('li', { text: 'Letters could not load. Everything else still works.' }));
         });
         promptSearch.addEventListener('input', renderPrompts);
     }

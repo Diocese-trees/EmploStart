@@ -4,6 +4,24 @@ All notable changes to EmploStart are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project uses
 `MAJOR.MINOR.PATCH` in `package.json`.
 
+## [Unreleased] — 2026-12-01
+
+### Changed
+
+- Repositioned the app as a method, not a toolbox. EmploStart is the free
+  mindset and method for avoiding structural unemployment, aimed at one of four
+  routes: a job, a client, a new skill or a venture of your own.
+- Landing hero now defines structural unemployment and names the four routes;
+  meta title and description follow.
+- Step 3 is "Modules & 14 letters". The six modules carry the method and the 14
+  prompts are described, labelled and announced as letters: they ask for
+  evidence and end with a written next step. Buttons, placeholders, empty
+  states, the AI guide, status dialog, footer, coach actions and challenge copy
+  all use the same vocabulary.
+- Internal identifiers are unchanged (`data-view="tools"`, `prompt:*` routes,
+  `data/prompt-library.json`, `api/prompts/*.txt`), so links, tests and API
+  consumers keep working.
+
 ## [Unreleased] — 2026-11-29
 
 ### Accessibility

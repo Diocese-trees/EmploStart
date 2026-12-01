@@ -43,7 +43,7 @@
             short: 'New to AI',
             tone: 'Plain language, one step at a time, zero jargon.',
             tip: 'AI is a thinking partner, not a ghostwriter. Learn fill, copy, paste, then read and edit.',
-            firstStep: 'Open the 30-second AI guide and try one prompt on your own words.'
+            firstStep: 'Open the 30-second AI guide and try one letter on your own words.'
         }
     ];
 

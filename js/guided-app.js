@@ -49,7 +49,7 @@
         market_clarity: { label: 'Check market readiness', target: 'tool:market' },
         ats_readiness: { label: 'Run the ATS check', target: 'tool:ats' },
         interview_readiness: { label: 'Practise interview answers', target: 'tool:interview' },
-        negotiation: { label: 'Run the offer prompt P12', target: 'prompt:P12' },
+        negotiation: { label: 'Run the offer letter P12', target: 'prompt:P12' },
         pivot_readiness: { label: 'Build a pivot plan', target: 'tool:pivot' }
     };
 
@@ -436,7 +436,7 @@
         host.appendChild(chips);
         var tools = result.recommended.tools.map(function (tool) { return tool.name; }).join(' and ');
         var prompts = result.recommended.prompts.join(' and ');
-        host.appendChild(el('p', 'panel-hint', 'Start with ' + (tools || 'one tool') + '. The prompts that fit today: ' + (prompts || 'P01') + '.'));
+        host.appendChild(el('p', 'panel-hint', 'Start with ' + (tools || 'one module') + '. The letters that fit today: ' + (prompts || 'P01') + '.'));
         if (result.frictions.length) {
             host.appendChild(el('p', 'panel-hint', 'Named honestly: ' + result.frictions.map(function (f) { return f.label; }).join('; ') + '.'));
         }

@@ -89,7 +89,7 @@
             return stageOk && (!query || hay.indexOf(query) !== -1);
         });
         if (!shown.length) {
-            host.appendChild(el('li', 'library-empty', 'No prompt matches that filter yet.'));
+            host.appendChild(el('li', 'library-empty', 'No letter matches that filter yet.'));
             return;
         }
         shown.forEach(function (p) {
@@ -188,7 +188,7 @@
             host.appendChild(label);
         });
         if (!fields.length) {
-            host.appendChild(el('p', 'panel-hint', 'Every field this prompt needs is already in the vault.'));
+            host.appendChild(el('p', 'panel-hint', 'Every field this letter needs is already in the vault.'));
         }
         if (Object.keys(state.answers).length) {
             var sync = el('label', 'workbench-sync');
@@ -198,7 +198,7 @@
             box.addEventListener('change', function () { sync.dataset.on = box.checked ? '1' : '0'; });
             sync.dataset.on = '1';
             sync.appendChild(box);
-            sync.appendChild(el('span', null, 'Sync these answers back to the vault when I leave this prompt'));
+            sync.appendChild(el('span', null, 'Sync these answers back to the vault when I leave this letter'));
             host.appendChild(sync);
         }
     }
@@ -319,7 +319,7 @@
 
     function runAI() {
         if (!window.EmploStartAI || !window.EmploStartAI.available()) {
-            els.note.textContent = 'AI mode is not configured on this deployment. Copy the prompt into your own AI tool instead.';
+            els.note.textContent = 'AI mode is not configured on this deployment. Copy the letter into your own AI tool instead.';
             return;
         }
         if (!window.EmploStartAI.consentGiven()) {
@@ -330,7 +330,7 @@
         if (!result) { return; }
         els.note.textContent = 'Sending…';
         window.EmploStartAI.ask({ prompt: result.text }).then(function (reply) {
-            if (!reply.ok) { els.note.textContent = 'AI request failed (' + reply.reason + '). The local prompt still works.'; return; }
+            if (!reply.ok) { els.note.textContent = 'AI request failed (' + reply.reason + '). The local letter still works.'; return; }
             var body = reply.data && (reply.data.text || reply.data.output || reply.data.reply);
             els.note.textContent = body ? String(body).slice(0, 1200) : 'Reply received.';
         });

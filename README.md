@@ -1,9 +1,11 @@
 # EmploStart
 
-A standalone, permanently free career utility by Emplowise. Six career tools, a
-14-prompt employability library, a 30-day challenge, and one private candidate
-vault. No account, no cost. Everything runs in your browser by default; AI is
-optional and only with explicit consent.
+A standalone, permanently free career method by Emplowise. Not a toolbox, not a
+PDF and not a prompt pack: a mindset for avoiding structural unemployment, aimed
+at one of four routes, a job, a client, a new skill or a venture of your own.
+Six modules, the 14 letters of the EMPLOWISE x START library, a 30-day challenge
+and one private candidate vault. No account, no cost. Everything runs in your
+browser by default; AI is optional and only with explicit consent.
 
 The app is self-guided rather than form-first: pick a persona, then choose one
 of three ways in — drop what you already have, answer a 12-question check, or
@@ -30,8 +32,8 @@ size.
 | Path | What the person does | What happens |
 | --- | --- | --- |
 | A · Drop your data | Pastes a CV, LinkedIn text, or four quick bullets | Editable preview, then merge into the vault with parsed-source precedence |
-| B · Guided check | Twelve one-at-a-time questions, with plain-English notes | Scores the seven readiness bands and recommends tools, prompts and a challenge day |
-| C · 300-word story | Writes up to three short prompts with a live word meter | A deterministic local extractor pulls skills, tools, frictions and direction, then recommends a tool and prompt |
+| B · Guided check | Twelve one-at-a-time questions, with plain-English notes | Scores the seven readiness bands and recommends modules, letters and a challenge day |
+| C · 300-word story | Writes three short answers with a live word meter | A deterministic local extractor pulls skills, tools, frictions and direction, then recommends a module and a letter |
 
 The five personas (stuck or disgruntled employee, student or fresh graduate,
 startup founder, woman returning or advancing, new to AI/LinkedIn/branding) only
@@ -46,7 +48,7 @@ starting point a person actually has:
 
 | Lane | Input | What happens |
 | --- | --- | --- |
-| 1 Diagnostic | 12 questions, 2-3 minutes | Scores seven readiness dimensions into Foundation / Developing / Competitive / Evidence-Backed and recommends three prompts |
+| 1 Diagnostic | 12 questions, 2-3 minutes | Scores seven readiness dimensions into Foundation / Developing / Competitive / Evidence-Backed and recommends three letters |
 | 2 LinkedIn | Profile URL plus pasted text | Validates the URL, reads only the pasted text, then asks the missing questions. Never opens or scrapes LinkedIn |
 | 3 CV | `.docx`, `.txt`, `.md`, or repaired PDF paste | Extracts sections, links and quantified lines, shows an editable preview, then asks delta questions |
 
@@ -65,7 +67,7 @@ checkbox that stays off unless the person turns it on.
 `data/challenge-30.json` is the plan: 30 unique days across four weeks — mindset
 and evidence, proof and CV/ATS, LinkedIn and AI, then applications, interviews
 and fair pay. Each day has a task and a tip for each of the five personas, plus
-one deep link into a tool or prompt.
+one deep link into a module or letter.
 
 `js/challenge-30.js` renders the 30-day grid, week filters, completion state,
 best streak and per-day notes. Completion and notes live in
@@ -78,13 +80,14 @@ collect local evidence and to say plainly when a number is unknown.
 
 ## The EMPLOWISE x START library
 
-14 prompts, 14 letters, one per pillar: EMPLOWISE (P01-P09) gets a candidate
-shortlisted and into the interview; START (P10-P14) covers interviews, fair
-offers, reskilling ROI, and pivots or ventures. Each prompt ships in two
-variants: a compact XML reasoning template and a step-by-step standard template.
+14 letters, one per pillar: EMPLOWISE (P01-P09) gets a candidate shortlisted
+and into the interview; START (P10-P14) covers interviews, fair offers,
+reskilling ROI, and pivots or ventures. Each letter asks for evidence and ends
+with a written next step, and ships in two variants: a compact XML reasoning
+template and a step-by-step standard template.
 
 - `data/prompt-library.json` is the source of truth. `js/prompt-library.js`
-  renders the browser, `js/prompt-compiler.js` compiles one prompt from the
+  renders the browser, `js/prompt-compiler.js` compiles one letter from the
   vault.
 - `api/prompts/P01.txt` ... `P14.txt` are generated mirrors for API consumers:
   `node tools/generate-prompt-mirrors.mjs` writes them, `--check` fails on drift.
@@ -119,7 +122,7 @@ Open http://localhost:8080. No build step and no dependencies.
 ## Structure
 
 ```
-index.html                 shell, guided paths, challenge, modules, prompt library
+index.html                 shell, guided paths, challenge, modules, letter library
 css/tokens.css             synced from Emplowise-Docs (canonical brand tokens)
 css/fonts.css              self-hosted Montserrat and Plus Jakarta Sans
 css/theme.css              Midnight Navy dark-mode token re-pointing
@@ -136,16 +139,16 @@ js/docx-extract.js         zero-dependency .docx text extraction
 js/intake-engine.js        diagnostic scoring, CV and LinkedIn parsing
 js/intake-ui.js            three intake lanes and the vault panel
 js/prompt-compiler.js      whitelisted projection, escaping, size caps
-js/prompt-library.js       14-pillar browser and prompt workbench
+js/prompt-library.js       14-pillar browser and letter workbench
 js/engine-bridge.js        vault-to-engine prefill and opt-in write-back
 js/ai.js                   opt-in AI adapter with consent and fallback
 js/app.js                  tabs, forms, rendering, toolkit prompts
-data/prompt-library.json   the 14 prompts, canonical source
+data/prompt-library.json   the 14 letters, canonical source
 data/coach-knowledge.json  plain-English coach topics and safe action routes
 data/challenge-30.json     the 30-day plan, persona tips and deep links
 assets/fonts, assets/img   self-hosted brand kit fonts and official logos
 data/toolkit.json          roles, levels and short utility prompts
-api/prompts/*.txt          generated plain-text mirrors of the 14 prompts
+api/prompts/*.txt          generated plain-text mirrors of the 14 letters
 api/cloudflare-worker.js   optional AI proxy
 tools/                     prompt-mirror generator
 tests/                     node:test suites
