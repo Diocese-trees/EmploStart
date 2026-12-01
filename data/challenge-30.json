@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "The 30-Day Mindset & Profile Challenge",
-  "intro": "One small, honest action a day for four weeks. Built for people who are tired of forms, not for people who love productivity apps. Every day saves to your local vault, links to one tool or prompt, and adapts its tip to your persona.",
+  "intro": "One small, honest action a day for four weeks. Built for people who are tired of forms, not for people who love productivity apps. Every day saves to your local vault, links to one module or letter, and adapts its tip to your persona.",
   "note": "No salaries, percentiles or scraped data. Pay exercises ask you to collect real local evidence and say plainly when a number is unknown.",
   "weeks": [
     {
@@ -377,7 +377,7 @@
       "week": 3,
       "title": "Ask AI one useful question",
       "summary": "Use AI as a thinking helper, not an answer machine.",
-      "task": "Open the 30-second AI guide, then use one prompt with your real details. Check every claim before you reuse it.",
+      "task": "Open the 30-second AI guide, then use one letter with your real details. Check every claim before you reuse it.",
       "tip": "Generic input gives generic output. Your details do the work.",
       "persona_tips": {
         "stuck_employee": "Ask it to stress-test the decision before you resign.",

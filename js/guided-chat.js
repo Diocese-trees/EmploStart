@@ -57,7 +57,7 @@
     function answer(message, context, knowledgeData) {
         var data = knowledgeData || knowledge;
         if (!data) {
-            return { id: 'offline', title: 'Local coach', reply: 'The coach notes could not load. The tools and prompts still work offline.', actions: [] };
+            return { id: 'offline', title: 'Local coach', reply: 'The coach notes could not load. The modules and letters still work offline.', actions: [] };
         }
         var persona = context && context.persona;
         var text = String(message || '').trim();
