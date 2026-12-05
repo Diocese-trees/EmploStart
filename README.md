@@ -115,9 +115,13 @@ template and a step-by-step standard template.
 npm run serve      # python3 -m http.server 8080
 npm test           # engine, intake, vault, library, guided-app and challenge suites
 npm run mirrors    # regenerate api/prompts/P01-P14 from the JSON
+npm run shots      # Playwright captures of both landing pages, 1440x900
 ```
 
-Open http://localhost:8080. No build step and no dependencies.
+Open http://localhost:8080. No build step and no runtime dependencies.
+`npm run shots` is the only task that needs an install (`npm install` pulls
+Playwright as a dev dependency); it writes `screenshots/{repo}/{slug}.png`,
+which is git-ignored.
 
 ## Structure
 
@@ -151,6 +155,7 @@ data/toolkit.json          roles, levels and short utility prompts
 api/prompts/*.txt          generated plain-text mirrors of the 14 letters
 api/cloudflare-worker.js   optional AI proxy
 tools/                     prompt-mirror generator
+scripts/capture-pages.mjs  Playwright screenshot extractor (npm run shots)
 tests/                     node:test suites
 ```
 
