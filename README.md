@@ -173,14 +173,14 @@ tests/                     node:test suites
 
 ### EmploStart identity
 
-The app carries its own lockup in the Emplowise Brand Kit language: the
-Emplowise layered "E" mark — traced to vector from the official raster, since
-the brand kit ships no SVG — followed by EMPLOSTART in the Emplowise wordmark
-cut (Montserrat ExtraBold, optically condensed and tightly tracked). This is
-the one sanctioned recolour of the mark: Deep Teal `#0F766E` on light surfaces
-and Aqua `#5EEAD4` on navy, so EmploStart reads as the Emplowise product family
-while its own accent carries the sub-brand. The wordmark itself stays
-monochrome, Navy on light and White on navy, exactly like Emplowise.
+The app carries the Emplowise icon: the interlocking "E" monogram, two Navy
+`#081B3E` plates split by a green wedge, followed by EMPLOSTART in the
+Emplowise wordmark cut (Montserrat ExtraBold, optically condensed and tightly
+tracked). The icon is used unchanged from the parent brand, so the product
+reads as part of Emplowise; teal and aqua stay in the interface as the
+EmploStart accent. On navy grounds the plates turn White and the wedge bright
+Green `#00C46A`. The wordmark itself stays monochrome, Navy on light and White
+on navy, exactly like Emplowise.
 
 | File | Use |
 | --- | --- |
