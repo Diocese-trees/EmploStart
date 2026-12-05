@@ -1,4 +1,5 @@
 node_modules/
 _site/
+screenshots/
 .DS_Store
 *.log
