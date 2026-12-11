@@ -255,8 +255,8 @@ test('header ships the EmploStart lockup and icons, with no broken paths', () =>
 
   const primary = readFileSync(join(root, 'assets/img/logo-emplostart-primary.svg'), 'utf8');
   const reverse = readFileSync(join(root, 'assets/img/logo-emplostart-reverse.svg'), 'utf8');
-  assert.match(primary, /#081B3E/);
-  assert.match(primary, /#00A55B/);
+  assert.match(primary, /#031D40/);
+  assert.match(primary, /#15986C/);
   assert.match(reverse, /#FFFFFF/);
-  assert.match(reverse, /#00C46A/);
+  assert.match(reverse, /#15986C/);
 });

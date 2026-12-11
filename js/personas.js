@@ -1,49 +1,48 @@
 /* The five audiences EmploStart is built for. One source of truth for labels,
-   tone and the one-line tip that the quiz, the story studio, the coach and the
-   30-day challenge all reuse. */
+   tone and the one-line tip that the survey, coach and 30-day challenge reuse. */
 (function () {
     'use strict';
 
     var PERSONAS = [
         {
             key: 'stuck_employee',
-            label: 'Stuck or disgruntled employee',
+            label: 'Stuck or underpaid employee',
             short: 'Stuck at work',
-            tone: 'Direct, fair-wage aware, no hustle talk.',
-            tip: 'You already have proof. The job is to name it, price it, and test one move before you resign.',
-            firstStep: 'Write the 300-word truth about what is actually wrong.'
+            tone: 'Empathy plus self-reflection. Calm, practical and direct.',
+            tip: 'You already have proof. Organise what you built, benchmark fair local ranges, and test one move before you resign.',
+            firstStep: 'Write a 300-word reality check or run your CV through the Profile Dashboard.'
         },
         {
             key: 'student',
             label: 'Student or fresh graduate',
             short: 'Student / grad',
-            tone: 'Encouraging, concrete, no fake experience.',
-            tip: 'You do not need a job title to have proof. Projects, coursework and small fixes count.',
-            firstStep: 'List three things you finished, however small.'
+            tone: 'Self-belief over job-title anxiety. Concrete everyday evidence.',
+            tip: 'You do not need a grand job title to prove your worth. Projects, coursework and messy systems you organised count.',
+            firstStep: 'List three things you built or fixed, however small.'
         },
         {
             key: 'founder',
-            label: 'Startup founder',
-            short: 'Founder',
-            tone: 'Commercial, evidence-first, allergic to vanity.',
-            tip: 'Position the venture around one verifiable customer problem, not a feature list.',
-            firstStep: 'Write the customer problem in one sentence a stranger would repeat.'
+            label: 'Startup founder or solo builder',
+            short: 'Founder / builder',
+            tone: 'Commercial and evidence-led. Zero vanity metrics.',
+            tip: 'Anchor your profile or venture around one real customer problem rather than a wall of hype.',
+            firstStep: 'Write the problem you solve in one clear sentence a stranger would repeat.'
         },
         {
             key: 'women_career',
-            label: 'Woman returning or advancing',
+            label: 'Returning after a break or advancing',
             short: 'Returning / advancing',
-            tone: 'Warm, confident, gap-positive and flexible-work aware.',
-            tip: 'A career gap is a fact, not a flaw. Frame what you kept doing and what you can do again.',
-            firstStep: 'Write what you kept doing during the break, paid or not.'
+            tone: 'Warm, confident and practical about gaps and flexible hours.',
+            tip: 'A career break is a timeline fact, not a flaw. Frame what you managed, organised or practised alongside it.',
+            firstStep: 'Add one recent project or skill proof item in your Profile Dashboard.'
         },
         {
             key: 'beginner_ai_brand',
             label: 'New to AI, LinkedIn and branding',
             short: 'New to AI',
-            tone: 'Plain language, one step at a time, zero jargon.',
-            tip: 'AI is a thinking partner, not a ghostwriter. Learn fill, copy, paste, then read and edit.',
-            firstStep: 'Open the 30-second AI guide and try one letter on your own words.'
+            tone: 'Plain everyday English, one clear action at a time.',
+            tip: 'AI is a thinking partner, not a miracle wand. Load a guided prompt, paste your own facts, and remove anything that reads like a robot.',
+            firstStep: 'Try guided prompt P04 with your own honest details.'
         }
     ];
 

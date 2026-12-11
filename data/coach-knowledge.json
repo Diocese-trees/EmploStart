@@ -1,134 +1,134 @@
 {
   "version": 1,
-  "greeting": "Hi. I am the local coach. I explain things in plain language, and I only know what you have typed here. Nothing leaves this browser.",
+  "greeting": "Hello. I am the offline EmploStart guide. Ask in plain words about your CV, interviews, LinkedIn, AI prompts or fair pay, and nothing leaves this browser.",
   "fallback": {
-    "reply": "I did not catch which part you want help with. Pick one of these, or type a keyword like AI, LinkedIn, CV, interview or pay.",
+    "reply": "I could not match that keyword yet. Choose a topic below, or type CV, LinkedIn, AI, interview or pay. Live AI and mentor chat is currently under construction (TBD).",
     "actions": [
-      { "label": "Where do I start?", "target": "start" },
+      { "label": "Start profile survey", "target": "start" },
       { "label": "How to use AI", "target": "topic:ai_basics" },
       { "label": "LinkedIn and branding", "target": "topic:linkedin_branding" },
-      { "label": "Open the 300-word story", "target": "story" }
+      { "label": "Open 300-word story", "target": "story" }
     ]
   },
   "topics": [
     {
       "id": "start",
       "title": "Where do I start?",
-      "triggers": ["start", "begin", "lost", "overwhelmed", "first step", "help me", "where do i"],
-      "reply": "Start with one honest paragraph about where you are. The 300-word story takes about ten minutes and everything else fills in from it. If you prefer tap-only, take the twelve-question check instead. Both save to this browser only.",
+      "triggers": ["start", "begin", "lost", "overwhelmed", "first step", "help me", "where do i", "survey"],
+      "reply": "Close the twelve open tabs. Start with the short profile survey or paste even a messy list of what you built, fixed or organised this year. Your Profile Dashboard turns it into your next steps locally.",
       "actions": [
-        { "label": "Write my 300-word story", "target": "story" },
-        { "label": "Take the 12-question check", "target": "quiz" },
-        { "label": "Start Day 1 of the challenge", "target": "challenge:1" }
+        { "label": "Open story input", "target": "story" },
+        { "label": "Run 12-question survey", "target": "quiz" },
+        { "label": "Day 1 action", "target": "challenge:1" }
       ]
     },
     {
       "id": "ai_basics",
-      "title": "How to use AI without the panic",
+      "title": "How to use AI without sounding like a robot",
       "triggers": ["ai", "artificial intelligence", "prompt", "chatgpt", "gemini", "claude", "copilot", "llm", "automation"],
-      "reply": "Three steps, every time. First, fill the letter with your real details, because generic input gives generic output. Second, copy it. Third, paste it into a free tool like Gemini, ChatGPT or Claude, then read the reply and edit anything that sounds like a stranger. AI is a thinking partner, not a ghostwriter. If it invents a number or a job title, delete that line.",
+      "reply": "Keep it in three steps. Fill one guided prompt with your own real facts, copy it into Gemini, ChatGPT or Claude, and delete any inflated wording or invented number before using it.",
       "actions": [
-        { "label": "Open the 30-second guide", "target": "guide:ai" },
-        { "label": "Try the beginner letter P04", "target": "prompt:P04" },
-        { "label": "See what is built now", "target": "status" }
+        { "label": "30-second AI guide", "target": "guide:ai" },
+        { "label": "Run guided prompt P04", "target": "prompt:P04" },
+        { "label": "See what is built", "target": "status" }
       ]
     },
     {
       "id": "linkedin_branding",
-      "title": "LinkedIn and personal branding, without cringe",
+      "title": "LinkedIn and profile clarity without cringe",
       "triggers": ["linkedin", "personal brand", "branding", "profile", "headline", "network", "post", "self-promotion", "visibility"],
-      "reply": "A personal brand is just three sentences a stranger can repeat: what you do, who you do it for, and the proof you have. On LinkedIn that means a clear headline, a three-line About, and one specific recent item in Experience. You do not need to post daily. One useful comment a week beats ten motivational posts.",
+      "reply": "Drop the stiff adjectives. A useful profile answers three lines fast: what problem you solve, who sees the result and two pieces of proof with clickable links.",
       "actions": [
-        { "label": "Open the Profile Builder", "target": "tool:profile" },
-        { "label": "Run the LinkedIn letter P04", "target": "prompt:P04" },
-        { "label": "See Week 3 of the challenge", "target": "challenge:15" }
+        { "label": "Open Profile Builder", "target": "tool:profile" },
+        { "label": "Run guided prompt P04", "target": "prompt:P04" },
+        { "label": "Week 3 tasks", "target": "challenge:15" }
       ]
     },
     {
       "id": "stuck_job",
-      "title": "Stuck, underpaid or done with the job",
+      "title": "Stuck, underpaid or ready to switch lanes",
       "triggers": ["stuck", "hate my job", "underpaid", "salary", "pay", "resign", "quit", "toxic", "burnout", "burned out", "bored"],
-      "reply": "Do not resign on a bad week. First make the case: list three things you delivered that a stranger could verify, then check what the role actually pays where you live using published ranges, not guesswork. If the gap is real, either the current employer corrects it or the market does. The planner turns that into a staged move instead of a leap.",
+      "reply": "Do not quit in the middle of a tough Tuesday. Collect three deliverables you actually owned, check published local pay ranges in Market Assessment, and map a calm pivot plan first.",
       "actions": [
-        { "label": "Build a staged pivot plan", "target": "tool:pivot" },
-        { "label": "Check market and fair-wage readiness", "target": "tool:market" },
-        { "label": "Run the negotiation letter P12", "target": "prompt:P12" }
+        { "label": "Open Pivot Planner", "target": "tool:pivot" },
+        { "label": "Open Market Assessment", "target": "tool:market" },
+        { "label": "Offer negotiation prompt P12", "target": "prompt:P12" }
       ]
     },
     {
       "id": "student_proof",
-      "title": "Student with no formal experience",
+      "title": "Student or fresh grad with zero formal titles",
       "triggers": ["student", "graduate", "fresh grad", "no experience", "first job", "internship", "university", "college"],
-      "reply": "You already have proof, just not with a job title. Coursework, a group project you fixed, a small site, an event you ran, a spreadsheet that saved someone an hour. Write two of those as situation, action, result, with real numbers only if they are true. That is what an entry-level interviewer is testing for.",
+      "reply": "Entry-level posts asking for five years are absurd. Highlight real work anyway: a messy group build you rescued, a tool you organised, or coursework turned into a live link.",
       "actions": [
-        { "label": "Rewrite your profile", "target": "tool:profile" },
-        { "label": "Run the proof letter P06", "target": "prompt:P06" },
-        { "label": "Practise interview answers", "target": "tool:interview" }
+        { "label": "Open Profile Builder", "target": "tool:profile" },
+        { "label": "Proof prompt P06", "target": "prompt:P06" },
+        { "label": "Practise Interview Prep", "target": "tool:interview" }
       ]
     },
     {
       "id": "women_return",
-      "title": "Returning after a break, or seeking safer work",
+      "title": "Returning after a break or looking for flexible work",
       "triggers": ["returning", "career break", "career gap", "maternity", "mother", "woman", "women", "re-enter", "reenter", "flexible", "remote", "safe"],
-      "reply": "A gap is a fact, not a confession. Say what you kept doing, paid or not: caregiving logistics, freelance work, volunteering, study. Then show one current proof item so the gap stops being the headline. For flexibility, filter for the work arrangement before the title, and ask about hours and location in the first call, not the last.",
+      "reply": "A gap is simply a date range, not an apology. State plainly what you organised or practised during that time, pair it with one recent artifact, and verify flexible hours early.",
       "actions": [
-        { "label": "Write the gap honestly in your story", "target": "story" },
-        { "label": "Run the gap-framing letter P05", "target": "prompt:P05" },
-        { "label": "Open the Profile Builder", "target": "tool:profile" }
+        { "label": "Add break context in story", "target": "story" },
+        { "label": "CV gap prompt P05", "target": "prompt:P05" },
+        { "label": "Open Profile Builder", "target": "tool:profile" }
       ]
     },
     {
       "id": "founder_pivot",
-      "title": "Founder testing an idea, or pivoting",
+      "title": "Founder testing an offer or pivoting",
       "triggers": ["founder", "startup", "idea", "pivot", "validate", "customer", "business", "co-founder", "launch"],
-      "reply": "Test the problem before the product. Write the customer problem in one sentence a stranger would repeat, then name the last three people who described that problem without being prompted. If you cannot name three, the next step is conversations, not features. Position the venture on the evidence, not on the pitch deck.",
+      "reply": "Test the customer headache before polishing another feature. Put the problem in one plain sentence a stranger would repeat and list three real buyers who felt it recently.",
       "actions": [
-        { "label": "Map directions worth testing", "target": "tool:reimagine" },
-        { "label": "Run the positioning letter P13", "target": "prompt:P13" },
-        { "label": "Run the market letter P09", "target": "prompt:P09" }
+        { "label": "Open Reimagine Lab", "target": "tool:reimagine" },
+        { "label": "Positioning prompt P13", "target": "prompt:P13" },
+        { "label": "Rejection audit prompt P09", "target": "prompt:P09" }
       ]
     },
     {
       "id": "cv_ats",
-      "title": "CV, ATS and getting shortlisted",
+      "title": "CV parsing glitches and getting shortlisted",
       "triggers": ["cv", "resume", "ats", "shortlist", "application", "keyword", "rejected", "no reply", "cover letter"],
-      "reply": "Match the language, not the fantasy. Paste the job description and your CV into the local ATS check: it shows which real keywords you already cover and which you could add only if they are true. Then cut one line that says nothing measurable. Most rejections here are vocabulary and structure, not talent.",
+      "reply": "Somewhere a brilliant candidate just lost to a fancy sidebar table. Upload or paste your CV and job post inside ATS Resume Analyser so you fix broken keywords and export cleanly.",
       "actions": [
-        { "label": "Run the local ATS check", "target": "tool:ats" },
-        { "label": "Run the CV letter P05", "target": "prompt:P05" },
-        { "label": "Diagnose a rejection with P09", "target": "prompt:P09" }
+        { "label": "Open ATS Resume Analyser", "target": "tool:ats" },
+        { "label": "CV tailor prompt P05", "target": "prompt:P05" },
+        { "label": "Audit rejections with P09", "target": "prompt:P09" }
       ]
     },
     {
       "id": "interview",
-      "title": "Interviews and rehearsing answers",
-      "triggers": ["interview", "question", "answer", "nervous", "panel", "practice", "story", "star"],
-      "reply": "Answer in three beats: the situation in one line, what you personally did, and the result. Rehearse out loud, not in your head. The practice module gives questions for your level and scores your answer against a rubric, so you can see the missing result before an interviewer does.",
+      "title": "Practising hard interview questions",
+      "triggers": ["interview", "question", "answer", "nervous", "panel", "practice", "practise", "story", "star"],
+      "reply": "Practise out loud in three beats: the situation in one line, what you personally changed, and the measurable result. Interview Prep scores your draft against clear evidence.",
       "actions": [
-        { "label": "Practise with real questions", "target": "tool:interview" },
-        { "label": "Run the interview letter P11", "target": "prompt:P11" },
-        { "label": "See Week 4 of the challenge", "target": "challenge:22" }
+        { "label": "Open Interview Prep", "target": "tool:interview" },
+        { "label": "Interview prompt P11", "target": "prompt:P11" },
+        { "label": "Week 4 actions", "target": "challenge:22" }
       ]
     },
     {
       "id": "fair_pay",
-      "title": "Pay, offers and negotiation",
+      "title": "Checking fair pay and offers",
       "triggers": ["salary", "offer", "negotiate", "negotiation", "raise", "pay", "compensation", "range"],
-      "reply": "Never name a number first unless you have to. Collect two published ranges for the same role, city and level, then anchor inside the range using your evidence. EmploStart will not invent a figure for you, because a made-up number is worse than a researched blank.",
+      "reply": "Do not quote an invented guess first. Gather two published local ranges for your level and city, then anchor with your concrete proof. We never fabricate salary figures.",
       "actions": [
-        { "label": "Run the offer letter P12", "target": "prompt:P12" },
-        { "label": "Check fair-wage readiness", "target": "tool:market" },
-        { "label": "Read the pledge", "target": "pledge" }
+        { "label": "Offer strategy prompt P12", "target": "prompt:P12" },
+        { "label": "Open Market Assessment", "target": "tool:market" },
+        { "label": "Read data pledge", "target": "pledge" }
       ]
     },
     {
       "id": "privacy",
-      "title": "What leaves this browser?",
+      "title": "What happens to your data?",
       "triggers": ["privacy", "safe", "data", "upload", "server", "storage", "delete", "wipe", "shared pc", "shared computer"],
-      "reply": "In local mode, nothing leaves this page. Your vault lives in this browser, and on a shared computer you can switch to session-only mode so it wipes when the tab closes. AI is opt-in, off by default, and asks for consent before any single request. You can wipe everything from the vault panel at any time.",
+      "reply": "Emplowise does not collect your data. Your career draft, CV uploads and profile links stay inside this browser, with one-click Shared PC wipe mode and explicit AI opt-in.",
       "actions": [
-        { "label": "Open vault controls", "target": "vault" },
-        { "label": "See what is built now", "target": "status" }
+        { "label": "Open local vault controls", "target": "vault" },
+        { "label": "See platform status", "target": "status" }
       ]
     }
   ]

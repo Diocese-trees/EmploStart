@@ -89,7 +89,7 @@
             return stageOk && (!query || hay.indexOf(query) !== -1);
         });
         if (!shown.length) {
-            host.appendChild(el('li', 'library-empty', 'No letter matches that filter yet.'));
+            host.appendChild(el('li', 'library-empty', 'No guided prompt matches that filter yet.'));
             return;
         }
         shown.forEach(function (p) {
@@ -319,7 +319,10 @@
 
     function runAI() {
         if (!window.EmploStartAI || !window.EmploStartAI.available()) {
-            els.note.textContent = 'AI mode is not configured on this deployment. Copy the letter into your own AI tool instead.';
+            els.note.textContent = 'AI execution endpoint is TBD. Copy or download the compiled prompt into Gemini, ChatGPT or Claude.';
+            if (window.EmploStartApp && window.EmploStartApp.notifyTBD) {
+                window.EmploStartApp.notifyTBD('AI Mode TBD', 'Direct AI execution inside the workbench is under construction (TBD). Copy the compiled prompt to use it anywhere.', 'library');
+            }
             return;
         }
         if (!window.EmploStartAI.consentGiven()) {
@@ -371,8 +374,7 @@
         $('wb-sample').addEventListener('click', loadSample);
         var ai = $('wb-ai');
         if (ai) {
-            if (!window.EmploStartAI || !window.EmploStartAI.available()) { ai.hidden = true; }
-            else { ai.addEventListener('click', runAI); }
+            ai.addEventListener('click', runAI);
         }
         window.addEventListener('beforeunload', saveAnswers);
 

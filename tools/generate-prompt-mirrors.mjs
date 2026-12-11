@@ -40,7 +40,7 @@ if (check) {
   for (const [name, body] of expected) {
     let actual = null;
     try { actual = await readFile(join(outDir, name), 'utf8'); } catch { /* missing */ }
-    if (actual !== body) { stale.push(name); }
+    if (actual === null || actual.replace(/\r\n/g, '\n') !== body) { stale.push(name); }
   }
   let extra = [];
   try {

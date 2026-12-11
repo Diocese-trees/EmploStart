@@ -17,15 +17,9 @@ a real product with its own Pages deployment.
   rates, or TAM/SAM/SOM.
 - B2B pages stay ROI-driven; this product carries the public-good halo with a
   subtle B2B HR Audit bridge on tool outputs.
-- Brand Kit 2026 only. Zero neon glows, decorative gradients in body copy, or
-  fake browser chrome. No raw `[To Verify]` markers in shipped HTML.
+- Brand Kit 2026 only. Zero neon glows, decorative gradients in body copy, cobalt navy, shadows, or fake browser chrome. Three polarity modes: Light (`#FAFAF8`), Obsidian Dark (`#090E0C`), and True AMOLED (`#000000`) with `Outfit` + `Plus Jakarta Sans`. No raw `[To Verify]` markers in shipped HTML.
 - The shell uses the EmploStart lockup (`assets/img/logo-emplostart-*.svg`),
-  not the Emplowise logo. Light surfaces get the primary file, dark and navy
-  grounds get the reverse file; never stretch or add effects. The lockup pairs
-  the Emplowise layered "E" — vector-traced from the official raster and
-  recoloured Deep Teal/Aqua, the one sanctioned sub-brand exception to "never
-  recolour the mark" — with the Emplowise wordmark cut in monochrome
-  Navy/White.
+  not the Emplowise logo. Light surfaces get the primary file (`#031D40` + `#15986C`), dark and AMOLED grounds get the reverse file (`#FFFFFF` + `#15986C`); never stretch or attach taglines. Both brands share the updated 30-degree isometric hexagon "E" mark paired with bold geometric uppercase wordmarks.
 - The vault is local by default. Nothing is written until the person confirms a
   preview, a parsed value never overwrites a hand-typed one, and session mode
   must clear the persistent copy immediately.

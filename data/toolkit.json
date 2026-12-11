@@ -62,7 +62,7 @@
         {
             "category": "Interview",
             "title": "Mock interview, one question at a time",
-            "use": "Practice under realistic pressure.",
+            "use": "Practise under realistic pressure.",
             "text": "Act as a strict but fair interviewer for a [role] role at a [company type] company. Ask one question at a time. After each answer, score it out of 10 on structure, evidence, and clarity. Give one fix. Start with the question a real interviewer would open with."
         },
         {
@@ -75,7 +75,7 @@
             "category": "LinkedIn",
             "title": "Headline that ranks and reads well",
             "use": "Fix the line recruiters see first.",
-            "text": "Write 5 LinkedIn headlines for a [role] candidate with skills in [skills]. Each must be under 120 characters, include one searchable keyword, and avoid the words passionate, aspiring, and enthusiast."
+            "text": "Write 5 LinkedIn headlines for a [role] candidate with skills in [skills]. Each must be under 120 characters, include one searchable keyword, and avoid vague labels like aspiring, ninja, or enthusiast."
         },
         {
             "category": "LinkedIn",

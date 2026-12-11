@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "videos_tbd": [
+    {
+      "id": "mindset",
+      "title": "Mindset",
+      "pillar": "Empathy",
+      "duration": "3 min",
+      "summary": "Drop the panic spiral and treat job hunting as an experiment you run with calm evidence.",
+      "fallbackTarget": "profile"
+    },
+    {
+      "id": "resilience",
+      "title": "Resilience",
+      "pillar": "Self-Belief",
+      "duration": "3 min",
+      "summary": "Separate silent automated rejections from your actual skill when forty applications go quiet.",
+      "fallbackTarget": "resources:challenge"
+    },
+    {
+      "id": "planning",
+      "title": "Planning",
+      "pillar": "Energy",
+      "duration": "4 min",
+      "summary": "Close twelve open tabs and build a realistic 30-day sprint around your real hours.",
+      "fallbackTarget": "tool:pivot"
+    },
+    {
+      "id": "ai_agent",
+      "title": "AI Agent for Job Search",
+      "pillar": "Self-Reflection",
+      "duration": "4 min",
+      "summary": "Use guided prompts like a sharp editor, verify every number, and keep private records off the web.",
+      "fallbackTarget": "library"
+    },
+    {
+      "id": "resume_writing",
+      "title": "Resume Writing",
+      "pillar": "Absurdism",
+      "duration": "4 min",
+      "summary": "Why fancy two-column tables break parsers and how plain single-column proof gets read.",
+      "fallbackTarget": "tool:ats"
+    },
+    {
+      "id": "cover_letter",
+      "title": "Cover Letter Writing",
+      "pillar": "Non-Corporate",
+      "duration": "3 min",
+      "summary": "Skip nineteenth-century royal decrees and write three human lines that show what you solved.",
+      "fallbackTarget": "tool:profile"
+    },
+    {
+      "id": "job_hunting",
+      "title": "Job Hunting",
+      "pillar": "Energy",
+      "duration": "3 min",
+      "summary": "Read past wish-list job posts, shortlist real roles, and reach out without awkward flattery.",
+      "fallbackTarget": "tool:market"
+    },
+    {
+      "id": "profile_upskill",
+      "title": "Profile Upskill",
+      "pillar": "Self-Reflection",
+      "duration": "4 min",
+      "summary": "Pick one missing skill with high local demand instead of collecting random certificates.",
+      "fallbackTarget": "tool:profile"
+    },
+    {
+      "id": "career_pivot",
+      "title": "Career Pivot",
+      "pillar": "Self-Belief",
+      "duration": "4 min",
+      "summary": "Change lanes without starting from zero by pricing what already transfers from past work.",
+      "fallbackTarget": "tool:pivot"
+    }
+  ],
+  "playbooks": [
+    {
+      "id": "pb-voice",
+      "tag": "Playbook",
+      "pillar": "Five Content Pillars",
+      "title": "The EmploStart Way: Empathy, Reflection, Absurdism, Belief & Energy",
+      "summary": "Why modern hiring feels absurd, how to separate broken filters from your worth, and how six small browser tools replace panic with proof.",
+      "points": [
+        "Empathy first: staring at a blank CV is exhausting. Start with an honest inventory of what you built, fixed, or organised.",
+        "Self-reflection: cut empty labels like hardworking or team player and replace them with verifiable actions and outcomes.",
+        "Absurdism: when an entry-level post demands five years and a sidebar table breaks the parser, fix the format cleanly and walk past the glitch.",
+        "Self-belief and energy: close the noisy tabs, finish one fix today, and move forward before dinner."
+      ],
+      "actionLabel": "Complete Your Profile Survey",
+      "target": "survey"
+    },
+    {
+      "id": "pb-ats",
+      "tag": "Playbook",
+      "pillar": "Absurdism + Energy",
+      "title": "Surviving Automated CV Screening Without Selling Your Soul",
+      "summary": "Understand what automated parsers strip out and how to keep every achievement legible.",
+      "points": [
+        "Use a single-column `.docx` or plain text layout without sidebars, skill-bar graphics, or text boxes.",
+        "Mirror the real nouns from the job post honestly where you actually have the skill.",
+        "Lead each bullet with action verb, what you changed, and concrete outcome."
+      ],
+      "actionLabel": "Open ATS Resume Analyser",
+      "target": "tool:ats"
+    },
+    {
+      "id": "pb-links",
+      "tag": "Playbook",
+      "pillar": "Self-Reflection + Self-Belief",
+      "title": "The Three-Link Proof Kit (CV, LinkedIn, Portfolio)",
+      "summary": "Align your CV, LinkedIn headline, and portfolio links so strangers repeat your value in ten seconds.",
+      "points": [
+        "Open your LinkedIn About section with what you solve, who you help, and two real deliverables.",
+        "Keep at least one public link showing live work, a GitHub build, or a one-page case note.",
+        "Check your readiness inside the Profile Dashboard before applying."
+      ],
+      "actionLabel": "Open Profile Builder",
+      "target": "tool:profile"
+    }
+  ],
+  "blogs": [
+    {
+      "id": "blog-receipts",
+      "tag": "Blog",
+      "pillar": "Self-Reflection",
+      "readTime": "2 min read",
+      "title": "Delete Every Adjective and Keep the Receipts",
+      "excerpt": "If you deleted hardworking, self-starter, and team player from your CV tonight, what would still prove you can do the job.",
+      "body": "Recruiters skim past flattering adjectives because everyone puts them at the top of the page. Real confidence comes from pointing at concrete proof: a messy report you simplified, a bug queue you cleared, a customer workflow you wrote from scratch. Paste four plain facts into your Profile Dashboard and let evidence speak for you."
+    },
+    {
+      "id": "blog-robot-gate",
+      "tag": "Blog",
+      "pillar": "Absurdism",
+      "readTime": "2 min read",
+      "title": "Somewhere a Great Candidate Just Lost to a Two-Column Table",
+      "excerpt": "Hiring rituals can be genuinely odd. Do not internalise a broken parsing script as a verdict on your career.",
+      "body": "Automated screening software often drops text hidden inside decorative columns, icons, and Canva frames. Before rewriting your entire career story, run your plain text through the ATS Resume Analyser to see which job keywords actually register and export a clean single-column file."
+    },
+    {
+      "id": "blog-momentum",
+      "tag": "Blog",
+      "pillar": "Energy",
+      "readTime": "2 min read",
+      "title": "Close Twelve Open Tabs Before Dinner",
+      "excerpt": "Advice overload creates paralysis. One focused 20-minute tool run beats three hours of scrolling career threads.",
+      "body": "Most career fatigue comes from consuming advice without touching your own draft. Pick one small fix today: rewrite two bullets, benchmark one local role with Market Assessment, or answer three Interview Prep prompts out loud."
+    }
+  ],
+  "books": [
+    {
+      "id": "book-designing-life",
+      "title": "Designing Your Life",
+      "author": "Bill Burnett & Dave Evans",
+      "pillar": "Self-Reflection",
+      "takeaway": "Treat career pivots as low-risk prototypes instead of waiting for one dramatic epiphany."
+    },
+    {
+      "id": "book-good-ignore",
+      "title": "So Good They Can't Ignore You",
+      "author": "Cal Newport",
+      "pillar": "Self-Belief",
+      "takeaway": "Build rare, verifiable skills before chasing vague passion slogans."
+    },
+    {
+      "id": "book-range",
+      "title": "Range",
+      "author": "David Epstein",
+      "pillar": "Career Pivot",
+      "takeaway": "Non-linear backgrounds and cross-domain experience become a real edge once connected clearly."
+    },
+    {
+      "id": "book-show-work",
+      "title": "Show Your Work",
+      "author": "Austin Kleon",
+      "pillar": "Energy",
+      "takeaway": "Share small artifacts of what you are learning and building rather than hiding until it feels finished."
+    },
+    {
+      "id": "book-split-diff",
+      "title": "Never Split the Difference",
+      "author": "Chris Voss",
+      "pillar": "Self-Belief",
+      "takeaway": "Calm tactical questions uncover real priorities before you ever quote a salary figure."
+    }
+  ]
+}

@@ -1,71 +1,117 @@
-/* Theme toggle, labels and persistence only. The palette is applied before
-   first paint by the inline bootstrap in index.html, so a dark-mode visitor
-   never sees a light flash. Mirrors public/js/theme.js from the main site. */
+/* 3-way Theme controller (Light -> Obsidian Dark -> True AMOLED) + sidebar collapse.
+   Applies immediately before first paint alongside index.html bootstrap so no flash occurs. */
 (function () {
     'use strict';
 
-    var KEY = 'emplowise:theme';
+    var THEME_KEY = 'emplowise:theme';
+    var AMOLED_KEY = 'emplowise:amoled';
+    var RAIL_KEY = 'emplostart:rail_collapsed';
     var root = document.documentElement;
     var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-    function stored() {
+    function getMode() {
+        if (root.getAttribute('data-theme') !== 'dark') { return 'light'; }
+        return root.getAttribute('data-amoled') === '1' ? 'amoled' : 'dark';
+    }
+
+    function storedMode() {
         try {
-            var value = window.localStorage.getItem(KEY);
-            return value === 'dark' || value === 'light' ? value : null;
+            var t = window.localStorage.getItem(THEME_KEY);
+            var a = window.localStorage.getItem(AMOLED_KEY);
+            if (t === 'dark') { return a === '1' ? 'amoled' : 'dark'; }
+            if (t === 'light') { return 'light'; }
+            return null;
         } catch (error) {
             return null;
         }
     }
 
-    function current() {
-        return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-    }
-
-    function paintMeta(theme) {
+    function paintMeta(mode) {
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) { meta.setAttribute('content', theme === 'dark' ? '#050F26' : '#081B3E'); }
+        if (!meta) { return; }
+        if (mode === 'amoled') { meta.setAttribute('content', '#000000'); }
+        else if (mode === 'dark') { meta.setAttribute('content', '#090E0C'); }
+        else { meta.setAttribute('content', '#FAFAF8'); }
     }
 
-    function sync(theme) {
-        var dark = theme === 'dark';
+    function sync(mode) {
+        var labels = { light: 'Light', dark: 'Obsidian', amoled: 'AMOLED' };
+        var nextLabels = {
+            light: 'Switch to Obsidian dark mode',
+            dark: 'Switch to AMOLED black mode',
+            amoled: 'Switch to light mode'
+        };
         document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
-            button.setAttribute('aria-pressed', dark ? 'true' : 'false');
-            button.setAttribute(
-                'aria-label',
-                button.getAttribute(dark ? 'data-label-light' : 'data-label-dark') || ''
-            );
-            var text = button.getAttribute(dark ? 'data-text-light' : 'data-text-dark');
-            if (text) {
-                var label = button.querySelector('[data-theme-text]');
-                if (label) { label.textContent = text; }
-            }
+            button.setAttribute('aria-pressed', mode !== 'light' ? 'true' : 'false');
+            button.setAttribute('aria-label', nextLabels[mode] || 'Toggle theme');
+            var label = button.querySelector('[data-theme-text]');
+            if (label) { label.textContent = labels[mode] || 'Light'; }
         });
     }
 
-    function apply(theme, persist) {
-        if (theme === 'dark') { root.setAttribute('data-theme', 'dark'); }
-        else { root.removeAttribute('data-theme'); }
+    function apply(mode, persist) {
+        var norm = (mode === 'dark' || mode === 'amoled') ? mode : 'light';
+        if (norm === 'light') {
+            root.removeAttribute('data-theme');
+            root.removeAttribute('data-amoled');
+        } else if (norm === 'dark') {
+            root.setAttribute('data-theme', 'dark');
+            root.removeAttribute('data-amoled');
+        } else {
+            root.setAttribute('data-theme', 'dark');
+            root.setAttribute('data-amoled', '1');
+        }
 
-        paintMeta(theme);
-        sync(theme);
+        paintMeta(norm);
+        sync(norm);
 
         if (persist) {
-            try { window.localStorage.setItem(KEY, theme); } catch (error) { /* private mode */ }
+            try {
+                window.localStorage.setItem(THEME_KEY, norm === 'light' ? 'light' : 'dark');
+                if (norm === 'amoled') { window.localStorage.setItem(AMOLED_KEY, '1'); }
+                else { window.localStorage.removeItem(AMOLED_KEY); }
+            } catch (error) { /* private mode */ }
         }
     }
 
-    apply(current(), false);
+    apply(getMode(), false);
+
+    // Sidebar collapse toggle (persisted)
+    function applyRail(collapsed, persist) {
+        root.classList.toggle('is-rail-collapsed', !!collapsed);
+        var btn = document.getElementById('rail-collapse');
+        if (btn) {
+            btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            btn.setAttribute('title', collapsed ? 'Expand navigation rail' : 'Collapse navigation rail');
+        }
+        if (persist) {
+            try { window.localStorage.setItem(RAIL_KEY, collapsed ? '1' : '0'); } catch (error) { /* ignore */ }
+        }
+    }
+
+    try {
+        if (window.localStorage.getItem(RAIL_KEY) === '1') { applyRail(true, false); }
+    } catch (error) { /* ignore */ }
 
     document.addEventListener('click', function (event) {
-        var button = event.target.closest && event.target.closest('[data-theme-toggle]');
-        if (!button) { return; }
-        event.preventDefault();
-        apply(current() === 'dark' ? 'light' : 'dark', true);
+        var themeBtn = event.target.closest && event.target.closest('[data-theme-toggle]');
+        if (themeBtn) {
+            event.preventDefault();
+            var cur = getMode();
+            var next = cur === 'light' ? 'dark' : (cur === 'dark' ? 'amoled' : 'light');
+            apply(next, true);
+            return;
+        }
+        var railBtn = event.target.closest && event.target.closest('#rail-collapse');
+        if (railBtn) {
+            event.preventDefault();
+            applyRail(!root.classList.contains('is-rail-collapsed'), true);
+        }
     });
 
     if (media) {
         var onChange = function () {
-            if (!stored()) { apply(media.matches ? 'dark' : 'light', false); }
+            if (!storedMode()) { apply(media.matches ? 'dark' : 'light', false); }
         };
         if (media.addEventListener) { media.addEventListener('change', onChange); }
         else if (media.addListener) { media.addListener(onChange); }
@@ -73,7 +119,7 @@
 
     window.Emplowise = window.Emplowise || {};
     window.Emplowise.theme = {
-        get: current,
-        set: function (theme) { apply(theme, true); }
+        get: getMode,
+        set: function (mode) { apply(mode, true); }
     };
 })();

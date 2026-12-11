@@ -178,7 +178,7 @@
         ]);
         data.dimensions.forEach(function (d) {
             wrap.appendChild(el('div', { class: 'card' }, [
-                el('p', {}, [el('strong', { text: d.label + ' — ' + d.score + '/100' })]),
+                el('p', {}, [el('strong', { text: d.label + ' · ' + d.score + '/100' })]),
                 bar(d.score),
                 el('p', { class: 'panel-note', text: d.note })
             ]));
@@ -319,7 +319,7 @@
             return hay.indexOf(q) >= 0;
         });
         shown.forEach(function (p) {
-            var copy = el('button', { class: 'btn btn--ghost btn--sm', type: 'button', text: 'Copy the letter' });
+            var copy = el('button', { class: 'btn btn--ghost btn--sm', type: 'button', text: 'Copy snippet' });
             copy.addEventListener('click', function () {
                 copyText(p.text, copy);
             });
@@ -332,7 +332,7 @@
         });
         if (!shown.length) {
             promptList.appendChild(el('li', { class: 'library-empty' },
-                [q ? 'No letter matches “' + q + '”. Try a broader word like interview, salary or LinkedIn.' : 'No letters are available right now. The rest of the page still works.']));
+                [q ? 'No snippet matches "' + q + '". Try interview, salary or LinkedIn.' : 'No snippets loaded right now.']));
         }
     }
 
@@ -346,8 +346,8 @@
     function copyText(text, button) {
         var done = function () {
             button.textContent = 'Copied';
-            announce('Prompt copied to your clipboard.');
-            window.setTimeout(function () { button.textContent = 'Copy the letter'; }, 1500);
+            announce('Snippet copied to your clipboard.');
+            window.setTimeout(function () { button.textContent = 'Copy snippet'; }, 1500);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
@@ -373,13 +373,48 @@
             prompts = data.prompts || [];
             renderPrompts();
         }).catch(function () {
-            promptList.appendChild(el('li', { text: 'Letters could not load. Everything else still works.' }));
+            promptList.appendChild(el('li', { text: 'Snippets could not load. Every tool above still works.' }));
         });
         promptSearch.addEventListener('input', renderPrompts);
     }
 
     // ------------------------------------------------------------------
-    // AI mode toggle and consent
+    // Direct file-to-textarea processing inside Tools (CV / Profile)
+    // ------------------------------------------------------------------
+    function bindToolFile(inputId, targetTextareaId, moduleName) {
+        var input = document.getElementById(inputId);
+        var box = document.getElementById(targetTextareaId);
+        if (!input || !box) { return; }
+        input.addEventListener('change', function () {
+            var file = input.files && input.files[0];
+            if (!file) { return; }
+            var ext = (file.name.split('.').pop() || '').toLowerCase();
+            var applyText = function (text) {
+                var cleaned = String(text || '').replace(/\r\n/g, '\n').trim();
+                box.value = cleaned;
+                setResult(moduleName, card('File loaded cleanly (' + file.name + ')', [
+                    el('p', { class: 'panel-note', text: cleaned.split(/\s+/).filter(Boolean).length + ' words extracted locally into the editor above. Submit when ready.' })
+                ]));
+                announce('Loaded ' + file.name + ' locally.');
+            };
+            if (ext === 'docx' && window.EmploStartDocx && window.EmploStartDocx.extractText) {
+                file.arrayBuffer().then(function (buf) {
+                    return window.EmploStartDocx.extractText(buf);
+                }).then(applyText).catch(function () {
+                    setResult(moduleName, el('p', { class: 'error', text: 'Could not extract text from that .docx file. Paste plain text instead.' }));
+                });
+            } else {
+                file.text().then(applyText).catch(function () {
+                    setResult(moduleName, el('p', { class: 'error', text: 'Could not read that file locally.' }));
+                });
+            }
+        });
+    }
+    bindToolFile('ats-cv-file', 'ats-resume-text', 'ats');
+    bindToolFile('profile-cv-file', 'profile-bullets-text', 'profile');
+
+    // ------------------------------------------------------------------
+    // AI mode toggle and consent (shows bold TBD notice if no endpoint)
     // ------------------------------------------------------------------
     var badge = document.getElementById('mode-badge');
     var toggle = document.getElementById('ai-toggle');
@@ -388,13 +423,13 @@
 
     function paintMode() {
         var on = AI && AI.consentGiven && AI.consentGiven();
-        badge.textContent = on ? 'AI opt-in on · Local tools still work' : 'Free Local Edition · In active build';
+        badge.textContent = on ? 'AI Opt-In On · Local Engine Active' : 'Web Native · Local Only';
         badge.setAttribute('data-mode', on ? 'ai' : 'local');
         toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-        toggle.textContent = on ? 'Disable AI' : 'Enable AI (opt-in)';
+        toggle.textContent = on ? 'Disable AI' : (AI && AI.available && AI.available() ? 'Enable AI (opt-in)' : 'AI Mode (TBD)');
         note.textContent = on
-            ? 'AI mode is on. Text you submit may be sent to the AI endpoint; local results still work if it fails.'
-            : 'Free Local Edition · In active build (AI mode planned). Nothing you type leaves this page.';
+            ? 'AI mode is on. Text you submit is shared only with your endpoint; local results always run.'
+            : 'Web Native · Local-first browser engine (AI & native apps TBD).';
     }
 
     if (AI && AI.available && AI.available()) {
@@ -415,9 +450,14 @@
         if (accept) { accept.addEventListener('click', function () { AI.setConsent(true); dialog.close(); paintMode(); }); }
         if (cancel) { cancel.addEventListener('click', function () { dialog.close(); }); }
     } else {
-        toggle.disabled = true;
-        toggle.textContent = 'AI not configured';
-        toggle.title = 'Set the emplostart-ai-endpoint meta tag to enable optional AI.';
+        toggle.disabled = false;
+        toggle.textContent = 'AI Mode (TBD)';
+        toggle.title = 'Live AI integration is under construction (TBD).';
+        toggle.addEventListener('click', function () {
+            if (window.EmploStartApp && window.EmploStartApp.notifyTBD) {
+                window.EmploStartApp.notifyTBD('AI Mode Under Construction (TBD)', 'Cloud AI advice is scheduled for the next build. All six local tools and 14 guided prompts work completely offline right now.', 'tools');
+            }
+        });
     }
 
     paintMode();
