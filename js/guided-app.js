@@ -1,10 +1,10 @@
 /*
- * EmploStart: 5-Tab Local Career Platform Controller.
+ * EmploStart: Splash -> Survey -> 5-Tab Bottom Navigation App Controller.
  *
- * Manages the five core tabs (Profile Dashboard, Career Tools, Resources & Reads,
- * Bite-Size Videos TBD, Mentor & AI Chat TBD), three bottom-taper pages
- * (Contact, How to Help, Beta Testing), survey gating, official profile links,
- * resource rendering from data/resources.json, and bold TBD notifications.
+ * Manages splash dismissal, post-splash Survey-first flow, separated
+ * bottom tabs (Profile, Tools, Resources, Videos TBD, Chat TBD),
+ * separated sub-tabs inside Profile & Tools & Resources, bottom-taper pages,
+ * and bold TBD alert notifications.
  *
  * Public surface: window.EmploStartApp
  */
@@ -14,12 +14,9 @@
     var vaultLib = function () { return window.EmploStartVault; };
     var els = {};
     var quiz = { index: 0, answers: {}, done: false };
-    var surveyCollapsed = false;
-    var resourcesData = null;
-    var resFilter = 'all';
     var toastTimer = null;
 
-    var VIEWS = ['profile', 'tools', 'resources', 'videos', 'chat', 'contact', 'help', 'beta'];
+    var VIEWS = ['survey', 'profile', 'tools', 'resources', 'videos', 'chat', 'contact', 'help', 'beta'];
 
     var EXAMPLES = {
         stuck_employee: {
@@ -80,6 +77,17 @@
         document.dispatchEvent(new CustomEvent('emplostart:vault-changed'));
     }
 
+    // ---------------------------------------------------------------- splash screen
+
+    function dismissSplash() {
+        var splash = document.getElementById('splash-screen');
+        if (!splash || splash.hidden) { return; }
+        splash.classList.add('is-leaving');
+        window.setTimeout(function () {
+            splash.hidden = true;
+        }, reducedMotion() ? 10 : 280);
+    }
+
     // ---------------------------------------------------------------- TBD bold notification
 
     function notifyTBD(badgeText, detailText, fallbackTarget) {
@@ -106,7 +114,58 @@
         }, 7000);
     }
 
-    // ---------------------------------------------------------------- view navigation
+    // ---------------------------------------------------------------- separated sub-tabs
+
+    function setSurveyPane(paneId) {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-survey-pane]'), function (btn) {
+            var active = btn.getAttribute('data-survey-pane') === paneId;
+            btn.classList.toggle('is-active', active);
+        });
+        ['pane-files', 'pane-story', 'pane-quiz'].forEach(function (id) {
+            var pane = document.getElementById(id);
+            if (pane) { pane.hidden = id !== paneId; }
+        });
+    }
+
+    function setProfileSub(subId) {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-profile-sub]'), function (btn) {
+            var active = btn.getAttribute('data-profile-sub') === subId;
+            btn.classList.toggle('is-active', active);
+        });
+        ['sub-dashboard', 'sub-links', 'sub-vault'].forEach(function (id) {
+            var sub = document.getElementById(id);
+            if (sub) { sub.hidden = id !== subId; }
+        });
+    }
+
+    function setToolsSub(subId) {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-tools-sub]'), function (btn) {
+            var active = btn.getAttribute('data-tools-sub') === subId;
+            btn.classList.toggle('is-active', active);
+        });
+        ['tools-engines-pane', 'library'].forEach(function (id) {
+            var pane = document.getElementById(id);
+            if (pane) { pane.hidden = id !== subId; }
+        });
+    }
+
+    function setResourceFilter(filter) {
+        var activeFilter = filter || 'playbooks';
+        Array.prototype.forEach.call(document.querySelectorAll('[data-res-filter]'), function (btn) {
+            btn.classList.toggle('is-active', btn.getAttribute('data-res-filter') === activeFilter);
+        });
+        var map = {
+            playbooks: document.getElementById('res-sec-playbooks'),
+            blogs: document.getElementById('res-sec-blogs'),
+            books: document.getElementById('res-sec-books'),
+            challenge: document.getElementById('view-challenge')
+        };
+        Object.keys(map).forEach(function (k) {
+            if (map[k]) { map[k].hidden = k !== activeFilter; }
+        });
+    }
+
+    // ---------------------------------------------------------------- main view navigation
 
     function focusViewHeading(host) {
         if (!host) { return; }
@@ -117,97 +176,73 @@
     }
 
     function showView(name, moveFocus) {
-        var target = VIEWS.indexOf(name) !== -1 ? name : 'profile';
-        if (name === 'start') {
-            target = 'profile';
-            surveyCollapsed = false;
-        }
+        var target = VIEWS.indexOf(name) !== -1 ? name : 'survey';
+        if (name === 'start') { target = 'survey'; }
         VIEWS.forEach(function (key) {
             var host = document.getElementById('view-' + key);
             if (host) { host.hidden = key !== target; }
         });
-        Array.prototype.forEach.call(document.querySelectorAll('.step-button'), function (button) {
+        Array.prototype.forEach.call(document.querySelectorAll('.bottom-tab'), function (button) {
             var step = button.getAttribute('data-step');
-            var on = step === target;
+            var on = step === target || (target === 'survey' && step === 'profile');
             if (on) { button.setAttribute('aria-current', 'step'); }
             else { button.removeAttribute('aria-current'); }
         });
         window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
         if (moveFocus !== false) { focusViewHeading(document.getElementById('view-' + target)); }
 
-        if (target === 'profile' || target === 'tools') { refreshDash(); }
+        if (target === 'profile' || target === 'tools' || target === 'survey') { refreshDash(); }
         if (target === 'videos') {
             notifyTBD(
                 'UNDER CONSTRUCTION · VIDEOS TBD',
-                'Expert bite-size videos are currently in production (TBD). Tap any card below to view its brief or open the live tool.',
+                'Expert bite-size videos are currently in production (TBD). Preview any brief or jump to a live tool.',
                 'tools'
             );
         } else if (target === 'chat') {
             notifyTBD(
                 'LIVE CHAT TBD · UNDER CONSTRUCTION',
-                'Live mentor and profile-aware AI chat is being built (TBD). Ask below to preview or launch the Offline Local Guide.',
+                'Live mentor and AI advisor chat is being built (TBD). Test a question below to preview the offline guide.',
                 ''
             );
         }
     }
 
     function openPath(id) {
-        var body = document.getElementById(id);
-        if (!body) { return; }
-        body.hidden = false;
-        var opener = document.querySelector('[data-open="' + id + '"]');
-        if (opener) { opener.setAttribute('aria-expanded', 'true'); }
-        if (id === 'path-story' && els.storyWho) {
-            els.storyWho.focus();
-        } else {
-            body.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
-        }
+        showView('survey');
+        if (id === 'path-story') { setSurveyPane('pane-story'); if (els.storyWho) { els.storyWho.focus(); } return; }
+        if (id === 'path-quiz') { setSurveyPane('pane-quiz'); return; }
+        setSurveyPane('pane-files');
     }
 
     function navigate(target) {
         if (!target) { return; }
-        if (target === 'survey') {
-            surveyCollapsed = false;
-            showView('profile');
-            var s = document.getElementById('survey-section');
-            if (s) { s.hidden = false; s.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
+        if (target === 'survey' || target === 'start') {
+            showView('survey');
             return;
         }
         if (target.indexOf('page:') === 0) {
             showView(target.slice(5));
             return;
         }
-        if (target === 'start' || target === 'profile' || target === 'tools' || target === 'resources' || target === 'videos' || target === 'chat') {
+        if (['profile', 'tools', 'resources', 'videos', 'chat'].indexOf(target) !== -1) {
             showView(target);
             return;
         }
         if (target === 'resources:challenge' || target === 'challenge') {
             showView('resources');
             setResourceFilter('challenge');
-            var c = document.getElementById('view-challenge');
-            if (c) { c.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
             return;
         }
-        if (target === 'story') {
-            showView('profile');
-            openPath('path-story');
-            return;
-        }
-        if (target === 'quiz') {
-            showView('profile');
-            openPath('path-quiz');
-            return;
-        }
+        if (target === 'story') { openPath('path-story'); return; }
+        if (target === 'quiz') { openPath('path-quiz'); return; }
         if (target === 'vault') {
             showView('profile');
-            var vault = document.querySelector('.vault');
-            if (vault) { vault.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
+            setProfileSub('sub-vault');
             return;
         }
         if (target === 'library') {
             showView('tools');
-            var library = document.getElementById('library');
-            if (library) { library.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
+            setToolsSub('library');
             return;
         }
         if (target === 'pledge') {
@@ -215,13 +250,11 @@
             if (footer) { footer.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
             return;
         }
-        if (target === 'status') {
-            openStatus();
-            return;
-        }
+        if (target === 'status') { openStatus(); return; }
         if (target.indexOf('tool:') === 0) {
             var tool = target.slice(5);
             showView('tools');
+            setToolsSub('tools-engines-pane');
             var tab = document.getElementById('tab-' + tool);
             if (tab) { tab.click(); tab.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
             return;
@@ -236,25 +269,20 @@
             setResourceFilter('challenge');
             document.dispatchEvent(new CustomEvent('emplostart:challenge', { detail: { day: day } }));
             if (window.EmploStartChallenge) { window.EmploStartChallenge.openDay(day); }
-            var sec = document.getElementById('view-challenge');
-            if (sec) { sec.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
             return;
         }
         if (target.indexOf('guide:') === 0) {
             showView('tools');
+            setToolsSub('library');
             var guide = document.getElementById('guide-ai');
-            if (guide) {
-                guide.open = true;
-                guide.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' });
-            }
+            if (guide) { guide.open = true; }
             return;
         }
     }
 
     function openPrompt(id) {
         showView('tools');
-        var library = document.getElementById('library');
-        if (library) { library.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
+        setToolsSub('library');
         var card = document.querySelector('[data-prompt="' + id + '"]');
         if (card) { card.click(); return; }
         window.setTimeout(function () {
@@ -315,15 +343,14 @@
             top.appendChild(badge);
             card.appendChild(top);
             card.appendChild(el('span', 'persona-title', persona.label));
-            card.appendChild(el('span', 'persona-tip', persona.tip));
-            card.addEventListener('click', function () { selectPersona(persona.key, false); });
+            card.addEventListener('click', function () { selectPersona(persona.key); });
             host.appendChild(card);
         });
         var active = personaSelected();
-        if (active) { selectPersona(active, false); }
+        if (active) { selectPersona(active); }
     }
 
-    function selectPersona(key, scrollToDash) {
+    function selectPersona(key) {
         var db = read();
         if (!db || !window.EmploStartPersonas) { return; }
         db = vaultLib().setPersona(db, key);
@@ -335,20 +362,15 @@
         });
         var persona = window.EmploStartPersonas.get(key);
         if (els.personaContinue) {
-            els.personaContinue.disabled = false;
-            els.personaContinue.textContent = 'Unlock Dashboard as ' + persona.short;
+            els.personaContinue.textContent = 'Open Dashboard as ' + persona.short;
         }
         if (els.personaNote) {
-            els.personaNote.textContent = persona.firstStep ? 'Suggested next: ' + persona.firstStep : '';
+            els.personaNote.textContent = persona.tip || '';
         }
         refreshDash();
-        if (scrollToDash) {
-            var dash = document.getElementById('profile-dashboard');
-            if (dash) { dash.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
-        }
     }
 
-    // ---------------------------------------------------------------- 12-tap survey
+    // ---------------------------------------------------------------- quiz
 
     function renderQuiz() {
         var host = els.questions;
@@ -401,7 +423,7 @@
         back.addEventListener('click', function () {
             if (quiz.index > 0) { quiz.index -= 1; renderQuiz(); }
         });
-        var next = el('button', 'btn btn--teal btn--sm', quiz.index === total - 1 ? 'Score Readiness Bands' : 'Next');
+        var next = el('button', 'btn btn--teal btn--sm', quiz.index === total - 1 ? 'Score & Open Profile' : 'Next');
         next.type = 'button';
         next.disabled = quiz.answers[q.id] == null;
         next.addEventListener('click', function () {
@@ -418,9 +440,9 @@
 
     function feedbackFor(score) {
         var value = Number(score) || 0;
-        if (value >= 30) { return 'Solid proof. We will put this on your Profile Dashboard.'; }
-        if (value >= 15) { return 'Good start. We can sharpen the evidence in two tools.'; }
-        return 'Totally normal. We will tackle this step first without guesswork.';
+        if (value >= 30) { return 'Solid evidence. Ready for your Profile Dashboard.'; }
+        if (value >= 15) { return 'Good baseline. Tools will sharpen the metrics.'; }
+        return 'Noted. We will build this step cleanly.';
     }
 
     function answerQuestion(q, index) {
@@ -451,21 +473,9 @@
         });
         quiz.done = true;
         form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-
-        var retake = el('button', 'btn btn--ghost btn--sm', 'Retake Survey');
-        retake.type = 'button';
-        retake.addEventListener('click', function () {
-            quiz = { index: 0, answers: {}, done: false };
-            if (hidden) { hidden.textContent = ''; }
-            var result = document.getElementById('lane-test-result');
-            if (result) { result.textContent = ''; }
-            renderQuiz();
-        });
-        var result = document.getElementById('lane-test-result');
-        if (result) { result.appendChild(retake); }
-        surveyCollapsed = true;
         refreshDash();
-        document.dispatchEvent(new CustomEvent('emplostart:vault-changed'));
+        showView('profile');
+        setProfileSub('sub-dashboard');
     }
 
     // ---------------------------------------------------------------- story
@@ -486,11 +496,9 @@
         var status = window.EmploStartStory.wordStatus(words);
         els.storyMeter.textContent = words + ' / 300 words' + (
             status === 'good' ? ' · ready' :
-            status === 'over' ? ' · concise trim suggested' :
+            status === 'over' ? ' · long' :
             status === 'start' ? ' · keep going' : ''
         );
-        els.storyMeter.classList.toggle('is-good', status === 'good');
-        els.storyMeter.classList.toggle('is-over', status === 'over');
     }
 
     function loadExample() {
@@ -500,7 +508,6 @@
         if (els.storyWhere) { els.storyWhere.value = example.where; }
         if (els.storyWhat) { els.storyWhat.value = example.what; }
         paintMeter();
-        if (els.storyWho) { els.storyWho.focus(); }
     }
 
     function saveStory() {
@@ -522,40 +529,12 @@
         return result;
     }
 
-    function renderStorySummary(result) {
-        var host = els.storySummary;
-        if (!host || !result) { return; }
-        host.textContent = '';
-        host.hidden = false;
-        host.appendChild(el('p', 'story-summary-head', 'Profile updated from your words'));
-        var chips = el('div', 'story-signals');
-        (result.extracted_signals.length ? result.extracted_signals : ['Saved to dashboard.']).forEach(function (signal) {
-            chips.appendChild(el('span', 'story-chip', signal));
-        });
-        host.appendChild(chips);
-        var actions = el('div', 'actions');
-        result.recommended.tools.forEach(function (tool) {
-            var button = el('button', 'btn btn--ghost btn--sm', 'Open ' + tool.name);
-            button.type = 'button';
-            button.setAttribute('data-nav', 'tool:' + tool.id);
-            actions.appendChild(button);
-        });
-        result.recommended.prompts.forEach(function (id) {
-            var button = el('button', 'btn btn--ghost btn--sm', 'Run Prompt ' + id);
-            button.type = 'button';
-            button.setAttribute('data-nav', 'prompt:' + id);
-            actions.appendChild(button);
-        });
-        host.appendChild(actions);
-    }
-
-    // ---------------------------------------------------------------- Profile Dashboard + Links
+    // ---------------------------------------------------------------- Profile Dashboard
 
     function bandRows(host, bands) {
         if (!host || !vaultLib()) { return; }
         host.textContent = '';
-        var keys = vaultLib().BAND_KEYS;
-        keys.forEach(function (key) {
+        vaultLib().BAND_KEYS.forEach(function (key) {
             var band = bands[key];
             if (!band) { return; }
             var row = el('div', 'vault-band');
@@ -581,7 +560,7 @@
         return '';
     }
 
-    function renderProfileDashboard(db, bands) {
+    function renderProfileDashboard(db) {
         if (!db) { return; }
         var persona = db.persona && window.EmploStartPersonas ? window.EmploStartPersonas.get(db.persona) : null;
         var cp = db.core_profile || {};
@@ -592,14 +571,11 @@
         });
         if (!ctx && db.target_contexts && db.target_contexts.length) { ctx = db.target_contexts[0]; }
 
-        // 01 Who You Are
         var whoTitle = document.getElementById('pd-who-title');
         var whoBody = document.getElementById('pd-who-body');
         var whoMeta = document.getElementById('pd-who-meta');
         if (whoTitle) { whoTitle.textContent = cp.full_name || (persona ? persona.label : 'Candidate Profile'); }
-        if (whoBody) {
-            whoBody.textContent = story.who_am_i || (persona ? persona.tone : 'Pick your persona above or upload your CV to populate Who You Are.');
-        }
+        if (whoBody) { whoBody.textContent = story.who_am_i || (persona ? persona.tone : 'Run Survey to calibrate your identity.'); }
         if (whoMeta) {
             whoMeta.textContent = '';
             if (persona) { whoMeta.appendChild(el('span', 'tag', persona.short)); }
@@ -607,7 +583,6 @@
             if (cp.career_stage) { whoMeta.appendChild(el('span', 'tag', cp.career_stage)); }
         }
 
-        // 02 What You Do
         var doBody = document.getElementById('pd-do-body');
         var doTags = document.getElementById('pd-do-tags');
         var skills = cp.skills || [];
@@ -615,10 +590,10 @@
         var roles = cp.roles_parsed || [];
         if (doBody) {
             if (roles.length || cp.experience_raw) {
-                doBody.textContent = (roles.length ? 'Recent roles: ' + roles.slice(0, 3).join(', ') + '. ' : '') +
+                doBody.textContent = (roles.length ? 'Recent: ' + roles.slice(0, 3).join(', ') + '. ' : '') +
                     (story.where_am_i || (cp.experience_raw ? cp.experience_raw.slice(0, 140) + '...' : ''));
             } else {
-                doBody.textContent = 'No parsed CV, portfolio or role notes yet. Upload or paste your background below.';
+                doBody.textContent = 'No parsed CV or portfolio text yet. Add data in Survey.';
             }
         }
         if (doTags) {
@@ -628,18 +603,16 @@
             });
         }
 
-        // 03 Who You Want To Be
         var wantBody = document.getElementById('pd-want-body');
         var goalInput = document.getElementById('pd-goal-role');
         var targetRole = (ctx && ctx.target_role) || '';
         if (wantBody) {
-            wantBody.textContent = story.what_i_want || (targetRole ? 'Aiming for: ' + targetRole : 'Save a target role below or run Career Pivot Planner.');
+            wantBody.textContent = story.what_i_want || (targetRole ? 'Target lane: ' + targetRole : 'Set your target role under Links & Goal.');
         }
         if (goalInput && !goalInput.matches(':focus') && targetRole && !goalInput.value) {
             goalInput.value = targetRole;
         }
 
-        // Official Profile Links
         var liInput = document.getElementById('pd-linkedin-url');
         var pfInput = document.getElementById('pd-portfolio-url');
         var ghInput = document.getElementById('pd-github-url');
@@ -653,7 +626,7 @@
             [
                 { label: 'LinkedIn', url: cp.linkedin_url },
                 { label: 'Portfolio', url: links[0] },
-                { label: 'GitHub / Work', url: links[1] }
+                { label: 'GitHub', url: links[1] }
             ].forEach(function (entry) {
                 var safe = safeExternalUrl(entry.url);
                 if (!safe) { return; }
@@ -664,14 +637,6 @@
                 linksPills.appendChild(a);
             });
         }
-
-        // Toggle survey gate vs compact bar
-        var surveySection = document.getElementById('survey-section');
-        var toggleBtn = document.getElementById('toggle-survey-collapse');
-        if (surveySection && toggleBtn) {
-            surveySection.hidden = surveyCollapsed;
-            toggleBtn.textContent = surveyCollapsed ? 'Show survey' : 'Hide survey';
-        }
     }
 
     function refreshDash() {
@@ -679,92 +644,46 @@
         if (!db || !vaultLib()) { return; }
         var bands = vaultLib().computeBands(db);
         bandRows(els.dashBands, bands);
-        renderProfileDashboard(db, bands);
+        renderProfileDashboard(db);
 
-        var text = '';
-        var label = 'Open Tool';
-        var target = 'tool:ats';
-        var persona = db.persona && window.EmploStartPersonas ? window.EmploStartPersonas.get(db.persona) : null;
-        var hasStory = Boolean(db.story_300 && db.story_300.raw_text);
-        var hasData = Boolean((db.core_profile && db.core_profile.skills && db.core_profile.skills.length) || (db.core_profile && db.core_profile.linkedin_url));
-        var scored = Object.keys(db.readiness_bands || {}).length > 0;
-
-        if (!db.persona && !hasData) {
-            text = 'Pick your persona above and drop a CV or complete the 12-tap survey to calibrate advice.';
-            label = 'Start Quick Survey';
-            target = 'quiz';
-        } else if (!hasStory && !scored && !hasData) {
-            text = 'Add a CV upload, 300-word note or 12-tap survey so every tool pre-fills for you.';
-            label = 'Process CV / Story';
-            target = 'story';
-        } else {
-            var lowest = lowestBandKey(bands);
-            var step = BAND_TOOLS[lowest] || { label: 'Open Tools', target: 'tools' };
-            text = 'Priority gap: ' + String(lowest || 'evidence').replace(/_/g, ' ') + '. Next direct action: ' + step.label + '.';
-            label = step.label;
-            target = step.target;
+        var lowest = lowestBandKey(bands);
+        var step = BAND_TOOLS[lowest] || { label: 'Open Career Tools', target: 'tools' };
+        if (els.dashNextText) {
+            els.dashNextText.textContent = 'Priority focus: ' + String(lowest || 'evidence').replace(/_/g, ' ') + '. Suggested next: ' + step.label + '.';
         }
-        if (persona && db.persona) {
-            text = persona.short + ' · ' + text;
-        }
-        if (els.dashNextText) { els.dashNextText.textContent = text; }
         if (els.dashNextButton) {
-            els.dashNextButton.textContent = label;
-            els.dashNextButton.setAttribute('data-nav', target);
+            els.dashNextButton.textContent = step.label;
+            els.dashNextButton.setAttribute('data-nav', step.target);
         }
     }
 
     function saveOfficialLinks() {
         var db = read();
         if (!db || !vaultLib()) { return; }
+        var goalVal = ((document.getElementById('pd-goal-role') || {}).value || '').trim();
         var li = (document.getElementById('pd-linkedin-url') || {}).value || '';
         var pf = (document.getElementById('pd-portfolio-url') || {}).value || '';
         var gh = (document.getElementById('pd-github-url') || {}).value || '';
         var portfolioList = [safeExternalUrl(pf), safeExternalUrl(gh)].filter(Boolean);
+
+        if (goalVal) {
+            if (!db.target_contexts || !db.target_contexts.length) {
+                db.target_contexts = [{ id: 'ctx-main', label: goalVal, target_role: goalVal, target_jd: '', target_industry: '', notes: '' }];
+            } else {
+                db.target_contexts[0].target_role = goalVal;
+                db.target_contexts[0].label = goalVal;
+            }
+            db.active_context_id = db.target_contexts[0].id;
+        }
         db = vaultLib().setField(db, 'linkedin_url', safeExternalUrl(li) || li.trim(), 'manual');
         db = vaultLib().setField(db, 'portfolio_links', portfolioList, 'manual');
         write(db);
         refreshDash();
-        notifyTBD('PROFILE LINKS SAVED', 'Your official LinkedIn and Portfolio links are stored locally inside your browser vault.', '');
-    }
-
-    function saveTargetGoal() {
-        var db = read();
-        if (!db || !vaultLib()) { return; }
-        var input = document.getElementById('pd-goal-role');
-        var val = input ? input.value.trim() : '';
-        if (!val) { return; }
-        if (!db.target_contexts || !db.target_contexts.length) {
-            db.target_contexts = [{ id: 'ctx-main', label: val, target_role: val, target_jd: '', target_industry: '', notes: '' }];
-            db.active_context_id = 'ctx-main';
-        } else {
-            db.target_contexts[0].target_role = val;
-            db.target_contexts[0].label = val;
-            db.active_context_id = db.target_contexts[0].id;
-        }
-        write(db);
-        refreshDash();
+        setProfileSub('sub-dashboard');
+        notifyTBD('SAVED LOCALLY', 'Your official profile links and target role are stored in this browser.', '');
     }
 
     // ---------------------------------------------------------------- resources & videos
-
-    function setResourceFilter(filter) {
-        resFilter = filter || 'all';
-        Array.prototype.forEach.call(document.querySelectorAll('[data-res-filter]'), function (btn) {
-            var active = btn.getAttribute('data-res-filter') === resFilter;
-            btn.classList.toggle('is-active', active);
-        });
-        var map = {
-            playbooks: document.getElementById('res-sec-playbooks'),
-            blogs: document.getElementById('res-sec-blogs'),
-            books: document.getElementById('res-sec-books'),
-            challenge: document.getElementById('view-challenge')
-        };
-        Object.keys(map).forEach(function (k) {
-            if (!map[k]) { return; }
-            map[k].hidden = !(resFilter === 'all' || resFilter === k);
-        });
-    }
 
     function openResourceModal(item, kind) {
         var dlg = document.getElementById('resource-dialog');
@@ -781,10 +700,7 @@
         if (item.target && item.actionLabel) {
             actBtn.hidden = false;
             actBtn.textContent = item.actionLabel;
-            actBtn.onclick = function () {
-                dlg.close();
-                navigate(item.target);
-            };
+            actBtn.onclick = function () { dlg.close(); navigate(item.target); };
         } else {
             actBtn.hidden = true;
         }
@@ -792,7 +708,6 @@
     }
 
     function renderResourcesAndVideos(data) {
-        resourcesData = data;
         var pbHost = document.getElementById('res-playbooks-grid');
         var blHost = document.getElementById('res-blogs-grid');
         var bkHost = document.getElementById('res-books-grid');
@@ -806,14 +721,10 @@
                 card.appendChild(el('h3', null, pb.title));
                 card.appendChild(el('p', null, pb.summary));
                 var foot = el('div', 'res-card-foot');
-                var readBtn = el('button', 'btn btn--teal btn--sm', 'Read Playbook');
+                var readBtn = el('button', 'btn btn--teal btn--sm', 'Read');
                 readBtn.type = 'button';
                 readBtn.addEventListener('click', function () { openResourceModal(pb, 'Playbook'); });
-                var goBtn = el('button', 'btn btn--ghost btn--sm', pb.actionLabel || 'Open Tool');
-                goBtn.type = 'button';
-                goBtn.setAttribute('data-nav', pb.target || 'tools');
                 foot.appendChild(readBtn);
-                foot.appendChild(goBtn);
                 card.appendChild(foot);
                 pbHost.appendChild(card);
             });
@@ -827,7 +738,7 @@
                 card.appendChild(el('h3', null, blog.title));
                 card.appendChild(el('p', null, blog.excerpt));
                 var foot = el('div', 'res-card-foot');
-                var btn = el('button', 'btn btn--ghost btn--sm', 'Read Essay');
+                var btn = el('button', 'btn btn--ghost btn--sm', 'Read');
                 btn.type = 'button';
                 btn.addEventListener('click', function () { openResourceModal(blog, 'Blog'); });
                 foot.appendChild(btn);
@@ -844,12 +755,12 @@
                 card.appendChild(el('h3', null, book.title));
                 card.appendChild(el('p', null, book.author + ' · ' + book.takeaway));
                 var foot = el('div', 'res-card-foot');
-                var btn = el('button', 'btn btn--ghost btn--sm', 'Bookmark Read');
+                var btn = el('button', 'btn btn--ghost btn--sm', 'Bookmark');
                 btn.type = 'button';
                 btn.addEventListener('click', function () {
                     var on = btn.getAttribute('data-saved') === '1';
                     btn.setAttribute('data-saved', on ? '0' : '1');
-                    btn.textContent = on ? 'Bookmark Read' : 'Saved to List';
+                    btn.textContent = on ? 'Bookmark' : 'Saved';
                     btn.classList.toggle('btn--teal', !on);
                     btn.classList.toggle('btn--ghost', on);
                 });
@@ -870,16 +781,16 @@
                 card.appendChild(el('h3', null, String(index + 1).padStart(2, '0') + ' · ' + vid.title));
                 card.appendChild(el('p', null, vid.summary));
                 var foot = el('div', 'video-card-foot');
-                var previewBtn = el('button', 'btn btn--ghost btn--sm', 'Preview Brief');
+                var previewBtn = el('button', 'btn btn--ghost btn--sm', 'Preview');
                 previewBtn.type = 'button';
                 previewBtn.addEventListener('click', function () {
                     notifyTBD(
                         'VIDEO IN PRODUCTION · TBD',
-                        vid.title + ' (' + vid.duration + ') is under construction (TBD). Use the live matching tool in the meantime.',
+                        vid.title + ' (' + vid.duration + ') is under construction (TBD). Use the live matching tool now.',
                         vid.fallbackTarget || 'tools'
                     );
                 });
-                var liveBtn = el('button', 'btn btn--teal btn--sm', 'Open Live Tool');
+                var liveBtn = el('button', 'btn btn--teal btn--sm', 'Open Tool');
                 liveBtn.type = 'button';
                 liveBtn.setAttribute('data-nav', vid.fallbackTarget || 'tools');
                 foot.appendChild(previewBtn);
@@ -897,7 +808,7 @@
             .catch(function () { /* local fallback clean */ });
     }
 
-    // ---------------------------------------------------------------- chat tab TBD preview
+    // ---------------------------------------------------------------- chat tab TBD
 
     function handleChatTBD(text) {
         var feed = document.getElementById('chat-tbd-feed');
@@ -910,14 +821,14 @@
 
         notifyTBD(
             'LIVE CHAT TBD · UNDER CONSTRUCTION',
-            'Live mentor & context-aware AI chat is under construction (TBD). Showing verified offline guidance below.',
+            'Live mentor & AI chat is under construction (TBD). Showing verified offline guidance below.',
             ''
         );
 
         var db = read();
         var replyObj = (window.EmploStartCoach && window.EmploStartCoach.answer)
             ? window.EmploStartCoach.answer(q, { persona: db && db.persona })
-            : { title: 'Offline Local Guide', reply: 'Live chat is TBD. Try the Career Tools tab for instant local diagnostics.', actions: [] };
+            : { reply: 'Live chat is TBD. Switch to Career Tools for instant offline evaluation.', actions: [] };
 
         var botMsg = el('div', 'chat-msg chat-msg--bot');
         botMsg.appendChild(el('span', 'tbd-mini', 'TBD PREVIEW · OFFLINE GUIDE'));
@@ -952,38 +863,37 @@
         paintPrivacy();
         if (els.vaultNote) {
             els.vaultNote.textContent = next === 'session'
-                ? 'Shared PC mode active: everything wipes when this tab closes.'
+                ? 'Shared PC mode active: wipes when this tab closes.'
                 : 'Your career draft belongs to you, not an ad network. Everything stays inside this browser.';
         }
     }
 
     function wire() {
-        Array.prototype.forEach.call(document.querySelectorAll('.step-button'), function (button) {
+        var splashBtn = document.getElementById('splash-enter');
+        if (splashBtn) { splashBtn.addEventListener('click', dismissSplash); }
+
+        Array.prototype.forEach.call(document.querySelectorAll('.bottom-tab'), function (button) {
             button.addEventListener('click', function () { showView(button.getAttribute('data-step')); });
         });
 
         document.addEventListener('click', function (event) {
-            var resBtn = event.target.closest && event.target.closest('[data-res-filter]');
-            if (resBtn) {
-                setResourceFilter(resBtn.getAttribute('data-res-filter'));
-                return;
-            }
-            var chatProbe = event.target.closest && event.target.closest('[data-chat-probe]');
-            if (chatProbe) {
-                handleChatTBD(chatProbe.getAttribute('data-chat-probe'));
-                return;
-            }
-            var opener = event.target.closest && event.target.closest('[data-open]');
-            if (opener) {
-                event.preventDefault();
-                openPath(opener.getAttribute('data-open'));
-                return;
-            }
+            var sp = event.target.closest && event.target.closest('[data-survey-pane]');
+            if (sp) { setSurveyPane(sp.getAttribute('data-survey-pane')); return; }
+
+            var ps = event.target.closest && event.target.closest('[data-profile-sub]');
+            if (ps) { setProfileSub(ps.getAttribute('data-profile-sub')); return; }
+
+            var ts = event.target.closest && event.target.closest('[data-tools-sub]');
+            if (ts) { setToolsSub(ts.getAttribute('data-tools-sub')); return; }
+
+            var rf = event.target.closest && event.target.closest('[data-res-filter]');
+            if (rf) { setResourceFilter(rf.getAttribute('data-res-filter')); return; }
+
+            var cp = event.target.closest && event.target.closest('[data-chat-probe]');
+            if (cp) { handleChatTBD(cp.getAttribute('data-chat-probe')); return; }
+
             var nav = event.target.closest && event.target.closest('[data-nav]');
-            if (nav) {
-                event.preventDefault();
-                navigate(nav.getAttribute('data-nav'));
-            }
+            if (nav) { event.preventDefault(); navigate(nav.getAttribute('data-nav')); }
         });
 
         document.addEventListener('emplostart:navigate', function (event) {
@@ -991,7 +901,6 @@
         });
         document.addEventListener('emplostart:vault-changed', refreshDash);
 
-        // Dialog closures
         ['status', 'resource'].forEach(function (prefix) {
             var dlg = document.getElementById(prefix + '-dialog');
             var close = document.getElementById(prefix + '-dialog-close') || document.getElementById(prefix + '-close');
@@ -1011,55 +920,28 @@
             });
         }
 
-        // Survey controls
-        var unlockBtn = document.getElementById('survey-unlock-btn');
-        if (unlockBtn) {
-            unlockBtn.addEventListener('click', function () {
-                var dash = document.getElementById('profile-dashboard');
-                if (dash) { dash.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
-            });
-        }
-        var collapseBtn = document.getElementById('toggle-survey-collapse');
-        if (collapseBtn) {
-            collapseBtn.addEventListener('click', function () {
-                surveyCollapsed = !surveyCollapsed;
-                refreshDash();
-            });
-        }
-        var editSurvey = document.getElementById('edit-survey-btn');
-        if (editSurvey) {
-            editSurvey.addEventListener('click', function () { navigate('survey'); });
-        }
-
         if (els.personaContinue) {
             els.personaContinue.addEventListener('click', function () {
-                if (personaSelected()) {
-                    surveyCollapsed = true;
-                    refreshDash();
-                    var dash = document.getElementById('profile-dashboard');
-                    if (dash) { dash.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
-                }
+                showView('profile');
+                setProfileSub('sub-dashboard');
             });
         }
         if (els.personaSkip) {
             els.personaSkip.addEventListener('click', function () {
-                surveyCollapsed = true;
-                refreshDash();
-                var dash = document.getElementById('profile-dashboard');
-                if (dash) { dash.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
+                showView('profile');
+                setProfileSub('sub-dashboard');
             });
         }
 
         var linksSave = document.getElementById('pd-links-save');
         if (linksSave) { linksSave.addEventListener('click', saveOfficialLinks); }
-        var goalSave = document.getElementById('pd-goal-save');
-        if (goalSave) { goalSave.addEventListener('click', saveTargetGoal); }
+
         var aiAdviceBtn = document.getElementById('pd-ai-advice-btn');
         if (aiAdviceBtn) {
             aiAdviceBtn.addEventListener('click', function () {
                 notifyTBD(
                     'AI ADVISOR · TBD / UNDER CONSTRUCTION',
-                    'Context-aware AI profile critique is under construction (TBD). Use Direct Diagnosis for instant local evaluation.',
+                    'Context-aware AI profile critique is under construction (TBD). Use Direct Diagnosis for instant evaluation.',
                     'tool:ats'
                 );
             });
@@ -1109,7 +991,7 @@
                     ' | Theme: ' + (document.documentElement.getAttribute('data-theme') || 'light');
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(noteText).then(function () {
-                        if (status) { status.textContent = 'Copied local diagnostic line to clipboard.'; }
+                        if (status) { status.textContent = 'Copied local build info.'; }
                     }, function () {
                         if (status) { status.textContent = noteText; }
                     });
@@ -1127,29 +1009,10 @@
             els.storyExtract.addEventListener('click', function () {
                 var result = saveStory();
                 if (result) {
-                    surveyCollapsed = true;
                     refreshDash();
-                    renderStorySummary(result);
-                    var s = document.getElementById('story-summary');
-                    if (s) { s.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' }); }
+                    showView('profile');
+                    setProfileSub('sub-dashboard');
                 }
-            });
-        }
-        if (els.storySave) {
-            els.storySave.addEventListener('click', function () {
-                var db = read();
-                if (!db || !vaultLib()) { return; }
-                var parts = storyText();
-                db = vaultLib().setStory(db, {
-                    raw_text: [parts.who_am_i, parts.where_am_i, parts.what_i_want].filter(Boolean).join('\n\n'),
-                    who_am_i: parts.who_am_i,
-                    where_am_i: parts.where_am_i,
-                    what_i_want: parts.what_i_want,
-                    word_count: window.EmploStartStory ? window.EmploStartStory.countWords(parts.who_am_i + ' ' + parts.where_am_i + ' ' + parts.what_i_want) : 0,
-                    extracted_signals: db.story_300.extracted_signals
-                });
-                write(db);
-                if (els.storyMeter) { els.storyMeter.textContent = 'Saved · ' + db.story_300.word_count + ' / 300 words'; }
             });
         }
     }
@@ -1175,7 +1038,6 @@
         els.storyMeter = document.getElementById('story-meter');
         els.storyExample = document.getElementById('story-example');
         els.storyExtract = document.getElementById('story-extract');
-        els.storySave = document.getElementById('story-save');
         els.storySummary = document.getElementById('story-summary');
         els.dashBands = document.getElementById('dash-bands');
         els.dashNextText = document.getElementById('dash-next-text');
@@ -1191,7 +1053,9 @@
         if (els.questions && window.EmploStartIntake) { renderQuiz(); }
         refreshDash();
         loadResources();
-        showView('profile', false);
+        showView('survey', false);
+
+        window.setTimeout(dismissSplash, 1000);
     }
 
     window.EmploStartApp = {
@@ -1204,6 +1068,7 @@
         saveStory: saveStory,
         renderQuiz: renderQuiz,
         notifyTBD: notifyTBD,
+        dismissSplash: dismissSplash,
         quizState: function () { return quiz; }
     };
 

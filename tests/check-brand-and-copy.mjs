@@ -41,10 +41,14 @@ test('SVG logo marks and favicons contain zero taglines', () => {
   }
 });
 
-test('5-tab application shell, TBD banners, file upload inputs and bottom-taper pages exist', () => {
+test('Splash, Survey-first view, Bottom Tab Navigation, TBD banners, file upload inputs and bottom-taper pages exist without sidebar', () => {
   const html = readText('index.html');
+  assert.ok(!/class="app-rail"/.test(html), 'Sidebar app-rail must be removed in favour of bottom tab navigation');
+  assert.match(html, /id="splash-screen"/);
+  assert.match(html, /id="view-survey"/);
+  assert.match(html, /class="bottom-nav"/);
   ['profile', 'tools', 'resources', 'videos', 'chat'].forEach((tab) => {
-    assert.match(html, new RegExp(`data-step="${tab}"`), 'Missing nav tab: ' + tab);
+    assert.match(html, new RegExp(`data-step="${tab}"`), 'Missing bottom tab: ' + tab);
     assert.match(html, new RegExp(`id="view-${tab}"`), 'Missing view section: ' + tab);
   });
   ['contact', 'help', 'beta'].forEach((page) => {

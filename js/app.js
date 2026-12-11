@@ -423,16 +423,23 @@
 
     function paintMode() {
         var on = AI && AI.consentGiven && AI.consentGiven();
-        badge.textContent = on ? 'AI Opt-In On · Local Engine Active' : 'Web Native · Local Only';
-        badge.setAttribute('data-mode', on ? 'ai' : 'local');
-        toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-        toggle.textContent = on ? 'Disable AI' : (AI && AI.available && AI.available() ? 'Enable AI (opt-in)' : 'AI Mode (TBD)');
-        note.textContent = on
-            ? 'AI mode is on. Text you submit is shared only with your endpoint; local results always run.'
-            : 'Web Native · Local-first browser engine (AI & native apps TBD).';
+        if (badge) {
+            badge.textContent = on ? 'AI Opt-In On' : 'Local · Browser Only';
+            badge.setAttribute('data-mode', on ? 'ai' : 'local');
+        }
+        if (toggle) {
+            toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+            toggle.textContent = on ? 'Disable AI' : (AI && AI.available && AI.available() ? 'Enable AI' : 'AI (TBD)');
+        }
+        if (note) {
+            note.textContent = on
+                ? 'AI mode is on.'
+                : 'Web Native · Local-first browser engine.';
+        }
     }
 
-    if (AI && AI.available && AI.available()) {
+    if (toggle && AI && AI.available && AI.available()) {
+        toggle.hidden = false;
         toggle.disabled = false;
         toggle.addEventListener('click', function () {
             if (AI.consentGiven()) {
@@ -449,13 +456,12 @@
         var cancel = document.getElementById('consent-cancel');
         if (accept) { accept.addEventListener('click', function () { AI.setConsent(true); dialog.close(); paintMode(); }); }
         if (cancel) { cancel.addEventListener('click', function () { dialog.close(); }); }
-    } else {
+    } else if (toggle) {
         toggle.disabled = false;
-        toggle.textContent = 'AI Mode (TBD)';
-        toggle.title = 'Live AI integration is under construction (TBD).';
+        toggle.textContent = 'AI (TBD)';
         toggle.addEventListener('click', function () {
             if (window.EmploStartApp && window.EmploStartApp.notifyTBD) {
-                window.EmploStartApp.notifyTBD('AI Mode Under Construction (TBD)', 'Cloud AI advice is scheduled for the next build. All six local tools and 14 guided prompts work completely offline right now.', 'tools');
+                window.EmploStartApp.notifyTBD('AI Mode Under Construction (TBD)', 'Cloud AI advice is scheduled for the next build. All six local tools run offline right now.', 'tools');
             }
         });
     }
