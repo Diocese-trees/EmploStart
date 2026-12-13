@@ -1,6 +1,13 @@
 /* EmploStart Dark (Obsidian Charcoal) + True AMOLED (#000000) themes.
    Zero cobalt/navy blue tints, zero shadows, crisp #34d399 emerald highlights. */
 
+html.is-theme-switching *,
+html.is-theme-switching *::before,
+html.is-theme-switching *::after {
+  transition: none !important;
+  animation-duration: 0s !important;
+}
+
 html[data-theme="dark"] {
   color-scheme: dark;
 

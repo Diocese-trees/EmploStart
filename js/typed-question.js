@@ -3,15 +3,15 @@
     'use strict';
 
     var QUESTIONS = [
-        'Rejected in twelve seconds by a filter that never read your work?',
+        'The job market is the problem, you are not.',
+        'Take care of your LinkedIn profile without a hassle.',
         'Thirty applications sent, and your inbox is still quiet?',
-        'Years of delivery behind you, yet your headline reads like a template?',
+        'Years of delivery behind you, yet your LinkedIn headline reads like a template?',
         'Changing industries without starting over: how does past proof count?',
         'Why hand over personal data or pay fees just to check your CV?',
         'When asked to walk through your impact, which three resume lines prove it?',
-        'Is your blocker a skill gap, or how your proof is packaged?',
+        'Is your blocker a skill gap, or how your LinkedIn and proof are packaged?',
         'Staring at a blank page at midnight: where do strong applications begin?',
-        'Wouldn\'t you check your ATS match before hitting submit again?',
         'If your career vault stayed 100% inside your browser, what changes?'
     ];
 

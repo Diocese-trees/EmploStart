@@ -49,7 +49,12 @@
         });
     }
 
+    var switchRaf = 0;
+
     function apply(mode, persist) {
+        if (persist) {
+            root.classList.add('is-theme-switching');
+        }
         var norm = (mode === 'dark' || mode === 'amoled') ? mode : 'light';
         if (norm === 'light') {
             root.removeAttribute('data-theme');
@@ -66,6 +71,20 @@
         sync(norm);
 
         if (persist) {
+            void root.offsetWidth;
+            if (switchRaf && window.cancelAnimationFrame) {
+                window.cancelAnimationFrame(switchRaf);
+            }
+            if (window.requestAnimationFrame) {
+                switchRaf = window.requestAnimationFrame(function () {
+                    switchRaf = window.requestAnimationFrame(function () {
+                        root.classList.remove('is-theme-switching');
+                        switchRaf = 0;
+                    });
+                });
+            } else {
+                root.classList.remove('is-theme-switching');
+            }
             try {
                 window.localStorage.setItem(THEME_KEY, norm === 'light' ? 'light' : 'dark');
                 if (norm === 'amoled') { window.localStorage.setItem(AMOLED_KEY, '1'); }
