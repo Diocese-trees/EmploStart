@@ -161,8 +161,13 @@
     };
   }
 
+  var MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB safety cap
+
   async function ingestFile(file) {
     if (!file || !file.name) throw new Error('No file selected');
+    if (typeof file.size === 'number' && file.size > MAX_UPLOAD_BYTES) {
+      throw new Error('File exceeds the 5 MB local safety limit');
+    }
     var name = file.name;
     var ext = name.indexOf('.') !== -1 ? name.split('.').pop().toLowerCase() : 'txt';
     var text = '';

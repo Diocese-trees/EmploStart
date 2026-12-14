@@ -44,11 +44,15 @@
     if (row.some(function (c) { return c !== ''; })) matrix.push(row);
 
     if (matrix.length === 0) return { headers: [], rows: [] };
+    function neutralizeFormula(val) {
+      var s = String(val || '');
+      return /^[=+\-@]/.test(s) ? ("'" + s) : s;
+    }
     var headers = matrix[0].map(function (h) { return h.toLowerCase().replace(/\s+/g, '_'); });
     var rows = matrix.slice(1).map(function (cells) {
       var obj = {};
       headers.forEach(function (h, idx) {
-        obj[h || ('col_' + idx)] = cells[idx] !== undefined ? cells[idx] : '';
+        obj[h || ('col_' + idx)] = cells[idx] !== undefined ? neutralizeFormula(cells[idx]) : '';
       });
       return obj;
     });

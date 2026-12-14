@@ -225,14 +225,6 @@
         if (els.streak) { els.streak.textContent = 'Best streak: ' + stats.streak + (stats.streak === 1 ? ' day' : ' days'); }
         var bar = document.getElementById('challenge-progress');
         if (bar) { bar.setAttribute('aria-valuenow', String(stats.percent)); }
-        var dashText = document.getElementById('dash-challenge-text');
-        if (dashText) {
-            dashText.textContent = stats.completed + ' of 30 days done. Next open day is Day ' + stats.next + '.';
-        }
-        var dashFill = document.getElementById('dash-challenge-fill');
-        if (dashFill) { dashFill.style.width = stats.percent + '%'; }
-        var dashBar = document.getElementById('dash-challenge-progress');
-        if (dashBar) { dashBar.setAttribute('aria-valuenow', String(stats.percent)); }
     }
 
     function renderDetail() {

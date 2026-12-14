@@ -12,6 +12,7 @@ const PRECACHE_URLS = [
   './css/fonts.css',
   './css/theme.css',
   './css/app.css',
+  './js/theme-init.js',
   './js/vault-crypto.js',
   './js/auth-sync.js',
   './js/docx-extract.js',

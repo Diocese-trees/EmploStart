@@ -95,23 +95,6 @@
 
     apply(getMode(), false);
 
-    // Sidebar collapse toggle (persisted)
-    function applyRail(collapsed, persist) {
-        root.classList.toggle('is-rail-collapsed', !!collapsed);
-        var btn = document.getElementById('rail-collapse');
-        if (btn) {
-            btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-            btn.setAttribute('title', collapsed ? 'Expand navigation rail' : 'Collapse navigation rail');
-        }
-        if (persist) {
-            try { window.localStorage.setItem(RAIL_KEY, collapsed ? '1' : '0'); } catch (error) { /* ignore */ }
-        }
-    }
-
-    try {
-        if (window.localStorage.getItem(RAIL_KEY) === '1') { applyRail(true, false); }
-    } catch (error) { /* ignore */ }
-
     document.addEventListener('click', function (event) {
         var themeBtn = event.target.closest && event.target.closest('[data-theme-toggle]');
         if (themeBtn) {
@@ -119,12 +102,6 @@
             var cur = getMode();
             var next = cur === 'light' ? 'dark' : (cur === 'dark' ? 'amoled' : 'light');
             apply(next, true);
-            return;
-        }
-        var railBtn = event.target.closest && event.target.closest('#rail-collapse');
-        if (railBtn) {
-            event.preventDefault();
-            applyRail(!root.classList.contains('is-rail-collapsed'), true);
         }
     });
 

@@ -200,64 +200,26 @@
 
   function bindRouterUI() {
     if (typeof document === 'undefined') return;
-    var form = document.getElementById('ai-convo-form');
-    var log = document.getElementById('ai-convo-log');
     var providerSel = document.getElementById('ai-provider-select');
     var keyInput = document.getElementById('ai-session-key');
-    var enableChk = document.getElementById('ai-convo-enabled');
-    var redactChk = document.getElementById('ai-redact-pii');
     var wipeBtn = document.getElementById('ai-wipe-keys');
-    var msgInput = document.getElementById('ai-convo-input');
+    var statusEl = document.getElementById('settings-tune-status');
 
-    if (!form || !log) return;
-
-    function appendBubble(who, text, badge) {
-      var row = document.createElement('div');
-      row.className = 'ctx-item-row';
-      var body = document.createElement('div');
-      body.className = 'ctx-item-meta';
-      var strong = document.createElement('strong');
-      strong.textContent = who + (badge ? (' · ' + badge) : '');
-      var p = document.createElement('p');
-      p.className = 'panel-note';
-      p.textContent = text;
-      body.appendChild(strong);
-      body.appendChild(p);
-      row.appendChild(body);
-      log.appendChild(row);
-      log.scrollTop = log.scrollHeight;
+    if (keyInput) {
+      keyInput.addEventListener('change', function () {
+        var pid = (providerSel && providerSel.value !== 'auto') ? providerSel.value : 'gemini_free';
+        setSessionKey(pid, keyInput.value.trim());
+        if (statusEl) statusEl.textContent = 'Session API key saved in browser memory only.';
+      });
     }
 
     if (wipeBtn) {
       wipeBtn.addEventListener('click', function () {
         wipeSessionKeys();
         if (keyInput) keyInput.value = '';
-        while (log.firstChild) log.removeChild(log.firstChild);
-        appendBubble('System', 'Session API keys and conversation history wiped from memory.', 'Secured');
+        if (statusEl) statusEl.textContent = 'Session API keys and conversation history wiped from memory.';
       });
     }
-
-    form.addEventListener('submit', async function (ev) {
-      ev.preventDefault();
-      var text = msgInput ? msgInput.value.trim() : '';
-      if (!text) return;
-      var pid = providerSel ? providerSel.value : 'auto';
-      var keyVal = keyInput ? keyInput.value.trim() : '';
-      if (keyVal && pid !== 'auto') setSessionKey(pid, keyVal);
-      else if (keyVal && pid === 'auto') setSessionKey('gemini_free', keyVal);
-
-      appendBubble('You', text);
-      if (msgInput) msgInput.value = '';
-
-      var res = await converse({
-        message: text,
-        aiEnabled: enableChk ? enableChk.checked : false,
-        redactPii: redactChk ? redactChk.checked : true,
-        providerId: pid,
-        apiKey: keyVal
-      });
-      appendBubble('EmploStart AI', res.reply, res.mode + (res.redacted ? ' · PII Redacted' : ''));
-    });
   }
 
   if (typeof document !== 'undefined') {

@@ -982,3 +982,9 @@ html[data-theme="dark"] .tbd-toast {
 .btn { min-height: 38px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; }
 .bottom-nav { border-top: 1px solid rgba(15, 23, 42, 0.08); backdrop-filter: blur(10px); }
 [data-theme="dark"] .bottom-nav { border-top-color: rgba(255, 255, 255, 0.1); }
+
+/* Utility spacing classes replacing inline styles for strict CSP style-src 'self' */
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mb-16 { margin-bottom: 16px; }
+.m-0 { margin: 0; }

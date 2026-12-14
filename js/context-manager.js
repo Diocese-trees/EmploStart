@@ -8,22 +8,45 @@
   'use strict';
 
   var CONTEXT_KEY = 'emplostart:model_context:v1';
+  var STORAGE_PERM_KEY = 'emplostart:storage_perm:v1';
+  var memoryStore = [];
+
+  function hasPersistentPermission() {
+    try {
+      return typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_PERM_KEY) === '1';
+    } catch (_e) {
+      return false;
+    }
+  }
 
   function readContextList() {
     try {
-      if (typeof localStorage === 'undefined') return [];
-      var raw = localStorage.getItem(CONTEXT_KEY);
-      var parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      if (hasPersistentPermission() && typeof localStorage !== 'undefined') {
+        var raw = localStorage.getItem(CONTEXT_KEY);
+        var parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      }
+      if (typeof sessionStorage !== 'undefined') {
+        var sRaw = sessionStorage.getItem(CONTEXT_KEY);
+        if (sRaw) {
+          var sParsed = JSON.parse(sRaw);
+          if (Array.isArray(sParsed)) return sParsed;
+        }
+      }
+      return memoryStore.slice();
     } catch (_e) {
-      return [];
+      return memoryStore.slice();
     }
   }
 
   function writeContextList(list) {
+    memoryStore = Array.isArray(list) ? list.slice() : [];
     try {
-      if (typeof localStorage === 'undefined') return;
-      localStorage.setItem(CONTEXT_KEY, JSON.stringify(list || []));
+      if (hasPersistentPermission() && typeof localStorage !== 'undefined') {
+        localStorage.setItem(CONTEXT_KEY, JSON.stringify(memoryStore));
+      } else if (typeof sessionStorage !== 'undefined') {
+        sessionStorage.setItem(CONTEXT_KEY, JSON.stringify(memoryStore));
+      }
     } catch (_e) {
       /* ignore storage errors */
     }
@@ -52,8 +75,10 @@
   }
 
   function wipeAllContext() {
+    memoryStore = [];
     try {
       if (typeof localStorage !== 'undefined') localStorage.removeItem(CONTEXT_KEY);
+      if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem(CONTEXT_KEY);
     } catch (_e) {
       /* ignore storage errors */
     }

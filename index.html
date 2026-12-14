@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var r=document.documentElement,k='emplowise:theme',a='emplowise:amoled',s=null,am=null,t;try{s=window.localStorage.getItem(k);am=window.localStorage.getItem(a)}catch(e){}t=(s==='dark'||s==='light')?s:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');if(t==='dark'){r.setAttribute('data-theme','dark');if(am==='1')r.setAttribute('data-amoled','1');}var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?(am==='1'?'#000000':'#090E0C'):'#FAFAF8')})();</script>
+<script src="js/theme-init.js"></script>
 <title>EmploStart · Local Career Platform | Emplowise</title>
 <meta name="description" content="EmploStart by Emplowise: complete a short career survey, unlock your private Profile Dashboard, run six local tools, and explore curated resources. Nothing leaves your browser.">
 <meta name="theme-color" content="#FAFAF8">
@@ -153,7 +153,7 @@
         <button type="button" class="btn btn--teal" id="persona-continue">Open My Profile Dashboard</button>
         <button type="button" class="btn btn--ghost" id="persona-skip">Skip Survey</button>
         <span class="panel-hint" id="persona-note" aria-live="polite"></span>
-        <div class="actions" style="margin-top:16px;">
+        <div class="actions">
           <button type="button" class="btn btn--teal" id="survey-complete-btn">Complete Survey &amp; Enter Main App</button>
           <p class="panel-note" id="survey-lock-note" aria-live="polite">Mandatory quick survey before unlocking Your Profile, Helping Hand, and Resources.</p>
         </div>
@@ -219,14 +219,14 @@
       <div class="card">
         <h2>Official Profile Links &amp; Target Role</h2>
         <p class="panel-hint">Saved links appear as verified quick badges across tools and prompts.</p>
-        <div class="pd-link-pills" id="pd-links-pills" style="margin-bottom:.75rem;"></div>
-        <div class="pd-links-form" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+        <div class="pd-link-pills" id="pd-links-pills"></div>
+        <div class="pd-links-form">
           <label>Target role<input type="text" id="pd-goal-role" placeholder="e.g. Data Analyst, Product Lead"></label>
           <label>LinkedIn URL<input type="url" id="pd-linkedin-url" placeholder="https://linkedin.com/in/your-name" autocomplete="off"></label>
           <label>Portfolio / Case Study URL<input type="url" id="pd-portfolio-url" placeholder="https://your-portfolio.example" autocomplete="off"></label>
           <label>GitHub / Work URL<input type="url" id="pd-github-url" placeholder="https://github.com/your-handle" autocomplete="off"></label>
         </div>
-        <div class="actions" style="margin-top:.85rem;">
+        <div class="actions">
           <button type="button" class="btn btn--teal btn--sm" id="pd-links-save">Save Links &amp; Goal</button>
         </div>
       </div>
@@ -249,7 +249,7 @@
           </div>
         </div>
         <p class="panel-hint" id="vault-note" aria-live="polite">Your career draft belongs to you, not an ad network. Everything stays inside this browser.</p>
-        <div class="actions" style="margin-top:16px;">
+        <div class="actions">
           <button type="button" class="btn btn--teal" id="survey-complete-btn">Complete Survey &amp; Enter Main App</button>
           <p class="panel-note" id="survey-lock-note" aria-live="polite">Mandatory quick survey before unlocking Your Profile, Helping Hand, and Resources.</p>
         </div>
@@ -264,12 +264,12 @@
         <p class="kicker">EMPLOWISE × START Framework</p>
         <h1>Your Profile &amp; Career Framework</h1>
       </div>
-      <div class="seg-tabs" style="margin:0;" role="tablist" aria-label="Framework switcher">
+      <div class="seg-tabs" role="tablist" aria-label="Framework switcher">
         <button type="button" class="chip is-active" id="tools-mode-engines" data-tools-sub="tools-engines-pane">Pilot Engines</button>
         <button type="button" class="chip" id="tools-mode-library" data-tools-sub="library">Acronym Framework</button>
       </div>
     </div>
-    <div id="simple-acronym-grid" class="acronym-grid" style="margin-bottom:16px;"></div>
+    <div id="simple-acronym-grid" class="acronym-grid"></div>
 
     <div id="tools-engines-pane">
       <section class="card-soft pilot-quick-card" aria-label="Pilot v1 core workflow">
@@ -319,7 +319,7 @@
           </details>
         </div>
 
-        <div id="ctx-active-list" aria-live="polite" style="margin-top:12px;"></div>
+        <div id="ctx-active-list" aria-live="polite"></div>
       </section>
 
       <section class="context-bar" id="context-bar" aria-label="Target context">
@@ -489,10 +489,10 @@
       </div>
     </div>
 
-    <section class="card" aria-label="Native browser document viewer" style="margin-bottom:16px;">
+    <section class="card" aria-label="Native browser document viewer">
       <h2>Read Natively in Browser (with PDF Download)</h2>
       <div class="seg-tabs" id="res-native-list" role="tablist" aria-label="Native resources"></div>
-      <div id="res-native-viewer" style="margin-top:12px;"></div>
+      <div id="res-native-viewer"></div>
     </section>
 
     <div class="seg-tabs resource-filters" role="group" aria-label="Resource categories">
@@ -604,7 +604,7 @@
       </div>
     </div>
 
-    <div class="card" style="margin-bottom:16px;">
+    <div class="card">
       <h2>Appearance &amp; Custom Version Tuning</h2>
       <div class="compact-form">
         <label>Display Theme (includes True AMOLED)
@@ -641,7 +641,7 @@
         <label>Session API Key (kept in sessionStorage only, cleared on tab close)<input id="ai-session-key" type="password" autocomplete="off" placeholder="Optional free key (AIza... / gsk_... / sk-or-...)"></label>
         <label class="sync-toggle"><input type="checkbox" id="ai-redact-pii" checked> Redact Emails, Phones &amp; IDs before cloud calls</label>
         <label class="sync-toggle"><input type="checkbox" id="settings-storage-perm"> Allow local browser storage persistence (with my permission)</label>
-        <div class="actions" style="margin-top:8px;">
+        <div class="actions">
           <button type="button" class="btn btn--teal btn--sm" id="settings-save-tune">Save Settings</button>
           <button type="button" class="btn btn--ghost btn--sm" id="ai-wipe-keys">Wipe Keys</button>
           <button type="button" class="btn btn--ghost btn--sm" id="settings-replay-tour">Replay Tour</button>
@@ -666,7 +666,7 @@
   <section class="view" id="view-contact" data-view="contact" hidden>
     <div class="view-head">
       <button type="button" class="btn btn--ghost btn--sm" data-nav="profile">Back to Profile</button>
-      <p class="kicker" style="margin-top:.8rem;">Contact Directory</p>
+      <p class="kicker">Contact Directory</p>
       <h1>Contact &amp; Official Links</h1>
       <p class="lede">Emplowise does not collect your data inside EmploStart. Reach our team directly below.</p>
     </div>
@@ -695,7 +695,7 @@
   <section class="view" id="view-help" data-view="help" hidden>
     <div class="view-head">
       <button type="button" class="btn btn--ghost btn--sm" data-nav="profile">Back to Profile</button>
-      <p class="kicker" style="margin-top:.8rem;">Community &amp; Contributor Support</p>
+      <p class="kicker">Community &amp; Contributor Support</p>
       <h1>How You Can Help EmploStart</h1>
       <p class="lede">EmploStart stays permanently free and free of tracking ads.</p>
     </div>
@@ -718,7 +718,7 @@
   <section class="view" id="view-beta" data-view="beta" hidden>
     <div class="view-head">
       <button type="button" class="btn btn--ghost btn--sm" data-nav="profile">Back to Profile</button>
-      <p class="kicker" style="margin-top:.8rem;">Web Native · Future Desktop &amp; Mobile Apps</p>
+      <p class="kicker">Web Native · Future Desktop &amp; Mobile Apps</p>
       <h1>Beta Testing &amp; Platform Roadmap</h1>
       <p class="lede">Web-native local application today, with dedicated Desktop and Native Mobile apps planned ahead.</p>
     </div>
@@ -739,7 +739,7 @@
         <p class="panel-hint">On-the-go bite-size expert videos and quick interview rehearsal cards.</p>
       </article>
     </div>
-    <div class="card" style="margin-top:1rem;">
+    <div class="card">
       <h3>Zero-Telemetry Beta Feedback</h3>
       <div class="actions">
         <button type="button" class="btn btn--teal btn--sm" id="beta-copy-note">Copy Build Info</button>

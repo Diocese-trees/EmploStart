@@ -976,12 +976,6 @@
                 handleChatTBD(txt);
             });
         }
-        var chatOfflineBtn = document.getElementById('chat-open-offline');
-        if (chatOfflineBtn) {
-            chatOfflineBtn.addEventListener('click', function () {
-                if (window.EmploStartCoach) { window.EmploStartCoach.open(); }
-            });
-        }
 
         var betaBtn = document.getElementById('beta-copy-note');
         if (betaBtn) {
@@ -1042,7 +1036,6 @@
         els.dashBands = document.getElementById('dash-bands');
         els.dashNextText = document.getElementById('dash-next-text');
         els.dashNextButton = document.getElementById('dash-next-button');
-        els.privacy = document.getElementById('privacy-toggle');
         els.vaultMode = document.getElementById('vault-mode');
         els.vaultNote = document.getElementById('vault-note');
 

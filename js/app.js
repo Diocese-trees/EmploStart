@@ -417,24 +417,13 @@
     // AI mode toggle and consent (shows bold TBD notice if no endpoint)
     // ------------------------------------------------------------------
     var badge = document.getElementById('mode-badge');
-    var toggle = document.getElementById('ai-toggle');
-    var note = document.getElementById('mode-note');
     var dialog = document.getElementById('consent-dialog');
 
     function paintMode() {
         var on = AI && AI.consentGiven && AI.consentGiven();
         if (badge) {
-            badge.textContent = on ? 'AI Opt-In On' : 'Local · Browser Only';
+            badge.textContent = on ? 'AI Opt-In On' : 'Local · Offline Ready';
             badge.setAttribute('data-mode', on ? 'ai' : 'local');
-        }
-        if (toggle) {
-            toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-            toggle.textContent = on ? 'Disable AI' : (AI && AI.available && AI.available() ? 'Enable AI' : 'AI (TBD)');
-        }
-        if (note) {
-            note.textContent = on
-                ? 'AI mode is on.'
-                : 'Web Native · Local-first browser engine.';
         }
     }
 

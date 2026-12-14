@@ -221,11 +221,9 @@
         els.input = document.getElementById('coach-input');
         els.form = document.getElementById('coach-form');
         els.suggestions = document.getElementById('coach-suggestions');
-        els.launch = document.getElementById('coach-launch');
         els.close = document.getElementById('coach-close');
         if (!els.panel) { return; }
 
-        if (els.launch) { els.launch.addEventListener('click', toggle); }
         if (els.close) { els.close.addEventListener('click', close); }
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape' && openState) { close(); }
