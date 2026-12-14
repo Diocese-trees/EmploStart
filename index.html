@@ -85,7 +85,7 @@
 
         <div class="survey-pane card-soft" id="pane-files">
           <form id="lane-cv-form" class="compact-form">
-            <label>Upload CV or portfolio file (.docx, .txt, .md)<input id="lane-cv-file" type="file" accept=".docx,.txt,.md,text/plain"></label>
+            <label>Upload CV, LinkedIn PDF, or Portfolio (.docx, .pdf, .csv, .txt, .md)<input id="lane-cv-file" type="file" accept=".docx,.pdf,.csv,.txt,.md,application/pdf,text/csv,text/plain"></label>
             <label>Or paste CV, LinkedIn or portfolio summary<textarea id="lane-cv-text" rows="3" placeholder="Paste plain text here for instant local extraction"></textarea></label>
             <div class="actions">
               <button class="btn btn--ghost btn--sm" type="button" id="lane-cv-repair">Clean Paste</button>
@@ -749,6 +749,9 @@
 <script src="js/engines/market.js" defer></script>
 <script src="js/candidate-vault.js" defer></script>
 <script src="js/docx-extract.js" defer></script>
+<script src="js/pdf-extract.js" defer></script>
+<script src="js/csv-extract.js" defer></script>
+<script src="js/profile-ingestor.js" defer></script>
 <script src="js/intake-engine.js" defer></script>
 <script src="js/prompt-compiler.js" defer></script>
 <script src="js/ai.js" defer></script>
