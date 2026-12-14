@@ -2,7 +2,7 @@
  * EmploStart Phase 3: Pilot v1 Engine + Gamified Progress + Strict TBD Gate
  * Pilot v1 Live Modules: ats, master_cv, linkedin_smo, linkedin_pillars, linkedin_types
  * All other modules remain explicitly gated as TBD.
- * Zero innerHTML. Zero fabricated metrics or experience.
+ * Pure DOM element creation. Zero fabricated metrics or experience.
  */
 (function (root) {
   'use strict';
