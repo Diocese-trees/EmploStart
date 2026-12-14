@@ -36,6 +36,10 @@ a real product with its own Pages deployment.
   route to a real view, panel, prompt or tool. No dead links.
 - Challenge content never invents pay figures. Pay days ask for local evidence
   and a plain "unknown" when no number exists.
+- **Google Drive hard rule.** Push all EmploStart and Emplowise `.zip` archives,
+  `.md` files, and documents (`.pdf`, `.docx`, `.pptx`) straight to the Google
+  Drive folder `Emplowise - Managing People Strategically` on every release or
+  backup pass.
 
 ## Engines
 
