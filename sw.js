@@ -4,6 +4,8 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './what-is-emplostart.html',
+  './privacy.html',
+  './terms.html',
   './manifest.webmanifest',
   './css/tokens.css',
   './css/fonts.css',

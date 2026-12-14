@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | EmploStart by Emplowise</title>
+<meta name="description" content="EmploStart Privacy Policy: local-first encrypted browser storage, zero tracking, zero LinkedIn scraping, PII redaction, and on-command deletion.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="site-header app-topbar">
+  <a class="brand" href="index.html" aria-label="Open EmploStart App">
+    <img class="logo logo-light" src="assets/img/logo-emplostart-primary.svg" width="156" height="23" alt="EmploStart">
+    <img class="logo logo-dark" src="assets/img/logo-emplostart-reverse.svg" width="156" height="23" alt="EmploStart">
+  </a>
+  <div class="header-actions">
+    <a class="btn btn--teal btn--sm" href="index.html">Open App</a>
+    <a class="btn btn--ghost btn--sm" href="what-is-emplostart.html">What Is EmploStart?</a>
+    <a class="btn btn--ghost btn--sm" href="terms.html">Terms</a>
+  </div>
+</header>
+
+<main class="app-main-wrap" style="padding-bottom:64px;">
+  <section class="card">
+    <p class="kicker">Legal &amp; Local Privacy · EmploStart</p>
+    <h1>EmploStart Privacy Policy</h1>
+    <p class="lede">Emplowise does not collect your personal career data on EmploStart. Everything runs locally on your device by default.</p>
+  </section>
+
+  <section class="card" style="margin-top:20px;">
+    <h2>1. Local-First Storage &amp; Encryption</h2>
+    <p>Resumes, CVs (<code>.docx</code>, <code>.pdf</code>, <code>.txt</code>, <code>.md</code>), portfolio logs (<code>.csv</code>), LinkedIn Profile PDFs, and questionnaire answers are processed inside your browser and stored locally in IndexedDB (encrypted via WebCrypto AES-GCM-256) and <code>localStorage</code>. Nothing is sent to Emplowise servers.</p>
+    <p>Using <strong>Shared PC</strong> mode wipes persistent local storage when your browser tab closes. Using <strong>Delete</strong> or <strong>Wipe All Context</strong> deletes your stored model context immediately on command.</p>
+
+    <h2>2. Zero LinkedIn Scraping</h2>
+    <p>EmploStart never scrapes LinkedIn URLs, never asks for your LinkedIn password, and never accesses external social accounts. LinkedIn SMO analysis works strictly on the official "Save to PDF" file or profile text you manually supply.</p>
+
+    <h2>3. Opt-In AI &amp; PII Redaction Policy</h2>
+    <p>AI conversation is disabled by default. When you explicitly enable AI and enter a free-tier session API key (Google Gemini Free API, Groq Free Tier, or OpenRouter Free):</p>
+    <ul>
+      <li>Your API key is kept strictly in <code>sessionStorage</code> for the active tab and is never written to Emplowise servers or disk.</li>
+      <li>When <strong>Redact PII</strong> is enabled (default ON), EmploStart automatically masks email addresses, phone numbers, and national ID numbers before sending prompts to external cloud endpoints.</li>
+      <li>If you choose <strong>Local Ollama</strong>, inference stays 100% on <code>127.0.0.1:11434</code> with zero internet transmission.</li>
+    </ul>
+
+    <h2>4. Optional Sync &amp; Contact</h2>
+    <p>If you self-host EmploStart with optional Supabase Free Tier keys, synced vaults are protected by PostgreSQL Row-Level Security so only your authenticated account can access them. Privacy questions: <a href="mailto:abdulhadi.45879@gmail.com">abdulhadi.45879@gmail.com</a>.</p>
+  </section>
+</main>
+</body>
+</html>
