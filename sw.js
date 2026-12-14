@@ -19,6 +19,7 @@ const PRECACHE_URLS = [
   './js/context-manager.js',
   './js/ai.js',
   './js/ai-grounding.js',
+  './js/ai-router.js',
   './docs/EmploStart-User-Manual.pdf'
 ];
 

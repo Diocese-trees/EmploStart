@@ -307,6 +307,35 @@
         <div id="ctx-active-list" aria-live="polite" style="margin-top:12px;"></div>
       </section>
 
+      <section class="card-soft pilot-quick-card" id="ai-chat-card" aria-label="Free AI conversation router">
+        <div class="section-head-inline">
+          <div>
+            <p class="kicker">$0 AI Route · Gemini, Groq, OpenRouter &amp; Local Ollama</p>
+            <h2>AI Conversation (Context-Aware &amp; PII Protected)</h2>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="ai-wipe-keys">Wipe Keys</button>
+        </div>
+        <div class="compact-form">
+          <label class="sync-toggle"><input type="checkbox" id="ai-convo-enabled"> Enable AI Conversation (otherwise stays local deterministic)</label>
+          <label class="sync-toggle"><input type="checkbox" id="ai-redact-pii" checked> Redact Emails, Phones &amp; IDs before cloud calls</label>
+          <label>Free AI Provider
+            <select id="ai-provider-select">
+              <option value="auto">Auto ($0 Priority: Ollama -> Groq -> OpenRouter -> Gemini)</option>
+              <option value="gemini_free">Google Gemini Free API ($0)</option>
+              <option value="groq_free">Groq Free Tier ($0)</option>
+              <option value="openrouter_free">OpenRouter Free ($0)</option>
+              <option value="ollama_local">Local Ollama ($0 Offline)</option>
+            </select>
+          </label>
+          <label>Session API Key (kept in sessionStorage only, cleared on tab close)<input id="ai-session-key" type="password" autocomplete="off" placeholder="Optional free-tier key (AIza... / gsk_... / sk-or-...)"></label>
+        </div>
+        <div id="ai-convo-log" style="max-height:240px;overflow:auto;margin:10px 0;" aria-live="polite"></div>
+        <form id="ai-convo-form" class="compact-form">
+          <label>Ask using your active Model Context<input id="ai-convo-input" type="text" placeholder="e.g. Audit my LinkedIn headline or improve my Master CV bullets"></label>
+          <button type="submit" class="btn btn--teal btn--sm">Send</button>
+        </form>
+      </section>
+
       <section class="context-bar" id="context-bar" aria-label="Target context">
         <label for="engine-context">Context</label>
         <select id="engine-context"></select>
@@ -807,6 +836,7 @@
 <script src="js/prompt-compiler.js" defer></script>
 <script src="js/ai.js" defer></script>
 <script src="js/ai-grounding.js" defer></script>
+<script src="js/ai-router.js" defer></script>
 <script src="js/theme.js" defer></script>
 <script src="js/personas.js" defer></script>
 <script src="js/story-parser.js" defer></script>
