@@ -1,11 +1,13 @@
 # EmploStart
 
-A permanently free, web-native local career platform by **Emplowise HR Services** (`Karachi, Pakistan`). Everything runs inside your browser with zero accounts, zero tracking ads, and explicit local privacy: **Emplowise does not collect your data.** Standalone Desktop and Native Mobile applications are planned in future.
+A permanently free, web-native local career platform by **Emplowise** (`https://emplowise.vercel.app`), live at **`https://emplostart.vercel.app`**. Built around the core principle **"The job market is the problem, you are not."**, EmploStart helps candidates fix their LinkedIn profile and career readiness inside their browser with zero accounts, zero tracking ads, and explicit local privacy: **Emplowise does not collect your data.** Standalone Desktop and Native Mobile applications are planned in future.
 
-## Five-Tab Platform Structure
+## Five-Tab Platform & Fixed Bottom Navigation
+
+A single viewport-locked bottom navigation bar (`.bottom-nav`) keeps all five core destinations one tap away across mobile, tablet, and desktop screens, opening with a guided onboarding survey right after the splash reveal.
 
 1. **Profile Dashboard (`#view-profile`)**
-   Unlocks after a quick persona + guided survey (or importing a CV, Portfolio or LinkedIn text) and organises your career workspace into four quadrants:
+   Unlocks after a quick persona + guided survey (or importing a CV, Portfolio or LinkedIn text) and organizes your career workspace into four quadrants:
    - **Who You Are:** Active persona and candidate stage.
    - **What You Do:** Parsed roles, skills, tools and verified evidence.
    - **Who You Want To Be:** Target direction editor and goal state.
@@ -44,12 +46,13 @@ A permanently free, web-native local career platform by **Emplowise HR Services*
 ## Brand Kit 2026 & Theme System
 
 - **Typography:** Self-hosted `Outfit` (`600`, `700`) display + `Plus Jakarta Sans` (`400`, `500`, `600`) body (`css/fonts.css`).
-- **Display Modes:** Light (`#FAFAF8`), Obsidian Dark (`#090E0C`), and True AMOLED (`#000000`) with `#065F46` / `#34D399` Forest & Emerald highlights.
+- **Instant Tri-Theme Polarity:** Light (`#FAFAF8`), Obsidian Dark (`#090E0C`), and True AMOLED (`#000000`) with `#065F46` / `#34D399` Forest & Emerald accents and single-frame instant switching.
+- **Production Deployment:** Hosted on Vercel (`https://emplostart.vercel.app`) with automated link continuity back to Emplowise (`https://emplowise.vercel.app`).
 
 ## Run Locally & Verify
 
 ```bash
 npm run serve      # python3 -m http.server 8080
-npm test           # Engines, challenge, guided app, intake, prompt mirrors, brand & copy QA
+npm test           # 56 deterministic checks (engines, challenge, guided app, intake, prompt mirrors, brand & copy QA)
 npm run mirrors    # Regenerate api/prompts/P01.txt - P14.txt from JSON
 ```
