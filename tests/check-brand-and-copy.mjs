@@ -47,7 +47,7 @@ test('Splash, Survey-first view, Bottom Tab Navigation, TBD banners, file upload
   assert.match(html, /id="splash-screen"/);
   assert.match(html, /id="view-survey"/);
   assert.match(html, /class="bottom-nav"/);
-  ['profile', 'tools', 'resources', 'videos', 'chat'].forEach((tab) => {
+  ['profile', 'chat', 'videos', 'resources', 'settings'].forEach((tab) => {
     assert.match(html, new RegExp(`data-step="${tab}"`), 'Missing bottom tab: ' + tab);
     assert.match(html, new RegExp(`id="view-${tab}"`), 'Missing view section: ' + tab);
   });
