@@ -182,16 +182,16 @@ html[data-theme="dark"] .typed-stage-brand { color: var(--emerald-glow); }
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 45;
+  width: 100%;
+  z-index: 60;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: .25rem;
-  max-width: 820px;
-  margin: 0 auto .65rem;
-  padding: .4rem .5rem;
-  border-radius: var(--radius);
+  gap: .35rem;
+  margin: 0;
+  padding: .42rem max(var(--gutter), env(safe-area-inset-left, 0px)) calc(.42rem + env(safe-area-inset-bottom, 0px));
+  border-radius: 0;
   background: var(--surface-card);
-  outline: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .bottom-tab {
@@ -232,8 +232,6 @@ html[data-theme="dark"] .typed-stage-brand { color: var(--emerald-glow); }
   vertical-align: middle;
 }
 .bottom-tab[aria-current="step"] .tab-dot { background: rgba(255,255,255,.22); color: #fff; }
-  background: var(--ice); color: var(--emerald-forest); white-space: nowrap;
-}
 .status-pill[data-mode="ai"] { background: var(--emerald-forest); color: #fff; }
 
 .privacy-badge {
