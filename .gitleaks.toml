@@ -1,0 +1,12 @@
+title = "EmploStart Secret Guardrails"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow sanitized example placeholders and test fixtures"
+paths = [
+  '''^\.env\.example$''',
+  '''^README\.md$''',
+  '''^tests/.*''',
+]

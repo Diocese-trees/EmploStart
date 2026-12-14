@@ -4,3 +4,9 @@ _site/
 *.log
 .vercel
 .env*
+!.env.example
+*.sqlite
+*.db
+*.pem
+*.p12
+/backups/
