@@ -944,3 +944,7 @@ html[data-theme="dark"] .tbd-toast {
 .quest-chip.is-done { background: rgba(6, 95, 70, 0.14); color: var(--accent, #065f46); font-weight: 600; }
 .pilot-quick-card { margin-bottom: 16px; }
 .pilot-summary-card { margin-top: 12px; padding: 12px 14px; }
+
+.ctx-grid { display: grid; gap: 12px; margin-top: 10px; }
+.ctx-item-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(15, 23, 42, 0.04); margin-top: 8px; }
+.ctx-item-meta { flex: 1; min-width: 0; }

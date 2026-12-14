@@ -16,6 +16,7 @@ const PRECACHE_URLS = [
   './js/csv-extract.js',
   './js/profile-ingestor.js',
   './js/pilot-v1.js',
+  './js/context-manager.js',
   './js/ai.js',
   './js/ai-grounding.js',
   './docs/EmploStart-User-Manual.pdf'

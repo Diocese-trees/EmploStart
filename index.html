@@ -274,6 +274,39 @@
         <div id="pilot-output-box" aria-live="polite"></div>
       </section>
 
+      <section class="card-soft pilot-quick-card" id="context-manager-card" aria-label="Interactive model context">
+        <div class="section-head-inline">
+          <div>
+            <p class="kicker">Model Context · Delete On Command</p>
+            <h2>Feed Context to the Model</h2>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="ctx-wipe-all">Wipe All Context</button>
+        </div>
+        <p class="panel-note" id="ctx-status-line" aria-live="polite">Add details, PDF/DOCX/CSV files, or questionnaire answers. Delete any item anytime.</p>
+
+        <div class="ctx-grid">
+          <form id="ctx-details-form" class="compact-form">
+            <label>Detail label<input id="ctx-detail-label" type="text" placeholder="e.g. Target Industry or Portfolio Note"></label>
+            <label>Details for model<textarea id="ctx-detail-text" rows="2" placeholder="Paste target job notes, verified outcomes, or constraints"></textarea></label>
+            <button type="submit" class="btn btn--teal btn--sm">Add Details</button>
+          </form>
+
+          <div class="compact-form">
+            <label>Upload PDF, DOCX, or CSV (CV, Portfolio, LinkedIn PDF)<input id="ctx-file-input" type="file" accept=".pdf,.docx,.csv,.txt,.md,application/pdf,text/csv,text/plain"></label>
+          </div>
+
+          <form id="ctx-quiz-form" class="compact-form">
+            <label>1. Primary focus<select id="ctx-q-focus"><option value="ATS Resume Match">ATS Resume Match</option><option value="Master CV Polish">Master CV Polish</option><option value="LinkedIn SMO">LinkedIn SMO</option><option value="LinkedIn Content Pillars">LinkedIn Content Pillars</option></select></label>
+            <label>2. Main bottleneck<select id="ctx-q-blocker"><option value="Missing metrics">Missing metrics</option><option value="Keyword mismatch">Keyword mismatch</option><option value="Career pivot framing">Career pivot framing</option><option value="Low recruiter visibility">Low recruiter visibility</option></select></label>
+            <label>3. Proof priority<select id="ctx-q-proof"><option value="Verified numbers">Verified numbers</option><option value="Process playbooks">Process playbooks</option><option value="Case breakdowns">Case breakdowns</option></select></label>
+            <label>4. Target timeline<select id="ctx-q-timeline"><option value="Immediate (0-30 days)">Immediate (0-30 days)</option><option value="Short-term (1-3 months)">Short-term (1-3 months)</option><option value="Exploratory">Exploratory</option></select></label>
+            <button type="submit" class="btn btn--teal btn--sm">Save Questionnaire</button>
+          </form>
+        </div>
+
+        <div id="ctx-active-list" aria-live="polite" style="margin-top:12px;"></div>
+      </section>
+
       <section class="context-bar" id="context-bar" aria-label="Target context">
         <label for="engine-context">Context</label>
         <select id="engine-context"></select>
@@ -787,6 +820,7 @@
 <script src="js/vault-crypto.js" defer></script>
 <script src="js/auth-sync.js" defer></script>
 <script src="js/pilot-v1.js" defer></script>
+<script src="js/context-manager.js" defer></script>
 <script src="js/typed-question.js" defer></script>
 </body>
 </html>
