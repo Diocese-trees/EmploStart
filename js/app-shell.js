@@ -149,13 +149,18 @@
     var views = document.querySelectorAll('main > .view');
     views.forEach(function (v) {
       var target = v.getAttribute('data-view');
-      v.hidden = target !== viewName;
+      var show = target === viewName;
+      v.hidden = !show;
+      v.style.display = show ? 'block' : 'none';
     });
     var tabs = document.querySelectorAll('.bottom-nav .bottom-tab');
     tabs.forEach(function (t) {
       var step = t.getAttribute('data-step');
       t.classList.toggle('is-active', step === viewName);
     });
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }
 
   function updateSurveyGateUI() {
@@ -393,9 +398,11 @@
     }
 
     document.querySelectorAll('.bottom-nav .bottom-tab, [data-nav]').forEach(function (el) {
-      el.addEventListener('click', function () {
+      el.addEventListener('click', function (ev) {
         var step = el.getAttribute('data-step') || el.getAttribute('data-nav');
         if (!step || step.indexOf('page:') === 0 || step === 'status') return;
+        ev.preventDefault();
+        ev.stopPropagation();
         if (!hasSurveyCompleted() && step !== 'survey') {
           var note = document.getElementById('survey-lock-note');
           if (note) note.textContent = 'Please complete the quick survey above first to unlock the main app.';
@@ -403,7 +410,7 @@
           return;
         }
         switchToView(step);
-      });
+      }, true);
     });
 
     // Settings Tab Controls
