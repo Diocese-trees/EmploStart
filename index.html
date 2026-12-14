@@ -43,16 +43,16 @@
     <img class="logo logo-dark" src="assets/img/logo-emplostart-reverse.svg" width="156" height="23" alt="EmploStart">
   </a>
   <div class="header-actions">
-    <a class="btn btn--ghost btn--sm" href="what-is-emplostart.html">What Is EmploStart?</a>
-    <a class="btn btn--ghost btn--sm" href="docs/EmploStart-User-Manual.pdf" target="_blank" rel="noopener">PDF Manual</a>
-    <a class="btn btn--ghost btn--sm" href="https://emplowise.vercel.app/" target="_blank" rel="noopener">Emplowise</a>
-    <button type="button" class="status-pill" id="mode-badge" data-mode="local" title="Switch between 100% Local Offline mode and optional $0 Cloud Sync">Local · Offline Ready</button>
-    <button type="button" class="btn btn--ghost btn--sm" id="ai-toggle" aria-pressed="false" hidden>AI Mode</button>
-    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch display theme" aria-pressed="false">
-      <span aria-hidden="true">◐</span><span data-theme-text>Light</span>
+    <a class="btn btn--ghost btn--sm icon-btn" href="docs/EmploStart-User-Manual.pdf" target="_blank" rel="noopener" title="Docs (PDF Manual)" aria-label="Docs">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    </a>
+    <button type="button" class="btn btn--ghost btn--sm icon-btn" id="install-app-btn" title="Install EmploStart Web App" aria-label="Install app">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     </button>
-    <button type="button" class="privacy-toggle" id="privacy-toggle" aria-pressed="false" title="Wipe local data when tab closes">Shared PC</button>
-    <button type="button" class="coach-launch" id="coach-launch" aria-expanded="false" aria-controls="coach">Guide</button>
+    <button type="button" class="status-pill" id="mode-badge" data-mode="local" title="Local Offline / Sync Mode">Local · Offline Ready</button>
+    <button type="button" class="btn btn--ghost btn--sm icon-btn" data-nav="settings" title="Settings" aria-label="Settings">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
   </div>
 </header>
 
@@ -70,9 +70,12 @@
     </div>
 
     <div class="survey-hero card">
+      <div class="memory-warning" role="note">
+        <strong>Memory &amp; Privacy Notice:</strong> All uploaded files and session context are stored in browser memory until cleared or saved locally with your permission in Settings.
+      </div>
       <div class="quest-strip" id="pilot-quest-strip" aria-label="Pilot v1 progress"></div>
       <h1>The job market is the problem, you are not.</h1>
-      <p class="lede">Take care of your LinkedIn profile without a hassle. Drop your CV, LinkedIn or portfolio below to build your personal Profile Dashboard locally inside your browser.</p>
+      <p class="lede">Complete this quick survey to unlock your workspace. Drop your CV, LinkedIn PDF, or portfolio below.</p>
 
       <div class="survey-step-block">
         <h2>1. Pick your current lane</h2>
@@ -150,6 +153,10 @@
         <button type="button" class="btn btn--teal" id="persona-continue">Open My Profile Dashboard</button>
         <button type="button" class="btn btn--ghost" id="persona-skip">Skip Survey</button>
         <span class="panel-hint" id="persona-note" aria-live="polite"></span>
+        <div class="actions" style="margin-top:16px;">
+          <button type="button" class="btn btn--teal" id="survey-complete-btn">Complete Survey &amp; Enter Main App</button>
+          <p class="panel-note" id="survey-lock-note" aria-live="polite">Mandatory quick survey before unlocking Your Profile, Helping Hand, and Resources.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -242,6 +249,10 @@
           </div>
         </div>
         <p class="panel-hint" id="vault-note" aria-live="polite">Your career draft belongs to you, not an ad network. Everything stays inside this browser.</p>
+        <div class="actions" style="margin-top:16px;">
+          <button type="button" class="btn btn--teal" id="survey-complete-btn">Complete Survey &amp; Enter Main App</button>
+          <p class="panel-note" id="survey-lock-note" aria-live="polite">Mandatory quick survey before unlocking Your Profile, Helping Hand, and Resources.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -250,14 +261,15 @@
   <section class="view" id="view-tools" data-view="tools" hidden>
     <div class="section-head-inline">
       <div>
-        <p class="kicker">Local Tools &amp; Acronym Prompts</p>
-        <h1>Career Toolkit</h1>
+        <p class="kicker">EMPLOWISE × START Framework</p>
+        <h1>Your Profile &amp; Career Framework</h1>
       </div>
-      <div class="seg-tabs" style="margin:0;" role="tablist" aria-label="Tools switcher">
-        <button type="button" class="chip is-active" id="tools-mode-engines" data-tools-sub="tools-engines-pane">6 Tools</button>
-        <button type="button" class="chip" id="tools-mode-library" data-tools-sub="library">14 Prompts (E×S)</button>
+      <div class="seg-tabs" style="margin:0;" role="tablist" aria-label="Framework switcher">
+        <button type="button" class="chip is-active" id="tools-mode-engines" data-tools-sub="tools-engines-pane">Pilot Engines</button>
+        <button type="button" class="chip" id="tools-mode-library" data-tools-sub="library">Acronym Framework</button>
       </div>
     </div>
+    <div id="simple-acronym-grid" class="acronym-grid" style="margin-bottom:16px;"></div>
 
     <div id="tools-engines-pane">
       <section class="card-soft pilot-quick-card" aria-label="Pilot v1 core workflow">
@@ -498,10 +510,16 @@
   <section class="view" id="view-resources" data-view="resources" hidden>
     <div class="section-head-inline">
       <div>
-        <p class="kicker">Playbooks · Blogs · Books · 30-Day Plan</p>
-        <h1>Resources Library</h1>
+        <p class="kicker">Guides · FAQ · Playbooks · Do's &amp; Don'ts · Outreach</p>
+        <h1>Resources</h1>
       </div>
     </div>
+
+    <section class="card" aria-label="Native browser document viewer" style="margin-bottom:16px;">
+      <h2>Read Natively in Browser (with PDF Download)</h2>
+      <div class="seg-tabs" id="res-native-list" role="tablist" aria-label="Native resources"></div>
+      <div id="res-native-viewer" style="margin-top:12px;"></div>
+    </section>
 
     <div class="seg-tabs resource-filters" role="group" aria-label="Resource categories">
       <button type="button" class="chip is-active" data-res-filter="playbooks">Playbooks</button>
@@ -559,48 +577,102 @@
 
   <!-- ========================================================= TAB 4: VIDEOS -->
   <section class="view" id="view-videos" data-view="videos" hidden>
-    <div class="tbd-banner" role="status">
-      <span class="tbd-badge">UNDER CONSTRUCTION · TBD</span>
+    <div class="section-head-inline">
       <div>
-        <strong>Bite-Size Expert Videos Are In Production</strong>
-        <p>Short 2–4 minute video briefings are currently being built (TBD). Preview any planned lesson or jump straight to the matching live tool.</p>
+        <p class="kicker">Locked IP · Topic Bars &amp; Episode Thumbnails</p>
+        <h1>Videos</h1>
       </div>
+      <span class="tbd-badge">GREYED OUT · LOCKED IP</span>
     </div>
 
     <div class="video-grid" id="videos-grid"></div>
   </section>
 
-  <!-- =========================================================== TAB 5: CHAT -->
+  <!-- =================================================== TAB 5: YOUR HELPING HAND -->
   <section class="view" id="view-chat" data-view="chat" hidden>
     <div class="tbd-banner" role="status">
-      <span class="tbd-badge">LIVE CHAT · TBD / UNDER CONSTRUCTION</span>
+      <span class="tbd-badge">ALPHA TESTING · EMPLOBOT</span>
       <div>
-        <strong>Live Mentor &amp; Profile-Aware AI Chat Is Not Active Yet</strong>
-        <p>Built to give you essential, high-signal advice only. Sending a prompt now previews the bold TBD status and replies from our verified Offline Guide.</p>
+        <strong>Your Helping Hand (Powered by Emplobot Alpha)</strong>
+        <p>Short experiment: ask Emplobot about job history, career planning, outreach tactics, platforms, and job boards. Enable AI in Settings to connect Gemini, Groq, OpenRouter, or Ollama.</p>
       </div>
     </div>
 
     <div class="card chat-workspace">
       <div class="chat-feed" id="chat-tbd-feed" aria-live="polite">
         <div class="chat-msg chat-msg--bot">
-          <span class="tbd-mini">SYSTEM · TBD</span>
-          <p>Live mentor and profile-aware AI chat is under construction (TBD). Tap a question below or type your own to test the preview.</p>
+          <span class="tbd-mini">EMPLOBOT · ALPHA</span>
+          <p>Ask me about your job history, career planning, outreach tactics, or job boards. If you ask beyond my local notes, I will ask a targeted follow-up question.</p>
         </div>
       </div>
 
       <div class="chat-quick-chips">
-        <button type="button" class="chip" data-chat-probe="How should I prepare for an ATS screening check?">ATS Strategy</button>
-        <button type="button" class="chip" data-chat-probe="Where do I start my career pivot?">Career Pivot</button>
-        <button type="button" class="chip" data-chat-probe="How do I negotiate a fair wage without guessing?">Fair Wage</button>
-        <button type="button" class="chip" data-chat-probe="What happens to my browser data?">Data Privacy</button>
+        <button type="button" class="chip" data-chat-probe="How should I frame my job history?">Job History</button>
+        <button type="button" class="chip" data-chat-probe="What outreach method and tactics work best?">Outreach Tactics</button>
+        <button type="button" class="chip" data-chat-probe="Which platforms and job boards should I target?">Platforms &amp; Boards</button>
+        <button type="button" class="chip" data-chat-probe="How do I build a career pivot plan?">Career Planning</button>
       </div>
 
       <form class="chat-compose" id="chat-tbd-form">
-        <label class="sr-only" for="chat-tbd-input">Ask mentor or AI chat (TBD)</label>
-        <input type="text" id="chat-tbd-input" placeholder="Ask about your pivot, CV gaps, interviews or offers (TBD preview)">
-        <button type="submit" class="btn btn--teal btn--sm">Send</button>
-        <button type="button" class="btn btn--ghost btn--sm" id="chat-open-offline">Offline Guide</button>
+        <label class="sr-only" for="chat-tbd-input">Ask Emplobot Alpha</label>
+        <input type="text" id="chat-tbd-input" placeholder="Ask about job history, outreach, platforms, or career plans">
+        <button type="submit" class="btn btn--teal btn--sm">Ask Emplobot</button>
       </form>
+    </div>
+  </section>
+
+  <!-- ===================================================== TAB 6: SETTINGS -->
+  <section class="view" id="view-settings" data-view="settings" hidden>
+    <div class="section-head-inline">
+      <div>
+        <p class="kicker">Preferences · Theme · LLM Keys · Install</p>
+        <h1>Settings</h1>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h2>Appearance &amp; Custom Version Tuning</h2>
+      <div class="compact-form">
+        <label>Display Theme (includes True AMOLED)
+          <select id="settings-theme-select">
+            <option value="light">Light (#FAFAF8)</option>
+            <option value="dark">Obsidian Dark (#090E0C)</option>
+            <option value="amoled">True AMOLED (#000000)</option>
+          </select>
+        </label>
+        <label>Emplobot Reply Length
+          <select id="settings-reply-lines">
+            <option value="2">2 lines (compact)</option>
+            <option value="3" selected>3 lines (balanced)</option>
+            <option value="4">4 lines (detailed)</option>
+          </select>
+        </label>
+        <label>Tone &amp; Coaching Style
+          <select id="settings-tone">
+            <option value="direct" selected>Direct Corporate</option>
+            <option value="mentor">Guided Mentor</option>
+            <option value="checklist">Action Checklist</option>
+          </select>
+        </label>
+        <label class="sync-toggle"><input type="checkbox" id="settings-ai-toggle"> Enable AI Mode (opt-in Gemini / Groq / OpenRouter / Ollama)</label>
+        <label class="sync-toggle"><input type="checkbox" id="settings-storage-perm"> Allow local browser storage persistence (with my permission)</label>
+        <div class="actions" style="margin-top:8px;">
+          <button type="button" class="btn btn--teal btn--sm" id="settings-save-tune">Save Tuning</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="settings-replay-tour">Replay Guided Tour</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="settings-install-btn">Install Web App</button>
+        </div>
+        <p class="panel-hint" id="settings-tune-status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Connect Your Own Gemini or Free LLM API</h2>
+      <p class="panel-note">Anybody can connect their own free-tier API key (stored strictly in <code>sessionStorage</code>, cleared on tab close) or run Ollama locally:</p>
+      <ol>
+        <li>Get a free key from Google AI Studio (<code>AIza...</code>), Groq (<code>gsk_...</code>), or OpenRouter (<code>sk-or-...</code>).</li>
+        <li>Toggle <strong>Enable AI Mode</strong> above, then open <strong>Your Profile -&gt; AI Conversation</strong> and paste your key.</li>
+        <li>Keep <strong>Redact Emails, Phones &amp; IDs</strong> checked so PII stays masked before leaving your browser.</li>
+      </ol>
     </div>
   </section>
 
@@ -699,11 +771,13 @@
     <span>Web-native local application today · Desktop &amp; Mobile native apps in future.</span>
   </div>
   <nav class="foot-links" aria-label="Bottom taper links">
+    <a class="link-button" href="what-is-emplostart.html">What Is EmploStart?</a> ·
     <a class="link-button" href="https://emplowise.vercel.app/" target="_blank" rel="noopener">Emplowise</a> ·
+    <a class="link-button" href="privacy.html">Privacy Policy</a> ·
+    <a class="link-button" href="terms.html">Terms</a> ·
+    <a class="link-button" href="more.html">More</a> ·
     <button type="button" class="link-button" data-nav="page:contact">Contact</button> ·
-    <button type="button" class="link-button" data-nav="page:help">How you can help EmploStart</button> ·
-    <button type="button" class="link-button" data-nav="page:beta">Beta testing</button> ·
-    <button type="button" class="link-button" data-nav="status">Status</button>
+    <button type="button" class="link-button" data-nav="page:beta">Beta testing</button>
   </nav>
 </footer>
 
@@ -711,25 +785,38 @@
 <nav class="bottom-nav" aria-label="Primary app tabs">
   <button type="button" class="bottom-tab" data-step="profile">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
-    <span>Profile</span>
+    <span>Your Profile</span>
   </button>
-  <button type="button" class="bottom-tab" data-step="tools">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-    <span>Tools</span>
+  <button type="button" class="bottom-tab" data-step="chat">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Helping Hand <em class="tab-dot">ALPHA</em></span>
+  </button>
+  <button type="button" class="bottom-tab" data-step="videos">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+    <span>Videos</span>
   </button>
   <button type="button" class="bottom-tab" data-step="resources">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
     <span>Resources</span>
   </button>
-  <button type="button" class="bottom-tab" data-step="videos">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-    <span>Videos <em class="tab-dot">TBD</em></span>
-  </button>
-  <button type="button" class="bottom-tab" data-step="chat">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    <span>Chat <em class="tab-dot">TBD</em></span>
+  <button type="button" class="bottom-tab" data-step="settings">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>Settings</span>
   </button>
 </nav>
+
+<div class="tour-overlay" id="tour-overlay" role="dialog" aria-modal="true" aria-labelledby="tour-title" hidden>
+  <div class="tour-cursor" id="tour-cursor" aria-hidden="true"></div>
+  <div class="tour-card card">
+    <p class="kicker">Guided Tour</p>
+    <h2 id="tour-title">Welcome to EmploStart</h2>
+    <p id="tour-body"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn--ghost btn--sm" id="tour-skip">Skip Tour</button>
+      <button type="button" class="btn btn--teal btn--sm" id="tour-next">Next</button>
+    </div>
+  </div>
+</div>
 
 <!-- Persistent Offline Coach Drawer -->
 <aside class="coach" id="coach" aria-hidden="true" aria-labelledby="coach-title">
@@ -837,6 +924,7 @@
 <script src="js/ai.js" defer></script>
 <script src="js/ai-grounding.js" defer></script>
 <script src="js/ai-router.js" defer></script>
+<script src="js/app-shell.js" defer></script>
 <script src="js/theme.js" defer></script>
 <script src="js/personas.js" defer></script>
 <script src="js/story-parser.js" defer></script>

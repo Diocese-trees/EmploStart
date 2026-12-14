@@ -6,6 +6,7 @@ const PRECACHE_URLS = [
   './what-is-emplostart.html',
   './privacy.html',
   './terms.html',
+  './more.html',
   './manifest.webmanifest',
   './css/tokens.css',
   './css/fonts.css',
@@ -22,6 +23,7 @@ const PRECACHE_URLS = [
   './js/ai.js',
   './js/ai-grounding.js',
   './js/ai-router.js',
+  './js/app-shell.js',
   './docs/EmploStart-User-Manual.pdf'
 ];
 

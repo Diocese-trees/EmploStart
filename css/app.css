@@ -948,3 +948,20 @@ html[data-theme="dark"] .tbd-toast {
 .ctx-grid { display: grid; gap: 12px; margin-top: 10px; }
 .ctx-item-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(15, 23, 42, 0.04); margin-top: 8px; }
 .ctx-item-meta { flex: 1; min-width: 0; }
+
+/* Phase 8: Web-Native App Shell, Memory Warning, Tour, Greyed Videos & Simple Acronym */
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: 6px 8px; }
+.memory-warning { background: rgba(6, 95, 70, 0.08); border-left: 3px solid var(--accent, #065f46); padding: 10px 12px; border-radius: 6px; font-size: 0.88rem; margin-bottom: 14px; }
+.bottom-tab.is-locked { opacity: 0.55; }
+.tour-overlay { position: fixed; inset: 0; background: rgba(3, 29, 64, 0.55); z-index: 900; display: grid; place-items: center; padding: 16px; }
+.tour-overlay[hidden] { display: none; }
+.tour-card { max-width: 420px; width: 100%; position: relative; z-index: 902; }
+.tour-cursor { position: fixed; width: 28px; height: 28px; border-radius: 50%; border: 3px solid #34d399; background: rgba(52, 211, 153, 0.22); pointer-events: none; z-index: 901; transition: left 240ms ease, top 240ms ease; transform: translate(-50%, -50%); }
+.video-topic-bar.is-greyed { opacity: 0.62; filter: grayscale(0.85); background: rgba(15, 23, 42, 0.04); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+.video-topic-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.video-episodes-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.video-ep-card { background: rgba(15, 23, 42, 0.05); border-radius: 8px; padding: 10px; }
+.video-thumb { aspect-ratio: 16 / 9; border-radius: 6px; background: rgba(15, 23, 42, 0.12); display: grid; place-items: center; font-size: 0.78rem; font-weight: 600; margin-bottom: 8px; }
+.acronym-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.acronym-col { padding: 14px; }
+.acronym-row { font-size: 0.88rem; padding: 4px 0; }
