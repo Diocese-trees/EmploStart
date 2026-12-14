@@ -471,7 +471,11 @@
         quiz.done = true;
         form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
         refreshDash();
-        showView('profile');
+        if (window.EmploStartShell && typeof window.EmploStartShell.completeSurvey === 'function') {
+            window.EmploStartShell.completeSurvey();
+        } else {
+            showView('profile');
+        }
         setProfileSub('sub-dashboard');
     }
 
@@ -976,7 +980,11 @@
                 var result = saveStory();
                 if (result) {
                     refreshDash();
-                    showView('profile');
+                    if (window.EmploStartShell && typeof window.EmploStartShell.completeSurvey === 'function') {
+                        window.EmploStartShell.completeSurvey();
+                    } else {
+                        showView('profile');
+                    }
                     setProfileSub('sub-dashboard');
                 }
             });
