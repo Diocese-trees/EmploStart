@@ -427,33 +427,10 @@
         }
     }
 
-    if (toggle && AI && AI.available && AI.available()) {
-        toggle.hidden = false;
-        toggle.disabled = false;
-        toggle.addEventListener('click', function () {
-            if (AI.consentGiven()) {
-                AI.setConsent(false);
-                paintMode();
-            } else if (dialog && dialog.showModal) {
-                dialog.showModal();
-            } else {
-                AI.setConsent(true);
-                paintMode();
-            }
-        });
-        var accept = document.getElementById('consent-accept');
-        var cancel = document.getElementById('consent-cancel');
-        if (accept) { accept.addEventListener('click', function () { AI.setConsent(true); dialog.close(); paintMode(); }); }
-        if (cancel) { cancel.addEventListener('click', function () { dialog.close(); }); }
-    } else if (toggle) {
-        toggle.disabled = false;
-        toggle.textContent = 'AI (TBD)';
-        toggle.addEventListener('click', function () {
-            if (window.EmploStartApp && window.EmploStartApp.notifyTBD) {
-                window.EmploStartApp.notifyTBD('AI Mode Under Construction (TBD)', 'Cloud AI advice is scheduled for the next build. All six local tools run offline right now.', 'tools');
-            }
-        });
-    }
+    var accept = document.getElementById('consent-accept');
+    var cancel = document.getElementById('consent-cancel');
+    if (accept && dialog) { accept.addEventListener('click', function () { AI.setConsent(true); dialog.close(); paintMode(); }); }
+    if (cancel && dialog) { cancel.addEventListener('click', function () { dialog.close(); }); }
 
     paintMode();
 })();
