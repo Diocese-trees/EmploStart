@@ -8,6 +8,9 @@
 <meta name="description" content="EmploStart by Emplowise: complete a short career survey, unlock your private Profile Dashboard, run six local tools, and explore curated resources. Nothing leaves your browser.">
 <meta name="theme-color" content="#FAFAF8">
 <meta name="emplostart-ai-endpoint" content="">
+<meta name="emplostart-supabase-url" content="">
+<meta name="emplostart-supabase-anon-key" content="">
+<meta name="emplostart-local-api" content="">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" href="favicon.png" sizes="64x64">
@@ -40,7 +43,7 @@
   </a>
   <div class="header-actions">
     <a class="btn btn--ghost btn--sm" href="https://emplowise.vercel.app/" target="_blank" rel="noopener">Emplowise</a>
-    <span class="status-pill" id="mode-badge" data-mode="local">Local · Browser Only</span>
+    <button type="button" class="status-pill" id="mode-badge" data-mode="local" title="Switch between 100% Local Offline mode and optional $0 Cloud Sync">Local · Offline Ready</button>
     <button type="button" class="btn btn--ghost btn--sm" id="ai-toggle" aria-pressed="false" hidden>AI Mode</button>
     <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch display theme" aria-pressed="false">
       <span aria-hidden="true">◐</span><span data-theme-text>Light</span>
@@ -712,6 +715,21 @@
   </div>
 </dialog>
 
+<dialog id="auth-sync-dialog" aria-labelledby="auth-sync-title">
+  <h2 id="auth-sync-title">Local Vault &amp; Optional Sync ($0)</h2>
+  <p id="auth-sync-status-text">Running 100% offline &amp; local-only ($0 mode).</p>
+  <form id="auth-sync-form" class="compact-form" hidden>
+    <label>Email<input id="auth-sync-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <label>Password (leave blank for magic link)<input id="auth-sync-password" type="password" autocomplete="current-password"></label>
+    <button type="submit" class="btn btn--teal btn--sm">Sign In / Send Link</button>
+  </form>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn--ghost btn--sm" id="auth-export-vault">Export Local Vault (.json)</button>
+    <button type="button" class="btn btn--ghost btn--sm" id="auth-signout-btn" hidden>Sign Out</button>
+    <button type="button" class="btn btn--teal btn--sm" id="auth-sync-close">Close</button>
+  </div>
+</dialog>
+
 <div class="tbd-toast" id="tbd-toast" role="alert" aria-live="assertive" hidden>
   <div class="tbd-toast-inner">
     <span class="tbd-badge" id="tbd-toast-badge">UNDER CONSTRUCTION · TBD</span>
@@ -744,6 +762,8 @@
 <script src="js/challenge-30.js" defer></script>
 <script src="js/guided-chat.js" defer></script>
 <script src="js/guided-app.js" defer></script>
+<script src="js/vault-crypto.js" defer></script>
+<script src="js/auth-sync.js" defer></script>
 <script src="js/typed-question.js" defer></script>
 </body>
 </html>
