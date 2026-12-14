@@ -1,0 +1,22 @@
+{
+  "name": "EmploStart by Emplowise",
+  "short_name": "EmploStart",
+  "description": "Free, local-first career readiness workspace: ATS Analyzer, Master CV, LinkedIn SMO, Content Pillars, and Content Types.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAFAF8",
+  "theme_color": "#065F46",
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

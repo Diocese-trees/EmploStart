@@ -1,0 +1,50 @@
+openapi: 3.1.0
+info:
+  title: EmploStart & Emplowise Sync API
+  version: 1.0.0
+  description: Zero-cost ($0) local-first vault and Pilot v1 sync contract shared across Web PWA, Desktop (Tauri v2), and Android (TBD).
+paths:
+  /api/health:
+    get:
+      summary: Health & runtime mode check
+      responses:
+        "200":
+          description: Service healthy
+  /api/vault/{clientId}:
+    get:
+      summary: Fetch encrypted or structured CandidateProfile vault
+      parameters:
+        - name: clientId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^[a-zA-Z0-9_-]{3,96}$"
+      responses:
+        "200":
+          description: Vault payload returned
+    put:
+      summary: Upsert CandidateProfile vault (max 250 KB)
+      parameters:
+        - name: clientId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^[a-zA-Z0-9_-]{3,96}$"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [payload]
+              properties:
+                payload:
+                  type: object
+                readiness_band:
+                  type: string
+                  enum: [Foundation, Developing, Competitive, Evidence-Backed]
+      responses:
+        "200":
+          description: Vault synced

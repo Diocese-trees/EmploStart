@@ -236,6 +236,11 @@
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindUI);
     else bindUI();
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(root.location && root.location.protocol)) {
+      root.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
   }
 
   var api = {
