@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is EmploStart? | Emplowise</title>
+<meta name="description" content="Learn what EmploStart is, how the Pilot v1 modules work locally at $0 cost, and how Web, Desktop, and Android stay in sync.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="site-header app-topbar">
+  <a class="brand" href="index.html" aria-label="Open EmploStart App">
+    <img class="logo logo-light" src="assets/img/logo-emplostart-primary.svg" width="156" height="23" alt="EmploStart">
+    <img class="logo logo-dark" src="assets/img/logo-emplostart-reverse.svg" width="156" height="23" alt="EmploStart">
+  </a>
+  <div class="header-actions">
+    <a class="btn btn--teal btn--sm" href="index.html">Open App</a>
+    <a class="btn btn--ghost btn--sm" href="docs/EmploStart-User-Manual.pdf" target="_blank" rel="noopener">PDF Manual</a>
+    <a class="btn btn--ghost btn--sm" href="https://emplowise.vercel.app/" target="_blank" rel="noopener">Emplowise</a>
+  </div>
+</header>
+
+<main class="app-main-wrap" style="padding-bottom:64px;">
+  <section class="card">
+    <p class="kicker">Explainer · Separate from App Workspace</p>
+    <h1>What Is EmploStart?</h1>
+    <p class="lede">EmploStart is Emplowise's free, open-source, local-first career readiness workspace. It runs on your device at $0 cost with zero forced account, turning your CV, portfolio CSV, and official LinkedIn Profile PDF into verifiable career proof.</p>
+    <div class="actions" style="margin-top:16px;">
+      <a class="btn btn--teal" href="index.html">Launch EmploStart App</a>
+      <a class="btn btn--ghost" href="docs/EmploStart-User-Manual.pdf" target="_blank" rel="noopener">Download PDF Manual</a>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:20px;">
+    <h2>Pilot v1 Scope (Live Today vs TBD)</h2>
+    <p>Pilot v1 focuses strictly on five core career readiness workflows backed by deterministic parsing:</p>
+    <ul>
+      <li><strong>ATS Analyzer:</strong> Checks keyword alignment, section completeness, and formatting risks against your target role.</li>
+      <li><strong>Master CV Builder:</strong> Organizes verified bullets and metrics strictly from your uploaded DOCX, PDF, or CSV files.</li>
+      <li><strong>LinkedIn SMO:</strong> Audits your official LinkedIn Profile PDF (Headline, About, Top Skills, Experience) without scraping.</li>
+      <li><strong>LinkedIn Content Pillars:</strong> Derives 4 focused expertise pillars directly from your real work history.</li>
+      <li><strong>LinkedIn Content Types:</strong> Maps each pillar into repeatable post structures (Case Breakdown, Checklist, Tear-down, Lesson).</li>
+    </ul>
+    <p class="panel-note"><strong>Marked TBD (Under Construction):</strong> Bite-size expert video library, live mentor chat, full interview simulator, and native mobile app. Proprietary datasets, research, and videos remain locked in Emplowise's private repository.</p>
+  </section>
+
+  <section class="card" style="margin-top:20px;">
+    <h2>Web -> Desktop -> Android Roadmap</h2>
+    <ul>
+      <li><strong>Stage 1 (Live):</strong> Web &amp; Offline PWA + Localhost (`git clone`) with encrypted IndexedDB vault and optional `$0` Supabase sync.</li>
+      <li><strong>Stage 2 (Next):</strong> Desktop App via Tauri v2 sharing the exact `@emplostart/core` logic, local SQLite, and offline Ollama support.</li>
+      <li><strong>Stage 3 (TBD):</strong> Android App sharing the exact same schema and sync contract across devices.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

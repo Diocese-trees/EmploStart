@@ -933,3 +933,14 @@ html[data-theme="dark"] .tbd-toast {
   body.print-challenge .challenge-card { break-inside: avoid; min-height: 0; }
   body.print-challenge .challenge-plan { display: block; }
 }
+
+/* Phase 3: Gamified Pilot v1 Quest Strip */
+.quest-strip { background: var(--bg-soft, #f3f5f4); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
+.quest-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; margin-bottom: 8px; }
+.quest-meter { height: 7px; border-radius: 999px; background: rgba(6, 95, 70, 0.14); overflow: hidden; margin-bottom: 10px; }
+.quest-meter-fill { display: block; height: 100%; background: var(--accent, #065f46); border-radius: 999px; transition: width 240ms ease; }
+.quest-steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.quest-chip { font-size: 0.78rem; padding: 4px 9px; border-radius: 999px; background: rgba(15, 23, 42, 0.06); }
+.quest-chip.is-done { background: rgba(6, 95, 70, 0.14); color: var(--accent, #065f46); font-weight: 600; }
+.pilot-quick-card { margin-bottom: 16px; }
+.pilot-summary-card { margin-top: 12px; padding: 12px 14px; }

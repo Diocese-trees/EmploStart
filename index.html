@@ -42,6 +42,8 @@
     <img class="logo logo-dark" src="assets/img/logo-emplostart-reverse.svg" width="156" height="23" alt="EmploStart">
   </a>
   <div class="header-actions">
+    <a class="btn btn--ghost btn--sm" href="what-is-emplostart.html">What Is EmploStart?</a>
+    <a class="btn btn--ghost btn--sm" href="docs/EmploStart-User-Manual.pdf" target="_blank" rel="noopener">PDF Manual</a>
     <a class="btn btn--ghost btn--sm" href="https://emplowise.vercel.app/" target="_blank" rel="noopener">Emplowise</a>
     <button type="button" class="status-pill" id="mode-badge" data-mode="local" title="Switch between 100% Local Offline mode and optional $0 Cloud Sync">Local · Offline Ready</button>
     <button type="button" class="btn btn--ghost btn--sm" id="ai-toggle" aria-pressed="false" hidden>AI Mode</button>
@@ -67,6 +69,7 @@
     </div>
 
     <div class="survey-hero card">
+      <div class="quest-strip" id="pilot-quest-strip" aria-label="Pilot v1 progress"></div>
       <h1>The job market is the problem, you are not.</h1>
       <p class="lede">Take care of your LinkedIn profile without a hassle. Drop your CV, LinkedIn or portfolio below to build your personal Profile Dashboard locally inside your browser.</p>
 
@@ -256,6 +259,20 @@
     </div>
 
     <div id="tools-engines-pane">
+      <section class="card-soft pilot-quick-card" aria-label="Pilot v1 core workflow">
+        <div class="section-head-inline">
+          <div>
+            <p class="kicker">Pilot v1 · Live Modules</p>
+            <h2>ATS · Master CV · LinkedIn SMO · Content Pillars &amp; Types</h2>
+          </div>
+          <button type="button" class="btn btn--teal btn--sm" id="pilot-run-bundle">Run Pilot Snapshot</button>
+        </div>
+        <div class="compact-form">
+          <label>Target role for Pilot v1 snapshot<input id="pilot-target-role" type="text" placeholder="e.g. HR Operations Lead, Product Analyst"></label>
+        </div>
+        <div id="pilot-output-box" aria-live="polite"></div>
+      </section>
+
       <section class="context-bar" id="context-bar" aria-label="Target context">
         <label for="engine-context">Context</label>
         <select id="engine-context"></select>
@@ -767,6 +784,7 @@
 <script src="js/guided-app.js" defer></script>
 <script src="js/vault-crypto.js" defer></script>
 <script src="js/auth-sync.js" defer></script>
+<script src="js/pilot-v1.js" defer></script>
 <script src="js/typed-question.js" defer></script>
 </body>
 </html>

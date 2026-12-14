@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EmploStart User Manual (Pilot v1)</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: #0F172A; background: #FAFAF8; line-height: 1.55; font-size: 10.5pt; }
+  h1, h2, h3 { font-family: 'Outfit', Arial, sans-serif; color: #031D40; margin: 0 0 8px; }
+  h1 { font-size: 22pt; color: #065F46; }
+  h2 { font-size: 13.5pt; margin-top: 18px; border-left: 3px solid #065F46; padding-left: 10px; }
+  .box { background: #F1F5F4; padding: 12px 14px; border-radius: 6px; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { text-align: left; padding: 7px 8px; font-size: 9.5pt; }
+  th { background: #E6F4EF; color: #031D40; }
+  tr:nth-child(even) td { background: #F4F7F6; }
+  code { background: #E2E8F0; padding: 1px 4px; border-radius: 3px; font-size: 9pt; }
+</style>
+</head>
+<body>
+  <h1>EmploStart User Manual (Pilot v1)</h1>
+  <p><strong>Emplowise Workforce Ecosystem</strong> | Zero-Cost Local-First Career Readiness App</p>
+
+  <div class="box">
+    <strong>Core Guarantee:</strong> EmploStart runs 100% locally in your browser or localhost at $0 cost. Your CV, CSV portfolio, and LinkedIn Profile PDF never leave your device unless you explicitly enable optional cloud sync or opt-in AI.
+  </div>
+
+  <h2>1. Supported Input Files (Zero Scraping)</h2>
+  <table>
+    <thead><tr><th>Format</th><th>Use Case</th><th>How EmploStart Reads It</th></tr></thead>
+    <tbody>
+      <tr><td><code>.docx</code></td><td>Resumes &amp; CVs</td><td>Native browser ZIP + XML parser; extracts headings and bullets locally.</td></tr>
+      <tr><td><code>.pdf</code></td><td>CVs &amp; Official LinkedIn Profile PDF</td><td>Native text &amp; FlateDecode stream parser; detects LinkedIn "Save to PDF" sections automatically.</td></tr>
+      <tr><td><code>.csv</code></td><td>Project &amp; Portfolio Logs</td><td>RFC-4180 parser mapping Title, Organization, Period, Impact, and Skills.</td></tr>
+      <tr><td><code>.txt / .md</code></td><td>Plain notes or drafts</td><td>Direct UTF-8 parser with evidence line citations.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Pilot v1 Live Modules (vs TBD)</h2>
+  <table>
+    <thead><tr><th>Module</th><th>Status</th><th>What It Delivers</th></tr></thead>
+    <tbody>
+      <tr><td>ATS Analyzer</td><td>LIVE (Pilot v1)</td><td>Deterministic keyword coverage, section checks, and role alignment.</td></tr>
+      <tr><td>Master CV Builder</td><td>LIVE (Pilot v1)</td><td>Compiles verified bullets and flags missing metrics without inventing claims.</td></tr>
+      <tr><td>LinkedIn SMO</td><td>LIVE (Pilot v1)</td><td>Audits Headline, About, Top Skills, and Experience from your LinkedIn PDF.</td></tr>
+      <tr><td>LinkedIn Content Pillars</td><td>LIVE (Pilot v1)</td><td>Builds 4 focused content pillars from your verified experience.</td></tr>
+      <tr><td>LinkedIn Content Types</td><td>LIVE (Pilot v1)</td><td>Maps pillars into Case Breakdowns, Checklists, Tear-downs, and Lessons.</td></tr>
+      <tr><td>Videos, Mentor Chat, Mobile App</td><td>TBD</td><td>Gated under construction; proprietary videos and datasets stay in locked IP storage.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Self-Hosting on Localhost ($0)</h2>
+  <p>Fork or clone <code>https://github.com/Diocese-trees/EmploStart</code>, optionally copy <code>.env.example</code> to <code>.env.local</code>, and run <code>python -m http.server 8080</code>. See <code>SELF_HOSTING.md</code> for full instructions.</p>
+</body>
+</html>
