@@ -16,7 +16,7 @@
     var quiz = { index: 0, answers: {}, done: false };
     var toastTimer = null;
 
-    var VIEWS = ['survey', 'profile', 'tools', 'resources', 'videos', 'chat', 'contact', 'help', 'beta'];
+    var VIEWS = ['survey', 'profile', 'tools', 'resources', 'videos', 'chat', 'settings', 'contact', 'help', 'beta'];
 
     var EXAMPLES = {
         stuck_employee: {
@@ -85,6 +85,9 @@
         splash.classList.add('is-leaving');
         window.setTimeout(function () {
             splash.hidden = true;
+            if (window.EmploStartShell && typeof window.EmploStartShell.maybeStartTour === 'function') {
+                window.EmploStartShell.maybeStartTour();
+            }
         }, reducedMotion() ? 10 : 280);
     }
 
@@ -178,33 +181,27 @@
     function showView(name, moveFocus) {
         var target = VIEWS.indexOf(name) !== -1 ? name : 'survey';
         if (name === 'start') { target = 'survey'; }
-        VIEWS.forEach(function (key) {
-            var host = document.getElementById('view-' + key);
-            if (host) { host.hidden = key !== target; }
-        });
-        Array.prototype.forEach.call(document.querySelectorAll('.bottom-tab'), function (button) {
-            var step = button.getAttribute('data-step');
-            var on = step === target || (target === 'survey' && step === 'profile');
-            if (on) { button.setAttribute('aria-current', 'step'); }
-            else { button.removeAttribute('aria-current'); }
-        });
-        window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+        if (window.EmploStartShell && typeof window.EmploStartShell.switchToView === 'function') {
+            window.EmploStartShell.switchToView(target);
+        } else {
+            VIEWS.forEach(function (key) {
+                var host = document.getElementById('view-' + key);
+                if (host) {
+                    host.style.display = '';
+                    host.hidden = key !== target;
+                }
+            });
+            Array.prototype.forEach.call(document.querySelectorAll('.bottom-tab'), function (button) {
+                var step = button.getAttribute('data-step');
+                var on = step === target || (target === 'survey' && step === 'profile');
+                if (on) { button.setAttribute('aria-current', 'step'); }
+                else { button.removeAttribute('aria-current'); }
+            });
+            window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+        }
         if (moveFocus !== false) { focusViewHeading(document.getElementById('view-' + target)); }
 
         if (target === 'profile' || target === 'tools' || target === 'survey') { refreshDash(); }
-        if (target === 'videos') {
-            notifyTBD(
-                'UNDER CONSTRUCTION · VIDEOS TBD',
-                'Expert bite-size videos are currently in production (TBD). Preview any brief or jump to a live tool.',
-                'tools'
-            );
-        } else if (target === 'chat') {
-            notifyTBD(
-                'LIVE CHAT TBD · UNDER CONSTRUCTION',
-                'Live mentor and AI advisor chat is being built (TBD). Test a question below to preview the offline guide.',
-                ''
-            );
-        }
     }
 
     function openPath(id) {
@@ -920,32 +917,19 @@
             });
         }
 
-        if (els.personaContinue) {
-            els.personaContinue.addEventListener('click', function () {
-                showView('profile');
-                setProfileSub('sub-dashboard');
-            });
-        }
         if (els.personaSkip) {
             els.personaSkip.addEventListener('click', function () {
-                showView('profile');
+                if (window.EmploStartShell && typeof window.EmploStartShell.completeSurvey === 'function') {
+                    window.EmploStartShell.completeSurvey();
+                } else {
+                    showView('profile');
+                }
                 setProfileSub('sub-dashboard');
             });
         }
 
         var linksSave = document.getElementById('pd-links-save');
         if (linksSave) { linksSave.addEventListener('click', saveOfficialLinks); }
-
-        var aiAdviceBtn = document.getElementById('pd-ai-advice-btn');
-        if (aiAdviceBtn) {
-            aiAdviceBtn.addEventListener('click', function () {
-                notifyTBD(
-                    'AI ADVISOR · TBD / UNDER CONSTRUCTION',
-                    'Context-aware AI profile critique is under construction (TBD). Use Direct Diagnosis for instant evaluation.',
-                    'tool:ats'
-                );
-            });
-        }
 
         if (els.privacy) { els.privacy.addEventListener('click', togglePrivacy); }
         if (els.vaultMode) {
@@ -962,18 +946,6 @@
                     window.EmploStartCoach.open();
                     window.EmploStartCoach.ask('How does ATS work and where do I start?');
                 }
-            });
-        }
-
-        var chatForm = document.getElementById('chat-tbd-form');
-        var chatInput = document.getElementById('chat-tbd-input');
-        if (chatForm && chatInput) {
-            chatForm.addEventListener('submit', function (event) {
-                event.preventDefault();
-                var txt = chatInput.value.trim();
-                if (!txt) { return; }
-                chatInput.value = '';
-                handleChatTBD(txt);
             });
         }
 
@@ -1022,7 +994,6 @@
 
     function init() {
         els.personaGrid = document.getElementById('persona-grid');
-        els.personaContinue = document.getElementById('persona-continue');
         els.personaSkip = document.getElementById('persona-skip');
         els.personaNote = document.getElementById('persona-note');
         els.questions = document.getElementById('lane-test-questions');

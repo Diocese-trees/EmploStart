@@ -150,13 +150,16 @@
     views.forEach(function (v) {
       var target = v.getAttribute('data-view');
       var show = target === viewName;
+      v.style.display = '';
       v.hidden = !show;
-      v.style.display = show ? 'block' : 'none';
     });
     var tabs = document.querySelectorAll('.bottom-nav .bottom-tab');
     tabs.forEach(function (t) {
       var step = t.getAttribute('data-step');
-      t.classList.toggle('is-active', step === viewName);
+      var on = step === viewName || (viewName === 'tools' && step === 'profile');
+      t.classList.toggle('is-active', on);
+      if (on) t.setAttribute('aria-current', 'step');
+      else t.removeAttribute('aria-current');
     });
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -220,11 +223,25 @@
 
     var idx = 0;
 
+    function closeTour() {
+      overlay.hidden = true;
+      overlay.style.display = 'none';
+      if (cursorEl) cursorEl.style.display = 'none';
+      try { localStorage.setItem(TOUR_DONE_KEY, '1'); } catch (_e) {}
+    }
+
+    function openTour() {
+      idx = 0;
+      overlay.style.display = '';
+      if (cursorEl) cursorEl.style.display = '';
+      overlay.hidden = false;
+      renderStep();
+    }
+
     function renderStep() {
       var step = TOUR_STEPS[idx];
       if (!step) {
-        overlay.hidden = true;
-        try { localStorage.setItem(TOUR_DONE_KEY, '1'); } catch (_e) {}
+        closeTour();
         return;
       }
       titleEl.textContent = step.title;
@@ -242,18 +259,11 @@
       idx++;
       renderStep();
     });
-    skipBtn.addEventListener('click', function () {
-      overlay.hidden = true;
-      try { localStorage.setItem(TOUR_DONE_KEY, '1'); } catch (_e) {}
-    });
+    skipBtn.addEventListener('click', closeTour);
 
     var replayBtn = document.getElementById('settings-replay-tour');
     if (replayBtn) {
-      replayBtn.addEventListener('click', function () {
-        idx = 0;
-        overlay.hidden = false;
-        renderStep();
-      });
+      replayBtn.addEventListener('click', openTour);
     }
 
     var splashEnter = document.getElementById('splash-enter');
@@ -261,13 +271,19 @@
       splashEnter.addEventListener('click', function () {
         try {
           if (localStorage.getItem(TOUR_DONE_KEY) !== '1') {
-            idx = 0;
-            overlay.hidden = false;
-            renderStep();
+            openTour();
           }
         } catch (_e) {}
       });
     }
+
+    maybeStartTourFn = function () {
+      try {
+        if (localStorage.getItem(TOUR_DONE_KEY) !== '1' && overlay.hidden) {
+          openTour();
+        }
+      } catch (_e) {}
+    };
   }
 
   function renderAcronymSimple() {
@@ -397,21 +413,27 @@
       });
     }
 
-    document.querySelectorAll('.bottom-nav .bottom-tab, [data-nav]').forEach(function (el) {
-      el.addEventListener('click', function (ev) {
-        var step = el.getAttribute('data-step') || el.getAttribute('data-nav');
-        if (!step || step.indexOf('page:') === 0 || step === 'status') return;
+    var DIRECT_VIEWS = ['survey', 'profile', 'tools', 'resources', 'videos', 'chat', 'settings', 'contact', 'help', 'beta'];
+
+    document.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest ? ev.target.closest('.bottom-nav .bottom-tab, [data-nav]') : null;
+      if (!el) return;
+      var raw = el.getAttribute('data-step') || el.getAttribute('data-nav');
+      if (!raw || raw === 'status') return;
+      var step = raw.indexOf('page:') === 0 ? raw.slice(5) : raw;
+      if (!hasSurveyCompleted() && step !== 'survey' && step !== 'contact' && step !== 'help' && step !== 'beta') {
         ev.preventDefault();
         ev.stopPropagation();
-        if (!hasSurveyCompleted() && step !== 'survey') {
-          var note = document.getElementById('survey-lock-note');
-          if (note) note.textContent = 'Please complete the quick survey above first to unlock the main app.';
-          switchToView('survey');
-          return;
-        }
+        var note = document.getElementById('survey-lock-note');
+        if (note) note.textContent = 'Complete or skip the quick survey first to unlock the workspace.';
+        switchToView('survey');
+        return;
+      }
+      if (DIRECT_VIEWS.indexOf(step) !== -1) {
+        ev.preventDefault();
         switchToView(step);
-      }, true);
-    });
+      }
+    }, true);
 
     // Settings Tab Controls
     var themeSel = document.getElementById('settings-theme-select');
@@ -512,6 +534,8 @@
     }
   }
 
+  var maybeStartTourFn = function () {};
+
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindShell);
     else bindShell();
@@ -524,6 +548,8 @@
     ACRONYM_SIMPLE: ACRONYM_SIMPLE,
     hasSurveyCompleted: hasSurveyCompleted,
     completeSurvey: completeSurvey,
+    switchToView: switchToView,
+    maybeStartTour: function () { maybeStartTourFn(); },
     answerEmplobotAlpha: answerEmplobotAlpha,
     applyThemeSelection: applyThemeSelection
   };

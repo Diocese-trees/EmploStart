@@ -220,7 +220,16 @@ html[data-theme="dark"] .typed-stage-brand { color: var(--emerald-glow); }
   white-space: nowrap;
 }
 .bottom-tab:hover { background: var(--surface-2); color: var(--ink-primary); }
-.bottom-tab[aria-current="step"] { background: var(--emerald-forest); color: #fff; }
+.bottom-tab[aria-current="step"], .bottom-tab.is-active {
+  background: rgba(6, 95, 70, 0.1);
+  color: var(--emerald-forest);
+  font-weight: 700;
+}
+html[data-theme="dark"] .bottom-tab[aria-current="step"],
+html[data-theme="dark"] .bottom-tab.is-active {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+}
 .tab-dot {
   font-style: normal;
   font-size: .58rem;
@@ -980,8 +989,33 @@ html[data-theme="dark"] .tbd-toast {
 .compact-form .sync-toggle { display: flex; flex-direction: row; align-items: center; gap: 10px; cursor: pointer; font-weight: 500; }
 .compact-form .sync-toggle input[type="checkbox"] { width: 18px; height: 18px; min-height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--accent, #065f46); }
 .btn { min-height: 38px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; }
-.bottom-nav { border-top: 1px solid rgba(15, 23, 42, 0.08); backdrop-filter: blur(10px); }
-[data-theme="dark"] .bottom-nav { border-top-color: rgba(255, 255, 255, 0.1); }
+.bottom-nav {
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  backdrop-filter: blur(12px);
+  max-width: 720px;
+  left: 50%;
+  right: auto;
+  bottom: 12px;
+  transform: translateX(-50%);
+  border-radius: 14px;
+}
+@media (max-width: 740px) {
+  .bottom-nav {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    max-width: none;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+}
+[data-theme="dark"] .bottom-nav { border-color: rgba(255, 255, 255, 0.12); }
+.memory-warning-inline { font-size: 0.84rem; color: var(--ink-muted); margin: 0 0 6px; }
+.survey-finish-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+.pd-quadrants { gap: 14px; }
 
 /* Utility spacing classes replacing inline styles for strict CSP style-src 'self' */
 .mt-12 { margin-top: 12px; }

@@ -70,12 +70,12 @@
     </div>
 
     <div class="survey-hero card">
-      <div class="memory-warning" role="note">
-        <strong>Memory &amp; Privacy Notice:</strong> All uploaded files and session context are stored in browser memory until cleared or saved locally with your permission in Settings.
-      </div>
-      <div class="quest-strip" id="pilot-quest-strip" aria-label="Pilot v1 progress"></div>
+      <p class="memory-warning-inline" role="note">
+        <strong>Local &amp; Private:</strong> Uploaded files stay in browser memory until cleared or saved locally in Settings.
+      </p>
+      <div class="quest-strip" id="pilot-quest-strip" aria-label="Pilot v1 progress" hidden></div>
       <h1>Quick Career Survey</h1>
-      <p class="lede">Complete this quick survey to unlock Your Profile, Helping Hand, and Resources. Drop your CV, LinkedIn PDF, or portfolio below.</p>
+      <p class="lede">Pick your lane and optionally add your CV or LinkedIn PDF to unlock your workspace.</p>
 
       <div class="survey-step-block">
         <h2>1. Pick your current lane</h2>
@@ -150,13 +150,10 @@
       </div>
 
       <div class="start-actions survey-finish-row">
-        <button type="button" class="btn btn--teal" id="persona-continue">Open My Profile Dashboard</button>
-        <button type="button" class="btn btn--ghost" id="persona-skip">Skip Survey</button>
+        <button type="button" class="btn btn--teal" id="survey-complete-btn">Complete Survey &amp; Enter App</button>
+        <button type="button" class="btn btn--ghost" id="persona-skip">Skip for now</button>
         <span class="panel-hint" id="persona-note" aria-live="polite"></span>
-        <div class="actions">
-          <button type="button" class="btn btn--teal" id="survey-complete-btn">Complete Survey &amp; Enter Main App</button>
-          <p class="panel-note" id="survey-lock-note" aria-live="polite">Mandatory quick survey before unlocking Your Profile, Helping Hand, and Resources.</p>
-        </div>
+        <p class="panel-note" id="survey-lock-note" aria-live="polite"></p>
       </div>
     </div>
   </section>
@@ -176,6 +173,7 @@
 
     <div class="seg-tabs" role="tablist" aria-label="Profile views">
       <button type="button" class="chip is-active" data-profile-sub="sub-dashboard">Dashboard</button>
+      <button type="button" class="chip" data-nav="tools">Career Tools</button>
       <button type="button" class="chip" data-profile-sub="sub-links">Links &amp; Goal</button>
       <button type="button" class="chip" data-profile-sub="sub-vault">Local Vault</button>
     </div>
@@ -209,7 +207,7 @@
           <p class="panel-hint" id="dash-next-text">Pick a move below for direct advice.</p>
           <div class="actions">
             <button type="button" class="btn btn--teal btn--sm" id="dash-next-button" data-nav="tool:ats">Direct Diagnosis</button>
-            <button type="button" class="btn btn--ghost btn--sm" id="pd-ai-advice-btn">AI Advisor (TBD)</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="pd-ai-advice-btn" data-nav="chat">Ask Helping Hand</button>
           </div>
         </article>
       </div>
@@ -249,10 +247,6 @@
           </div>
         </div>
         <p class="panel-hint" id="vault-note" aria-live="polite">Your career draft belongs to you, not an ad network. Everything stays inside this browser.</p>
-        <div class="actions">
-          <button type="button" class="btn btn--teal" id="survey-complete-btn">Complete Survey &amp; Enter Main App</button>
-          <p class="panel-note" id="survey-lock-note" aria-live="polite">Mandatory quick survey before unlocking Your Profile, Helping Hand, and Resources.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -775,7 +769,7 @@
   </button>
   <button type="button" class="bottom-tab" data-step="chat">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    <span>Helping Hand <em class="tab-dot">ALPHA</em></span>
+    <span>Helping Hand</span>
   </button>
   <button type="button" class="bottom-tab" data-step="videos">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
