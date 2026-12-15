@@ -143,9 +143,6 @@
 
   function switchToView(viewName) {
     if (typeof document === 'undefined') return;
-    if (!hasSurveyCompleted() && viewName !== 'survey') {
-      viewName = 'survey';
-    }
     var views = document.querySelectorAll('main > .view');
     views.forEach(function (v) {
       var target = v.getAttribute('data-view');
@@ -168,11 +165,10 @@
 
   function updateSurveyGateUI() {
     if (typeof document === 'undefined') return;
-    var locked = !hasSurveyCompleted();
     var tabs = document.querySelectorAll('.bottom-nav .bottom-tab');
     tabs.forEach(function (t) {
-      t.setAttribute('aria-disabled', locked ? 'true' : 'false');
-      t.classList.toggle('is-locked', locked);
+      t.setAttribute('aria-disabled', 'false');
+      t.classList.remove('is-locked');
     });
   }
 
@@ -421,14 +417,6 @@
       var raw = el.getAttribute('data-step') || el.getAttribute('data-nav');
       if (!raw || raw === 'status') return;
       var step = raw.indexOf('page:') === 0 ? raw.slice(5) : raw;
-      if (!hasSurveyCompleted() && step !== 'survey' && step !== 'contact' && step !== 'help' && step !== 'beta') {
-        ev.preventDefault();
-        ev.stopPropagation();
-        var note = document.getElementById('survey-lock-note');
-        if (note) note.textContent = 'Complete or skip the quick survey first to unlock the workspace.';
-        switchToView('survey');
-        return;
-      }
       if (DIRECT_VIEWS.indexOf(step) !== -1) {
         ev.preventDefault();
         switchToView(step);
