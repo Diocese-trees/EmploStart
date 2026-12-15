@@ -89,6 +89,7 @@ try {
     await p.click('.bottom-nav .bottom-tab[data-step="chat"]');
     await p.fill('#chat-tbd-input', 'How do I fix my outreach?');
     await p.click('#chat-tbd-form button[type="submit"]');
+    await p.waitForFunction(() => document.querySelectorAll('#chat-tbd-feed > *').length >= 3, { timeout: 5000 });
     assert.ok((await p.locator('#chat-tbd-feed > *').count()) >= 3, `${vp.name}: Emplobot Alpha failed to reply`);
 
     // 4. Settings AMOLED switch
