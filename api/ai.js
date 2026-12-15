@@ -129,7 +129,7 @@ export async function runServerAi(input, fetchFn = globalThis.fetch) {
       mode: 'deterministic-fallback',
       redacted: reqData.redactPii,
       error: String(err?.message || err),
-      reply: 'Server Gemini key needs an active AIza... key. Open Settings -> Guided Setup to connect your own free Google AI Studio key, or use local Career Tools.'
+      reply: 'Server Gemini key returned an error. Set a valid Google AI Studio AIza... key as GEMINI_API_KEY in Vercel, or switch AI Mode Off for deterministic local tools.'
     };
   } finally {
     clearTimeout(timeout);

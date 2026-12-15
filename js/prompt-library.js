@@ -320,8 +320,8 @@
     function runAI() {
         var result = compileNow();
         if (!result) { return; }
-        var aiToggle = $('settings-ai-toggle');
-        var aiOn = aiToggle ? aiToggle.checked : false;
+        var aiOn = false;
+        try { aiOn = localStorage.getItem('emplostart:ai_opt_in:v1') === '1'; } catch (_eAiOpt) {}
         var redactToggle = $('ai-redact-pii');
         var redactPii = redactToggle ? redactToggle.checked : true;
 

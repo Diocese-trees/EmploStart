@@ -446,30 +446,27 @@
       });
     }
 
-    var srvKeyChk = document.getElementById('settings-server-key-toggle');
-    var aiToggleChk = document.getElementById('settings-ai-toggle');
-    if (srvKeyChk) {
-      try {
-        var savedSrv = localStorage.getItem('emplostart:allow_server_key:v1');
-        srvKeyChk.checked = savedSrv === '1';
-        if (aiToggleChk && srvKeyChk.checked) {
-          aiToggleChk.checked = true;
-        }
-      } catch (_e3) {}
-      srvKeyChk.addEventListener('change', function () {
-        var on = srvKeyChk.checked;
-        try {
-          localStorage.setItem('emplostart:allow_server_key:v1', on ? '1' : '0');
-          localStorage.setItem('emplostart:ai_opt_in:v1', on ? '1' : '0');
-        } catch (_e4) {}
-        if (aiToggleChk) aiToggleChk.checked = on;
-        var st = document.getElementById('settings-tune-status');
-        if (st) st.textContent = on ? 'Website server API key enabled.' : 'Website server API key turned Off (local mode).';
-      });
+    var aiPowerBtn = document.getElementById('settings-ai-power-btn');
+    function paintAiPowerBtn(on) {
+      if (!aiPowerBtn) return;
+      aiPowerBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      aiPowerBtn.classList.toggle('btn--teal', on);
+      aiPowerBtn.classList.toggle('btn--ghost', !on);
+      aiPowerBtn.textContent = on ? 'AI Mode: On (Server Gemini)' : 'AI Mode: Off (Local Only)';
     }
-    if (aiToggleChk) {
-      aiToggleChk.addEventListener('change', function () {
-        try { localStorage.setItem('emplostart:ai_opt_in:v1', aiToggleChk.checked ? '1' : '0'); } catch (_e5) {}
+    if (aiPowerBtn) {
+      var initialAiOn = false;
+      try { initialAiOn = localStorage.getItem('emplostart:ai_opt_in:v1') === '1'; } catch (_eAi) {}
+      paintAiPowerBtn(initialAiOn);
+      aiPowerBtn.addEventListener('click', function () {
+        var nextOn = aiPowerBtn.getAttribute('aria-pressed') !== 'true';
+        try {
+          localStorage.setItem('emplostart:allow_server_key:v1', nextOn ? '1' : '0');
+          localStorage.setItem('emplostart:ai_opt_in:v1', nextOn ? '1' : '0');
+        } catch (_e4) {}
+        paintAiPowerBtn(nextOn);
+        var st = document.getElementById('settings-tune-status');
+        if (st) st.textContent = nextOn ? 'AI Mode turned On (using site server key).' : 'AI Mode turned Off (100% local deterministic mode).';
       });
     }
 
@@ -529,8 +526,8 @@
         uDiv.appendChild(uP);
         chatFeed.appendChild(uDiv);
 
-        var aiEnabledEl = document.getElementById('settings-ai-toggle');
-        var aiOn = aiEnabledEl ? aiEnabledEl.checked : false;
+        var aiOn = false;
+        try { aiOn = localStorage.getItem('emplostart:ai_opt_in:v1') === '1'; } catch (_eAiRead) {}
         var linesEl = document.getElementById('settings-reply-lines');
         var replyText = answerEmplobotAlpha(msg, linesEl ? linesEl.value : 3);
         if (aiOn && root.EmploStartAiRouter && typeof root.EmploStartAiRouter.converse === 'function') {
