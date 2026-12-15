@@ -447,13 +447,29 @@
     }
 
     var srvKeyChk = document.getElementById('settings-server-key-toggle');
+    var aiToggleChk = document.getElementById('settings-ai-toggle');
     if (srvKeyChk) {
       try {
         var savedSrv = localStorage.getItem('emplostart:allow_server_key:v1');
         if (savedSrv === '0') srvKeyChk.checked = false;
+        if (aiToggleChk && srvKeyChk.checked && localStorage.getItem('emplostart:ai_opt_in:v1') !== '0') {
+          aiToggleChk.checked = true;
+        }
       } catch (_e3) {}
       srvKeyChk.addEventListener('change', function () {
-        try { localStorage.setItem('emplostart:allow_server_key:v1', srvKeyChk.checked ? '1' : '0'); } catch (_e4) {}
+        var on = srvKeyChk.checked;
+        try {
+          localStorage.setItem('emplostart:allow_server_key:v1', on ? '1' : '0');
+          localStorage.setItem('emplostart:ai_opt_in:v1', on ? '1' : '0');
+        } catch (_e4) {}
+        if (aiToggleChk) aiToggleChk.checked = on;
+        var st = document.getElementById('settings-tune-status');
+        if (st) st.textContent = on ? 'Website server API key enabled.' : 'Website server API key turned Off (local mode).';
+      });
+    }
+    if (aiToggleChk) {
+      aiToggleChk.addEventListener('change', function () {
+        try { localStorage.setItem('emplostart:ai_opt_in:v1', aiToggleChk.checked ? '1' : '0'); } catch (_e5) {}
       });
     }
 

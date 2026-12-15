@@ -75,7 +75,10 @@ export async function runServerAi(input, fetchFn = globalThis.fetch) {
     let bodyObj;
 
     if (provider.id === 'gemini_free') {
-      url = provider.endpoint + '?key=' + encodeURIComponent(provider.key);
+      const isExpressKey = provider.key.startsWith('AQ.');
+      url = isExpressKey
+        ? ('https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(provider.key))
+        : (provider.endpoint + '?key=' + encodeURIComponent(provider.key));
       bodyObj = {
         systemInstruction: {
           parts: [{

@@ -763,12 +763,12 @@ dialog::backdrop { background: rgba(9, 14, 12, .6); }
   text-transform: uppercase;
   padding: .3rem .75rem;
   border-radius: 999px;
-  background: #031d40;
+  background: var(--emerald-forest);
   color: #fff;
 }
 html[data-theme="dark"] .tbd-badge {
   background: #34d399;
-  color: #000;
+  color: #070d0b;
 }
 
 .tbd-banner {
@@ -973,18 +973,19 @@ html[data-theme="dark"] .tbd-toast {
 }
 
 /* Phase 3: Gamified Pilot v1 Quest Strip */
-.quest-strip { background: var(--bg-soft, #f3f5f4); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
+.quest-strip { background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
 .quest-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; margin-bottom: 8px; }
 .quest-meter { height: 7px; border-radius: 999px; background: rgba(6, 95, 70, 0.14); overflow: hidden; margin-bottom: 10px; }
 .quest-meter-fill { display: block; height: 100%; background: var(--accent, #065f46); border-radius: 999px; transition: width 240ms ease; }
 .quest-steps { display: flex; flex-wrap: wrap; gap: 8px; }
-.quest-chip { font-size: 0.78rem; padding: 4px 9px; border-radius: 999px; background: rgba(15, 23, 42, 0.06); }
-.quest-chip.is-done { background: rgba(6, 95, 70, 0.14); color: var(--accent, #065f46); font-weight: 600; }
+.quest-chip { font-size: 0.78rem; padding: 4px 9px; border-radius: 999px; background: var(--surface-3); color: var(--ink-primary); }
+.quest-chip.is-done { background: rgba(6, 95, 70, 0.14); color: var(--emerald-forest); font-weight: 600; }
+html[data-theme="dark"] .quest-chip.is-done { background: rgba(52, 211, 153, 0.18); color: #34d399; }
 .pilot-quick-card { margin-bottom: 16px; }
 .pilot-summary-card { margin-top: 12px; padding: 12px 14px; }
 
 .ctx-grid { display: grid; gap: 12px; margin-top: 10px; }
-.ctx-item-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(15, 23, 42, 0.04); margin-top: 8px; }
+.ctx-item-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border-subtle); margin-top: 8px; }
 .ctx-item-meta { flex: 1; min-width: 0; }
 
 /* Phase 8: Web-Native App Shell, Memory Warning, Tour, Greyed Videos & Simple Acronym */
@@ -993,13 +994,13 @@ html[data-theme="dark"] .tbd-toast {
 .bottom-tab.is-locked { opacity: 0.55; }
 .tour-overlay { position: fixed; inset: 0; background: transparent; pointer-events: none; z-index: 900; display: grid; place-items: end center; padding: 16px 16px 96px; }
 .tour-overlay[hidden] { display: none; }
-.tour-card { max-width: 420px; width: 100%; position: relative; z-index: 902; pointer-events: auto; box-shadow: 0 18px 48px rgba(3, 29, 64, 0.24) !important; }
+.tour-card { max-width: 420px; width: 100%; position: relative; z-index: 902; pointer-events: auto; box-shadow: 0 18px 48px rgba(15, 25, 22, 0.24) !important; }
 .tour-cursor { position: fixed; width: 28px; height: 28px; border-radius: 50%; border: 3px solid #34d399; background: rgba(52, 211, 153, 0.22); pointer-events: none; z-index: 901; transition: left 240ms ease, top 240ms ease; transform: translate(-50%, -50%); }
-.video-topic-bar.is-greyed { opacity: 0.62; filter: grayscale(0.85); background: rgba(15, 23, 42, 0.04); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+.video-topic-bar.is-greyed { opacity: 0.72; filter: grayscale(0.85); background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
 .video-topic-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
 .video-episodes-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-.video-ep-card { background: rgba(15, 23, 42, 0.05); border-radius: 8px; padding: 10px; }
-.video-thumb { aspect-ratio: 16 / 9; border-radius: 6px; background: rgba(15, 23, 42, 0.12); display: grid; place-items: center; font-size: 0.78rem; font-weight: 600; margin-bottom: 8px; }
+.video-ep-card { background: var(--surface-3); border-radius: 8px; padding: 10px; }
+.video-thumb { aspect-ratio: 16 / 9; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border-subtle); display: grid; place-items: center; font-size: 0.78rem; font-weight: 600; margin-bottom: 8px; }
 .acronym-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .acronym-col { padding: 14px; }
 .acronym-row { font-size: 0.88rem; padding: 4px 0; }
@@ -1012,15 +1013,14 @@ html[data-theme="dark"] .tbd-toast {
 .typed-stage { min-height: auto !important; padding: 18px 0 14px !important; text-align: left !important; }
 .typed-question-display { font-size: clamp(1.35rem, 2.2vw, 1.85rem) !important; line-height: 1.2 !important; margin: 0 0 6px !important; }
 .typed-stage-brand, .typed-stage-tagline { text-align: left !important; font-size: 0.9rem !important; margin: 2px 0 !important; }
-.survey-hero.card, .card { border-radius: 12px; padding: 20px 22px; box-shadow: none !important; border: 1px solid rgba(15, 23, 42, 0.08); }
-[data-theme="dark"] .survey-hero.card, [data-theme="dark"] .card { border-color: rgba(255, 255, 255, 0.08); }
+.survey-hero.card, .card { border-radius: 12px; padding: 20px 22px; box-shadow: none !important; border: 1px solid var(--border-subtle); }
 .compact-form input:not([type="checkbox"]):not([type="radio"]), .compact-form select, .compact-form textarea { min-height: 40px; border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; }
 .compact-form .sync-toggle { display: flex; flex-direction: row; align-items: center; gap: 10px; cursor: pointer; font-weight: 500; }
 .compact-form .sync-toggle input[type="checkbox"] { width: 18px; height: 18px; min-height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--accent, #065f46); }
 .btn { min-height: 38px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; }
 .bottom-nav {
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  box-shadow: 0 12px 32px rgba(3, 29, 64, 0.14);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 32px rgba(15, 25, 22, 0.14);
   backdrop-filter: blur(12px);
   max-width: 720px;
   left: 50%;
@@ -1079,7 +1079,8 @@ html[data-theme="dark"] .memory-warning-inline {
   color: #cbd5d1;
 }
 html[data-theme="dark"] .tbd-badge {
-  color: #6ee7b7;
+  background: #34d399;
+  color: #070d0b;
 }
 
 /* Phase 2 Multi-Display Scaling (320px/360px Android, 412px WebView, 1366x768 Laptop) */
