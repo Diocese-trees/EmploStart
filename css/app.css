@@ -1066,6 +1066,22 @@ html[data-theme="dark"] .bar-progress::-moz-progress-bar { background: #34d399; 
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
+:is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--emerald-forest, #065f46);
+  outline-offset: 2px;
+}
+html[data-theme="dark"] :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: #34d399;
+}
+html[data-theme="dark"] .panel-hint,
+html[data-theme="dark"] .panel-note,
+html[data-theme="dark"] .memory-warning-inline {
+  color: #cbd5d1;
+}
+html[data-theme="dark"] .tbd-badge {
+  color: #6ee7b7;
+}
+
 /* Phase 2 Multi-Display Scaling (320px/360px Android, 412px WebView, 1366x768 Laptop) */
 .typed-question-display, .typed-stage-brand, .typed-stage-tagline {
   margin-left: 0 !important;

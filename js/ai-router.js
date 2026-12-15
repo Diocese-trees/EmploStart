@@ -170,7 +170,16 @@
         if (p.id === 'ollama_local') bodyObj.stream = false;
       }
 
-      var res = await fetch(endpoint, { method: 'POST', headers: headers, body: JSON.stringify(bodyObj) });
+      var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+      var res;
+      try {
+        var fetchOpts = { method: 'POST', headers: headers, body: JSON.stringify(bodyObj) };
+        if (controller) fetchOpts.signal = controller.signal;
+        res = await fetch(endpoint, fetchOpts);
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+      }
       if (!res.ok) throw new Error('HTTP ' + res.status);
       var data = await res.json();
 

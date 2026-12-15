@@ -5,7 +5,7 @@
   'use strict';
 
   function parseCsvText(text) {
-    var src = String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+    var src = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
     if (!src) return { headers: [], rows: [] };
 
     var matrix = [];
@@ -46,7 +46,7 @@
     if (matrix.length === 0) return { headers: [], rows: [] };
     function neutralizeFormula(val) {
       var s = String(val || '');
-      return /^[=+\-@]/.test(s) ? ("'" + s) : s;
+      return /^[\t\r ]*[=+\-@]/.test(s) ? ("'" + s) : s;
     }
     var headers = matrix[0].map(function (h) { return h.toLowerCase().replace(/\s+/g, '_'); });
     var rows = matrix.slice(1).map(function (cells) {

@@ -205,21 +205,26 @@
     }
   }
 
-  function answerEmplobotAlpha(query) {
+  function answerEmplobotAlpha(query, maxLines) {
     var q = String(query || '').toLowerCase();
+    var reply;
     if (/job history|resume|cv|experience/.test(q)) {
-      return 'Emplobot Alpha: Upload your DOCX or PDF CV in Your Profile so we can map your job history into verifiable bullets. Which past role felt most under-valued?';
+      reply = 'Emplobot Alpha: Upload your DOCX or PDF CV in Your Profile so we can map your job history into verifiable bullets. Which past role felt most under-valued?';
+    } else if (/outreach|cold|email|referral|dm/.test(q)) {
+      reply = 'Emplobot Alpha: Keep outreach under 90 words targeting one problem plus one proof link, then follow up on Day 5. Which platform are you prioritizing for outreach?';
+    } else if (/platform|job board|linkedin|indeed|wellfound/.test(q)) {
+      reply = 'Emplobot Alpha: Focus on two active boards (LinkedIn Jobs + one niche board for your domain) and match exact JD keywords. Which target role are you applying for?';
+    } else if (/plan|pivot|career|roadmap/.test(q)) {
+      reply = 'Emplobot Alpha: Start with Evidence (audit your wins), Positioning (match target JD), and Strategic outreach. What timeline are you planning your move within?';
+    } else {
+      reply = 'Emplobot Alpha: That goes beyond my offline notes, so let us narrow it together. Are you looking to fix your job history framing, outreach tactics, or job board targeting?';
     }
-    if (/outreach|cold|email|referral|dm/.test(q)) {
-      return 'Emplobot Alpha: Keep outreach under 90 words targeting one problem plus one proof link, then follow up on Day 5. Which platform are you prioritizing for outreach?';
+    var limit = Math.max(2, Math.min(4, Number(maxLines) || 3));
+    if (limit === 2) {
+      var parts = reply.split(/(?<=\.)\s+/);
+      if (parts.length > 2) return parts.slice(0, 2).join(' ');
     }
-    if (/platform|job board|linkedin|indeed|wellfound/.test(q)) {
-      return 'Emplobot Alpha: Focus on two active boards (LinkedIn Jobs + one niche board for your domain) and match exact JD keywords. Which target role are you applying for?';
-    }
-    if (/plan|pivot|career|roadmap/.test(q)) {
-      return 'Emplobot Alpha: Start with Evidence (audit your wins), Positioning (match target JD), and Strategic outreach. What timeline are you planning your move within?';
-    }
-    return 'Emplobot Alpha: That goes beyond my offline notes, so let us narrow it together. Are you looking to fix your job history framing, outreach tactics, or job board targeting?';
+    return reply;
   }
 
   function initTour() {
@@ -499,7 +504,8 @@
 
         var aiEnabledEl = document.getElementById('settings-ai-toggle');
         var aiOn = aiEnabledEl ? aiEnabledEl.checked : false;
-        var replyText = answerEmplobotAlpha(msg);
+        var linesEl = document.getElementById('settings-reply-lines');
+        var replyText = answerEmplobotAlpha(msg, linesEl ? linesEl.value : 3);
         if (aiOn && root.EmploStartAiRouter && typeof root.EmploStartAiRouter.converse === 'function') {
           var aiRes = await root.EmploStartAiRouter.converse({
             message: msg,
