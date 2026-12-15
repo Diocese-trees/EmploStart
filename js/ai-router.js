@@ -144,8 +144,8 @@
     var allowServerKey = true;
     try {
       if (typeof document !== 'undefined') {
-        var srvChk = document.getElementById('settings-server-key-toggle');
-        if (srvChk && !srvChk.checked) allowServerKey = false;
+        var powerBtn = document.getElementById('settings-ai-power-btn');
+        if (powerBtn && powerBtn.getAttribute('aria-pressed') !== 'true') allowServerKey = false;
       }
       if (typeof localStorage !== 'undefined' && localStorage.getItem('emplostart:allow_server_key:v1') === '0') {
         allowServerKey = false;
@@ -245,62 +245,7 @@
   }
 
   function bindRouterUI() {
-    if (typeof document === 'undefined') return;
-    var providerSel = document.getElementById('ai-provider-select');
-    var keyInput = document.getElementById('ai-session-key');
-    var wipeBtn = document.getElementById('ai-wipe-keys');
-    var statusEl = document.getElementById('settings-tune-status');
-
-    if (keyInput) {
-      keyInput.addEventListener('change', function () {
-        var pid = (providerSel && providerSel.value !== 'auto') ? providerSel.value : 'gemini_free';
-        setSessionKey(pid, keyInput.value.trim());
-        if (statusEl) statusEl.textContent = 'Session API key saved in browser memory only.';
-      });
-    }
-
-    var directKeyInput = document.getElementById('gemini-direct-key');
-    var connectTestBtn = document.getElementById('gemini-connect-test');
-    var connectStatus = document.getElementById('gemini-connect-status');
-    if (connectTestBtn && directKeyInput) {
-      connectTestBtn.addEventListener('click', async function () {
-        var key = directKeyInput.value.trim();
-        if (!key) {
-          if (connectStatus) connectStatus.textContent = 'Paste a Google AI Studio key (starting with AIza...) first.';
-          return;
-        }
-        if (connectStatus) connectStatus.textContent = 'Testing connection to Gemini 2.5 Flash...';
-        setSessionKey('gemini_free', key);
-        if (keyInput) keyInput.value = key;
-        if (providerSel) providerSel.value = 'gemini_free';
-        var aiToggle = document.getElementById('settings-ai-toggle');
-        if (aiToggle) aiToggle.checked = true;
-        try { localStorage.setItem('emplostart:ai_opt_in:v1', '1'); } catch (_eOpt) {}
-
-        var testRes = await converse({
-          message: 'Reply with the single word: Ready.',
-          aiEnabled: true,
-          providerId: 'gemini_free',
-          apiKey: key,
-          redactPii: true
-        });
-        if (testRes && testRes.mode === 'gemini_free') {
-          if (connectStatus) connectStatus.textContent = 'Connected to Gemini 2.5 Flash ($0). Helping Hand and Run with AI are live.';
-        } else {
-          if (connectStatus) connectStatus.textContent = 'Could not verify key (' + ((testRes && testRes.error) || 'check AIza... key permissions') + ').';
-        }
-      });
-    }
-
-    if (wipeBtn) {
-      wipeBtn.addEventListener('click', function () {
-        wipeSessionKeys();
-        if (keyInput) keyInput.value = '';
-        if (directKeyInput) directKeyInput.value = '';
-        if (connectStatus) connectStatus.textContent = 'Status: Session key wiped.';
-        if (statusEl) statusEl.textContent = 'Session API keys and conversation history wiped from memory.';
-      });
-    }
+    // AI Mode On/Off button (#settings-ai-power-btn) is managed in app-shell.js; no client-side key inputs remain.
   }
 
   if (typeof document !== 'undefined') {
