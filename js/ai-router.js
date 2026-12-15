@@ -141,8 +141,19 @@
     }
 
     var route = selectProvider(o.providerId || 'auto', o.apiKey || '');
+    var allowServerKey = true;
+    try {
+      if (typeof document !== 'undefined') {
+        var srvChk = document.getElementById('settings-server-key-toggle');
+        if (srvChk && !srvChk.checked) allowServerKey = false;
+      }
+      if (typeof localStorage !== 'undefined' && localStorage.getItem('emplostart:allow_server_key:v1') === '0') {
+        allowServerKey = false;
+      }
+    } catch (_eSrv) {}
+
     // When running online without a user-pasted session key, try Vercel's server-side env proxy (/api/ai)
-    if (!route.apiKey && (!route.provider || route.provider.id === 'ollama_local') &&
+    if (allowServerKey && !route.apiKey && (!route.provider || route.provider.id === 'ollama_local') &&
         typeof fetch === 'function' && root.location && /^https?:$/.test(root.location.protocol)) {
       try {
         var srvRes = await fetch('/api/ai', {
@@ -152,7 +163,8 @@
             message: safeMsg,
             contextText: contextText,
             provider: o.providerId === 'gemini_free' || o.providerId === 'groq_free' || o.providerId === 'openrouter_free' ? o.providerId : 'auto',
-            redactPii: redact
+            redactPii: redact,
+            allowServerKey: true
           })
         });
         if (srvRes.ok) {

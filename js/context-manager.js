@@ -226,6 +226,52 @@
         if (statusEl) statusEl.textContent = 'All model context deleted from this device.';
       });
     }
+
+    var exportPdfBtn = document.getElementById('ctx-export-pdf');
+    if (exportPdfBtn) {
+      exportPdfBtn.addEventListener('click', async function () {
+        var md = '# EmploStart Candidate Context\n\n' + (getContextPromptBlock() || 'No context saved yet.');
+        if (typeof fetch === 'function' && root.location && /^https?:$/.test(root.location.protocol)) {
+          try {
+            if (statusEl) statusEl.textContent = 'Converting Markdown to PDF...';
+            var res = await fetch('/api/convert', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ mode: 'md_to_pdf', title: 'EmploStart Context Export', markdown: md })
+            });
+            if (res.ok) {
+              var data = await res.json();
+              if (data && data.ok && data.pdfBase64) {
+                var bin = atob(data.pdfBase64);
+                var bytes = new Uint8Array(bin.length);
+                for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                var blob = new Blob([bytes], { type: 'application/pdf' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'emplostart-context.pdf';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                if (statusEl) statusEl.textContent = 'Downloaded emplostart-context.pdf cleanly.';
+                return;
+              }
+            }
+          } catch (_offlineMdFallback) {}
+        }
+        var mdBlob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+        var mdUrl = URL.createObjectURL(mdBlob);
+        var mdLink = document.createElement('a');
+        mdLink.href = mdUrl;
+        mdLink.download = 'emplostart-context.md';
+        document.body.appendChild(mdLink);
+        mdLink.click();
+        document.body.removeChild(mdLink);
+        URL.revokeObjectURL(mdUrl);
+        if (statusEl) statusEl.textContent = 'Offline mode: downloaded emplostart-context.md.';
+      });
+    }
   }
 
   if (typeof document !== 'undefined') {

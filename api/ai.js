@@ -5,7 +5,8 @@ const AiRequestSchema = z.object({
   message: z.string().min(1).max(8000),
   contextText: z.string().max(12000).optional().default(''),
   provider: z.enum(['auto', 'gemini_free', 'groq_free', 'openrouter_free', 'hf_free']).optional().default('auto'),
-  redactPii: z.boolean().optional().default(true)
+  redactPii: z.boolean().optional().default(true),
+  allowServerKey: z.boolean().optional().default(true)
 });
 
 function pickServerProvider(preferred) {
@@ -46,6 +47,15 @@ export async function runServerAi(input, fetchFn = globalThis.fetch) {
   const reqData = AiRequestSchema.parse(input);
   const safeMsg = reqData.redactPii ? redactSensitiveData(reqData.message) : reqData.message;
   const safeCtx = reqData.redactPii ? redactSensitiveData(reqData.contextText) : reqData.contextText;
+
+  if (!reqData.allowServerKey || process.env.EMPLOSTART_ALLOW_SERVER_AI === 'false') {
+    return {
+      ok: true,
+      mode: 'deterministic',
+      redacted: reqData.redactPii,
+      reply: 'Server API key is turned Off. Running deterministically in local mode.'
+    };
+  }
 
   const provider = pickServerProvider(reqData.provider);
   if (!provider) {

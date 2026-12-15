@@ -31,6 +31,8 @@ export async function readJsonBody(req) {
 }
 
 export function sendJson(res, status, payload) {
+  res.setHeader('Cache-Control', 'no-store, private');
+  res.setHeader('Pragma', 'no-cache');
   if (typeof res.status === 'function' && typeof res.json === 'function') {
     return res.status(status).json(payload);
   }

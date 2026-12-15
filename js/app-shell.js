@@ -446,6 +446,17 @@
       });
     }
 
+    var srvKeyChk = document.getElementById('settings-server-key-toggle');
+    if (srvKeyChk) {
+      try {
+        var savedSrv = localStorage.getItem('emplostart:allow_server_key:v1');
+        if (savedSrv === '0') srvKeyChk.checked = false;
+      } catch (_e3) {}
+      srvKeyChk.addEventListener('change', function () {
+        try { localStorage.setItem('emplostart:allow_server_key:v1', srvKeyChk.checked ? '1' : '0'); } catch (_e4) {}
+      });
+    }
+
     var tuneSave = document.getElementById('settings-save-tune');
     if (tuneSave) {
       tuneSave.addEventListener('click', function () {

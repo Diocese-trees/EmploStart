@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { parseDocumentPayload } from '../api/parse.js';
 import { analyzeCandidateFit } from '../api/analyze.js';
 import { runServerAi } from '../api/ai.js';
+import { convertDocument } from '../api/convert.js';
 
 test('Vercel API: parseDocumentPayload parses CSV with PapaParse and neutralizes formulas', async () => {
   const csv = '\uFEFFProject,Company,Impact,Skills\r\n"Invoice Tool","SME","Cut cycle by 40%","SQL, Node"\r\n"=CMD()","X","+SUM(A1)","Excel"\r\n';
@@ -58,4 +59,40 @@ test('Vercel API: runServerAi redacts PII and falls back cleanly when no server 
     if (prevOr !== undefined) process.env.OPENROUTER_API_KEY = prevOr;
     if (prevHf !== undefined) process.env.HF_TOKEN = prevHf;
   }
+});
+
+test('Vercel API: runServerAi respects allowServerKey=false toggle even if GEMINI_API_KEY is set', async () => {
+  const prevGemini = process.env.GEMINI_API_KEY;
+  process.env.GEMINI_API_KEY = 'dummy-key-for-toggle-check';
+  try {
+    const out = await runServerAi({
+      message: 'Should stay local',
+      allowServerKey: false
+    });
+    assert.equal(out.mode, 'deterministic');
+  } finally {
+    if (prevGemini !== undefined) process.env.GEMINI_API_KEY = prevGemini;
+    else delete process.env.GEMINI_API_KEY;
+  }
+});
+
+test('Vercel API: convertDocument generates valid PDF from Markdown and converts CSV to Markdown', async () => {
+  const pdfOut = await convertDocument({
+    mode: 'md_to_pdf',
+    title: 'Demo CV',
+    markdown: '# Abdul Hadi\n\n## Summary\n- Built REST APIs\n- Cut payroll errors'
+  });
+  assert.equal(pdfOut.ok, true);
+  assert.equal(pdfOut.engine, 'marked-pdfkit');
+  assert.ok(Buffer.from(pdfOut.pdfBase64, 'base64').toString('ascii', 0, 5) === '%PDF-');
+
+  const csv = 'Project,Impact\nAPI Gateway,Cut latency 40%\n';
+  const mdOut = await convertDocument({
+    mode: 'to_markdown',
+    fileName: 'work.csv',
+    contentBase64: Buffer.from(csv, 'utf8').toString('base64')
+  });
+  assert.equal(mdOut.ok, true);
+  assert.match(mdOut.markdown, /## Projects/);
+  assert.match(mdOut.markdown, /API Gateway/);
 });

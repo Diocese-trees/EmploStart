@@ -288,7 +288,10 @@
             <p class="kicker">Model Context · Delete On Command</p>
             <h2>Feed Context to the Model</h2>
           </div>
-          <button type="button" class="btn btn--ghost btn--sm" id="ctx-wipe-all">Wipe All</button>
+          <div class="actions">
+            <button type="button" class="btn btn--teal btn--sm" id="ctx-export-pdf">Export MD to PDF</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="ctx-wipe-all">Wipe All</button>
+          </div>
         </div>
         <p class="panel-note" id="ctx-status-line" aria-live="polite">Add details, PDF/DOCX/CSV files, or questionnaire answers. Delete any item anytime.</p>
 
@@ -625,6 +628,7 @@
           </select>
         </label>
         <label class="sync-toggle"><input type="checkbox" id="settings-ai-toggle"> Enable AI Mode (opt-in Gemini / Groq / OpenRouter / Ollama)</label>
+        <label class="sync-toggle"><input type="checkbox" id="settings-server-key-toggle" checked> Use Website Server API Key (turn Off for strict local/offline mode)</label>
         <label>Free LLM Provider
           <select id="ai-provider-select">
             <option value="auto">Auto ($0 Priority: Ollama -> Groq -> OpenRouter -> Gemini)</option>
