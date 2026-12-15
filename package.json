@@ -9,5 +9,12 @@
     "serve": "python3 -m http.server 8080",
     "mirrors": "node tools/generate-prompt-mirrors.mjs"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "dependencies": {
+    "mammoth": "^1.13.1",
+    "natural": "^8.2.6",
+    "papaparse": "^5.7.2",
+    "pdf-parse": "^2.4.5",
+    "zod": "^4.6.7"
+  }
 }

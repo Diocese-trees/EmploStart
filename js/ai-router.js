@@ -141,6 +141,31 @@
     }
 
     var route = selectProvider(o.providerId || 'auto', o.apiKey || '');
+    // When running online without a user-pasted session key, try Vercel's server-side env proxy (/api/ai)
+    if (!route.apiKey && (!route.provider || route.provider.id === 'ollama_local') &&
+        typeof fetch === 'function' && root.location && /^https?:$/.test(root.location.protocol)) {
+      try {
+        var srvRes = await fetch('/api/ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: safeMsg,
+            contextText: contextText,
+            provider: o.providerId === 'gemini_free' || o.providerId === 'groq_free' || o.providerId === 'openrouter_free' ? o.providerId : 'auto',
+            redactPii: redact
+          })
+        });
+        if (srvRes.ok) {
+          var srvData = await srvRes.json();
+          if (srvData && srvData.mode && srvData.mode !== 'deterministic' && srvData.reply) {
+            conversationHistory.push({ role: 'user', text: safeMsg });
+            conversationHistory.push({ role: 'model', text: srvData.reply });
+            return srvData;
+          }
+        }
+      } catch (_proxyFallback) {}
+    }
+
     if (!route.provider) {
       return {
         ok: true,
