@@ -50,8 +50,9 @@
     }
 
     function bar(score) {
-        var fill = el('span', { style: 'width:' + Math.max(0, Math.min(100, Number(score) || 0)) + '%' });
-        return el('div', { class: 'bar' }, [fill]);
+        var pct = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
+        var prog = el('progress', { class: 'bar-progress', max: '100', value: String(pct) });
+        return el('div', { class: 'bar' }, [prog]);
     }
 
     function disclaimer(text) {

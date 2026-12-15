@@ -1,5 +1,5 @@
 /* EmploStart Phase 5: Zero-Dependency Offline Service Worker */
-const CACHE_NAME = 'emplostart-offline-v2026-12-15';
+const CACHE_NAME = 'emplostart-offline-v2026-12-15-r2';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -13,18 +13,26 @@ const PRECACHE_URLS = [
   './css/theme.css',
   './css/app.css',
   './js/theme-init.js',
+  './js/theme.js',
   './js/vault-crypto.js',
   './js/auth-sync.js',
+  './js/candidate-vault.js',
   './js/docx-extract.js',
   './js/pdf-extract.js',
   './js/csv-extract.js',
   './js/profile-ingestor.js',
+  './js/intake-engine.js',
+  './js/intake-ui.js',
+  './js/personas.js',
+  './js/story-parser.js',
   './js/pilot-v1.js',
   './js/context-manager.js',
   './js/ai.js',
   './js/ai-grounding.js',
   './js/ai-router.js',
   './js/app-shell.js',
+  './js/app.js',
+  './js/guided-app.js',
   './docs/EmploStart-User-Manual.pdf'
 ];
 

@@ -164,6 +164,10 @@
         pending = null;
         refreshVault();
         note('Saved to the vault. Hand-typed values were kept where they existed.');
+        var surveyView = document.getElementById('view-survey');
+        if (surveyView && !surveyView.hidden && window.EmploStartShell && typeof window.EmploStartShell.completeSurvey === 'function') {
+            window.EmploStartShell.completeSurvey();
+        }
     }
 
     function submitLinkedIn(event) {
@@ -191,11 +195,24 @@
             });
             return;
         }
+        if ((name.endsWith('.pdf') || name.endsWith('.csv')) && window.EmploStartIngestor && typeof window.EmploStartIngestor.ingestFile === 'function') {
+            window.EmploStartIngestor.ingestFile(file).then(function (prof) {
+                var txt = (prof && prof.rawText) ? prof.rawText : '';
+                if (!txt && prof && Array.isArray(prof.experience)) {
+                    txt = prof.experience.map(function (item) { return item && item.text ? item.text : String(item || ''); }).join('\n');
+                }
+                els.cvText.value = txt;
+                note('Read ' + file.name + ' locally in this browser.');
+            }).catch(function (error) {
+                note('Could not read ' + file.name + ' (' + (error && error.message ? error.message : 'parse error') + '). Paste the text instead.');
+            });
+            return;
+        }
         if (/\.(txt|md)$/.test(name)) {
             file.text().then(function (text) { els.cvText.value = text; note('Loaded ' + file.name + '.'); });
             return;
         }
-        note('Use .docx, .txt, or .md, or paste the text.');
+        note('Use .docx, .pdf, .csv, .txt, or .md, or paste the text.');
     }
 
     function submitCv(event) {

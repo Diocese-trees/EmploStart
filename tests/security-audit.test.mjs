@@ -24,10 +24,13 @@ test('Security: vercel.json enforces strict CSP without unsafe-inline and sets P
   assert.equal(/unsafe-inline/.test(csp.value), false, 'CSP must not allow unsafe-inline');
 });
 
-test('Security: index.html has zero inline scripts, zero inline styles, and zero orphaned JS IDs', () => {
+test('Security: HTML pages have zero inline scripts, zero inline styles, and zero orphaned JS IDs', () => {
+  for (const htmlFile of ['index.html', 'what-is-emplostart.html', 'privacy.html', 'terms.html', 'more.html']) {
+    const pageHtml = fs.readFileSync(path.resolve(htmlFile), 'utf8');
+    assert.equal([...pageHtml.matchAll(/<script(?![^>]*src=)[^>]*>/g)].length, 0, `Inline script found in ${htmlFile}`);
+    assert.equal(/\sstyle="/i.test(pageHtml), false, `Inline style attribute found in ${htmlFile}`);
+  }
   const html = fs.readFileSync(path.resolve('index.html'), 'utf8');
-  assert.equal([...html.matchAll(/<script(?![^>]*src=)[^>]*>/g)].length, 0, 'Inline script found in index.html');
-  assert.equal(/\sstyle="/i.test(html), false, 'Inline style attribute found in index.html');
 
   const htmlIds = new Set([...html.matchAll(/id=["']([a-zA-Z0-9_-]+)["']/g)].map((m) => m[1]));
   const jsFiles = fs.readdirSync(path.resolve('js')).filter((f) => f.endsWith('.js'));
