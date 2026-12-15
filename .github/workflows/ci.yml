@@ -8,7 +8,7 @@ on:
 
 jobs:
   test:
-    name: Node Test & Security Gate
+    name: Node Test, Security & E2E Smoke Gate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,3 +16,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - name: Install Playwright Chromium for E2E Smoke Gate
+        run: npm install --no-save playwright && npx playwright install chromium
+      - name: Run 3-Viewport E2E Smoke Test
+        run: node tests/e2e-smoke.mjs

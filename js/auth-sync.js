@@ -238,6 +238,22 @@
     else bindUI();
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(root.location && root.location.protocol)) {
       root.addEventListener('load', function () {
+        if (root.location && root.location.search && root.location.search.indexOf('reset-sw=1') !== -1) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            return Promise.all(regs.map(function (r) { return r.unregister(); }));
+          }).then(function () {
+            if (typeof caches !== 'undefined' && caches.keys) {
+              return caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+              });
+            }
+          }).then(function () {
+            if (root.history && root.history.replaceState) {
+              root.history.replaceState(null, '', root.location.pathname + root.location.hash);
+            }
+          }).catch(function () {});
+          return;
+        }
         navigator.serviceWorker.register('./sw.js').catch(function () {});
       });
     }

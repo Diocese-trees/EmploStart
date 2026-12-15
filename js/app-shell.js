@@ -127,6 +127,17 @@
     ]
   };
 
+  function safeRun(label, fn) {
+    try {
+      return fn();
+    } catch (err) {
+      if (typeof console !== 'undefined' && console.warn) {
+        console.warn('[EmploStart isolated error in ' + label + ']', err);
+      }
+      return undefined;
+    }
+  }
+
   function hasSurveyCompleted() {
     try {
       return localStorage.getItem(SURVEY_DONE_KEY) === '1';
@@ -387,11 +398,11 @@
   function bindShell() {
     if (typeof document === 'undefined') return;
 
-    updateSurveyGateUI();
-    initTour();
-    renderAcronymSimple();
-    renderGreyedVideos();
-    renderNativeResources();
+    safeRun('updateSurveyGateUI', updateSurveyGateUI);
+    safeRun('initTour', initTour);
+    safeRun('renderAcronymSimple', renderAcronymSimple);
+    safeRun('renderGreyedVideos', renderGreyedVideos);
+    safeRun('renderNativeResources', renderNativeResources);
 
     var surveySubmitBtn = document.getElementById('survey-complete-btn');
     if (surveySubmitBtn) {

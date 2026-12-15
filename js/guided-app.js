@@ -1021,13 +1021,23 @@
         els.vaultMode = document.getElementById('vault-mode');
         els.vaultNote = document.getElementById('vault-note');
 
-        wire();
-        renderPersonas();
-        paintPrivacy();
-        restoreStory();
-        if (els.questions && window.EmploStartIntake) { renderQuiz(); }
-        refreshDash();
-        loadResources();
+        function safeInit(label, fn) {
+            try { fn(); } catch (err) {
+                if (typeof console !== 'undefined' && console.warn) {
+                    console.warn('[EmploStartApp isolated error in ' + label + ']', err);
+                }
+            }
+        }
+
+        safeInit('wire', wire);
+        safeInit('renderPersonas', renderPersonas);
+        safeInit('paintPrivacy', paintPrivacy);
+        safeInit('restoreStory', restoreStory);
+        safeInit('renderQuiz', function () {
+            if (els.questions && window.EmploStartIntake) { renderQuiz(); }
+        });
+        safeInit('refreshDash', refreshDash);
+        safeInit('loadResources', loadResources);
         var initialView = (window.EmploStartShell && typeof window.EmploStartShell.hasSurveyCompleted === 'function' && window.EmploStartShell.hasSurveyCompleted())
             ? 'profile'
             : 'survey';

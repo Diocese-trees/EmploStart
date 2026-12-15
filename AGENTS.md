@@ -76,6 +76,11 @@ npm run mirrors          # regenerate api/prompts from the JSON
 node tools/generate-prompt-mirrors.mjs --check
 ```
 
-A change is not done until `npm test` passes with no skipped suites, the mirror
-check reports 14 files in sync, and the page loads with no console errors in
-light and dark, at desktop and mobile widths.
+A change is not done until `npm test` passes with no skipped suites, `node tests/e2e-smoke.mjs` passes across `360x800`, `412x915`, and `1366x768`, the mirror check reports 14 files in sync, and the page loads with no console errors in light, dark, and AMOLED modes.
+
+## Context-Heavy Gate & Ask-Twice Vercel Production Rule
+
+Never push any release live to Vercel automatically or without two separate explicit confirmations:
+1. **Pre-Flight Context Gate**: Run `npm test`, `node tests/e2e-smoke.mjs`, verify `scrollWidth <= innerWidth` across `360x800`, `412x915`, and `1366x768`, verify `0` console/CSP errors, create a locked git backup tag (`backup/pre-deploy-<date>`), and present the full context diff + test summary.
+2. **Ask #1 (Staging/Readiness Sign-Off)**: Ask the user explicitly to approve the pre-flight report before touching production.
+3. **Ask #2 (Final Live Trigger)**: After Ask #1 is approved, ask a second explicit confirmation naming the target Vercel project (`emplostart.vercel.app`) before running `create_deployment` (`target: "production"`).
