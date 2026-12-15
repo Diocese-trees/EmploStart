@@ -1,0 +1,24 @@
+# Multi-Platform Layout Specification (EmploStart & Emplowise)
+
+Defines the distinct layout geometry, navigation chrome, input ergonomics, and viewport scaling rules across all 7 target runtime environments while preserving the Brand Kit 2026 tokens (`#FAFAF8` Paper White, `#090E0C` Obsidian, `#000000` True AMOLED, `#065F46` Forest Emerald).
+
+---
+
+## 1. Layout Matrix Across All 7 Platforms
+
+| Target Platform | Viewport / Window Range | Navigation Chrome | Content Grid & Max Width | Input & Safe-Area Rules |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Chrome Desktop** | `1280px–1920px+` (`16:9` / `16:10`) | Emplowise: collapsible `252px`/`72px` left sidebar + floating Roman `Emplobot`. EmploStart: sticky top bar (`Tools`, `Docs`, `Install`, `Local · Offline Ready`, `Settings`) + centered floating `720px` bottom pill dock. | Emplowise: `1180px` shell, multi-column landscape service/pricing stacks. EmploStart: `960px` container, 2-column quadrants & side-by-side Context/Tools split. | Hover states, keyboard `Tab`/Escape traps, scroll-reveal Web Animations, crisp `100%` text scaling. |
+| **2. Chrome Mobile** | `320px–600px` (`360x800` Android Chrome) | Single-row compact header (`54px`, brand `92px–104px`, icon buttons, hidden verbose status pill on `<=600px` to prevent clipping) + full-width edge-to-edge 5-tab bottom navigation (`min-height: 52px`). | Single-column (`minmax(0, 1fr)`), `12px–16px` gutter, stacked forms, `overflow-x: clip`, `0px` horizontal overflow. | `viewport-fit=cover`, `text-size-adjust: 100%`, `env(safe-area-inset-bottom)` clearance (`92px+` bottom padding). |
+| **3. Google Book (ChromeOS)** | `1024px–1366px` (convertible laptop/tablet mode) | Top bar + `720px` bottom dock centered with pointer + touch hybrid sizing (`>=40px` interactive controls) and convertible tablet-mode resize continuity. | `1040px` expanded shell (`min-width: 1024px` to `1366px`), 2-column quadrants (`repeat(2, minmax(0, 1fr))`), comfortable split panes without ultra-wide whitespace. | Supports both trackpad/keyboard shortcuts and coarse-pointer touch targets cleanly when flipped to tablet posture. |
+| **4. Android App (Capacitor / TWA)** | `360px–430px` (`412x915` WebView) | Edge-to-edge native-feeling status bar (`viewport-fit=cover`) + pinned 5-tab bottom navigation (`Your Profile`, `Helping Hand`, `Videos`, `Resources`, `Settings`) + `Tools` top-right shortcut. | Single-column native card feed (`16px` radius, subtle `1px` hairline), `max-height: calc(100dvh - 32px)` modals, zero browser address-bar jump (`100dvh`). | System gesture/home-indicator insets via `env(safe-area-inset-top/bottom)`, hardware Back button view history (`Future Capacitor hook`), True AMOLED (`#000000`) default-ready. |
+| **5. Desktop Native App (Tauri v2)** | `>=1024px` resizable native window (Windows/macOS) | Frameless/titlebar-integrated top utility strip (`Tools`, `Vault Mode`, `Sync`, `Settings`) + persistent workspace sidebar or centered dock; native file picker dialog. | `1100px–1280px` fluid multi-pane layout: Profile Quadrants + Live ATS/CV Editor side-by-side + local SQLite/Ollama bridge status panel. | Native OS file drag-and-drop (`.pdf`, `.docx`, `.csv`), system tray optional quick launch, keyboard-first command flow. |
+| **6. Web App (Installed PWA)** | Any (`display-mode: standalone`) | Browser URL bar removed cleanly; standalone safe-area top padding + offline Service Worker (`sw.js` `no-cache` network-first) + in-app `Install App` state hidden once installed. | Identical responsive grid to host device (`360px` mobile to `1440px` desktop) with `overscroll-behavior-y: contain` feel. | Works `100%` offline for cached Survey, Profile Vault, 6 deterministic tools, 14 prompts, and `Helping Hand` offline dataset. |
+| **7. Linux App (Tauri v2 GTK / WebKitGTK)** | `>=1024px` X11 / Wayland desktop window | GTK-aligned top header bar with crisp `1px` borders, `Outfit` + `Plus Jakarta Sans` bundled local `.woff2` fonts (zero external font fetch), zero hardware-specific backdrop flicker. | `1100px` split workspace matching Desktop Native App (`Tauri v2`), using `prefers-color-scheme` + `True AMOLED` override cleanly across GNOME/KDE themes. | `text-size-adjust: 100%`, crisp HiDPI SVG marks, strict zero telemetry, native local Ollama `127.0.0.1:11434` zero-key AI support. |
+
+---
+
+## 2. Core Responsive Rules Enforced in Code
+1. **Zero Horizontal Overflow**: `document.documentElement.scrollWidth <= window.innerWidth` across `320px`, `360x800`, `412x915`, `768x1024`, `1366x768`, and `1920x1080`.
+2. **Dynamic Viewport & Text Lock**: All HTML shells declare `viewport-fit=cover` and CSS root applies `-webkit-text-size-adjust: 100%; text-size-adjust: 100%;` to prevent Android browser font inflation.
+3. **Zero Blocking Overlays**: Guided walkthroughs use non-blocking backdrops (`pointer-events: none`) so bottom tabs and topbar actions never lock out first-time visitors.

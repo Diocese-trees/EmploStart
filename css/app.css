@@ -1064,6 +1064,8 @@ html[data-theme="dark"] .tbd-toast {
 html[data-theme="dark"] .bar-progress::-webkit-progress-value { background: #34d399; }
 html[data-theme="dark"] .bar-progress::-moz-progress-bar { background: #34d399; }
 
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
 /* Phase 2 Multi-Display Scaling (320px/360px Android, 412px WebView, 1366x768 Laptop) */
 .typed-question-display, .typed-stage-brand, .typed-stage-tagline {
   margin-left: 0 !important;
@@ -1087,31 +1089,36 @@ html[data-theme="dark"] .bar-progress::-moz-progress-bar { background: #34d399; 
 @media (max-width: 600px) {
   .site-header.app-topbar {
     flex-wrap: nowrap;
-    gap: 8px;
-    padding: 8px 12px;
+    gap: 6px;
+    padding: 8px max(12px, env(safe-area-inset-left, 12px)) 8px max(12px, env(safe-area-inset-right, 12px));
     min-height: 54px;
   }
   .app-topbar .brand { flex: 0 1 auto; min-width: 0; }
-  .app-topbar .brand img { width: 120px; height: auto; }
+  .app-topbar .brand img { width: 104px; height: auto; }
   .app-topbar .header-actions {
     flex-wrap: nowrap;
     gap: 4px;
-    overflow-x: auto;
-    max-width: 62vw;
-    scrollbar-width: none;
+    overflow: visible;
+    max-width: none;
   }
   .app-topbar .status-pill {
-    font-size: 0.68rem;
-    padding: 0.22rem 0.5rem;
-    max-width: 118px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: none;
   }
   .app-main-wrap { padding: 12px 12px calc(92px + env(safe-area-inset-bottom, 0px)); }
   .survey-hero.card, .card { padding: 16px; }
 }
 @media (max-width: 380px) {
-  .app-topbar .brand img { width: 104px; }
+  .app-topbar .brand img { width: 92px; }
+  .app-topbar .header-actions .btn--sm { padding: 5px 7px; font-size: 0.78rem; }
   .bottom-tab span { font-size: 0.6rem; }
+}
+
+/* Platform-Aware Layout Rules: PWA Standalone (Web App) & Google Book (1024px-1366px Touch) */
+@media all and (display-mode: standalone) {
+  .app-topbar { padding-top: max(10px, env(safe-area-inset-top, 10px)); }
+  .bottom-nav { padding-bottom: max(10px, env(safe-area-inset-bottom, 10px)); }
+}
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .app-main-wrap { max-width: 1040px; }
+  .pd-quadrants { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
