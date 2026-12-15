@@ -259,10 +259,45 @@
       });
     }
 
+    var directKeyInput = document.getElementById('gemini-direct-key');
+    var connectTestBtn = document.getElementById('gemini-connect-test');
+    var connectStatus = document.getElementById('gemini-connect-status');
+    if (connectTestBtn && directKeyInput) {
+      connectTestBtn.addEventListener('click', async function () {
+        var key = directKeyInput.value.trim();
+        if (!key) {
+          if (connectStatus) connectStatus.textContent = 'Paste a Google AI Studio key (starting with AIza...) first.';
+          return;
+        }
+        if (connectStatus) connectStatus.textContent = 'Testing connection to Gemini 2.5 Flash...';
+        setSessionKey('gemini_free', key);
+        if (keyInput) keyInput.value = key;
+        if (providerSel) providerSel.value = 'gemini_free';
+        var aiToggle = document.getElementById('settings-ai-toggle');
+        if (aiToggle) aiToggle.checked = true;
+        try { localStorage.setItem('emplostart:ai_opt_in:v1', '1'); } catch (_eOpt) {}
+
+        var testRes = await converse({
+          message: 'Reply with the single word: Ready.',
+          aiEnabled: true,
+          providerId: 'gemini_free',
+          apiKey: key,
+          redactPii: true
+        });
+        if (testRes && testRes.mode === 'gemini_free') {
+          if (connectStatus) connectStatus.textContent = 'Connected to Gemini 2.5 Flash ($0). Helping Hand and Run with AI are live.';
+        } else {
+          if (connectStatus) connectStatus.textContent = 'Could not verify key (' + ((testRes && testRes.error) || 'check AIza... key permissions') + ').';
+        }
+      });
+    }
+
     if (wipeBtn) {
       wipeBtn.addEventListener('click', function () {
         wipeSessionKeys();
         if (keyInput) keyInput.value = '';
+        if (directKeyInput) directKeyInput.value = '';
+        if (connectStatus) connectStatus.textContent = 'Status: Session key wiped.';
         if (statusEl) statusEl.textContent = 'Session API keys and conversation history wiped from memory.';
       });
     }

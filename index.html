@@ -567,7 +567,8 @@
       <span class="tbd-badge">ALPHA TESTING · EMPLOBOT</span>
       <div>
         <strong>Your Helping Hand (Powered by Emplobot Alpha)</strong>
-        <p>Short experiment: ask Emplobot about job history, career planning, outreach tactics, platforms, and job boards. Enable AI in Settings to connect Gemini, Groq, OpenRouter, or Ollama.</p>
+        <p>Short experiment: ask Emplobot about job history, career planning, outreach tactics, platforms, and job boards.</p>
+        <div class="actions"><button type="button" class="btn btn--ghost btn--sm" data-nav="settings">Connect Google Gemini Key</button></div>
       </div>
     </div>
 
@@ -651,14 +652,21 @@
       </div>
     </div>
 
-    <div class="card">
-      <h2>Connect Your Own Gemini or Free LLM API</h2>
-      <p class="panel-note">Anybody can connect their own free-tier API key (stored strictly in <code>sessionStorage</code>, cleared on tab close) or run Ollama locally:</p>
-      <ol>
-        <li>Get a free key from Google AI Studio (<code>AIza...</code>), Groq (<code>gsk_...</code>), or OpenRouter (<code>sk-or-...</code>).</li>
-        <li>Toggle <strong>Enable AI Mode</strong> above, paste your free key below, then open <strong>Helping Hand</strong> or <strong>Your Profile -&gt; Open Tools -&gt; Acronym Framework -&gt; Run with AI</strong>.</li>
-        <li>Keep <strong>Redact Emails, Phones &amp; IDs</strong> checked so PII stays masked before leaving your browser.</li>
-      </ol>
+    <div class="card" id="gemini-guided-setup">
+      <h2>Guided Setup: Connect Google AI Studio (Gemini Free Tier)</h2>
+      <p class="panel-note">Tie EmploStart directly to your own free Google AI Studio key in 3 steps (stored strictly in <code>sessionStorage</code>, cleared when this tab closes):</p>
+      <div class="compact-form">
+        <div class="actions actions-wrap">
+          <a class="btn btn--ghost btn--sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">1. Get Free AIza... Key on Google AI Studio</a>
+        </div>
+        <label>2. Paste your Google AI Studio API key
+          <input id="gemini-direct-key" type="password" autocomplete="off" placeholder="AIza...">
+        </label>
+        <div class="actions">
+          <button type="button" class="btn btn--teal btn--sm" id="gemini-connect-test">3. Test &amp; Connect Gemini</button>
+        </div>
+        <p class="panel-hint" id="gemini-connect-status" aria-live="polite">Status: Not tested yet. Paste your AIza... key and click Test &amp; Connect Gemini.</p>
+      </div>
     </div>
   </section>
 

@@ -129,7 +129,7 @@ export async function runServerAi(input, fetchFn = globalThis.fetch) {
       mode: 'deterministic-fallback',
       redacted: reqData.redactPii,
       error: String(err?.message || err),
-      reply: 'Server AI provider is unavailable right now. Use the deterministic Career Tools or try again shortly.'
+      reply: 'Server Gemini key needs an active AIza... key. Open Settings -> Guided Setup to connect your own free Google AI Studio key, or use local Career Tools.'
     };
   } finally {
     clearTimeout(timeout);
