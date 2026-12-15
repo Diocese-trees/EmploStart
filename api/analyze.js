@@ -1,4 +1,3 @@
-import natural from 'natural';
 import { z } from 'zod';
 import { readJsonBody, sendJson } from './_shared.js';
 
@@ -14,12 +13,17 @@ const STOP = new Set([
   'into', 'over', 'per', 'via', 'role', 'team', 'work', 'experience', 'years'
 ]);
 
+function tokenize(text) {
+  return String(text || '')
+    .toLowerCase()
+    .split(/[^a-z0-9+#.]+/)
+    .map((t) => t.replace(/^\.+|\.+$/g, ''))
+    .filter((t) => t.length >= 2 && !STOP.has(t) && !/^\d+$/.test(t));
+}
+
 function extractTerms(text) {
-  const tokenizer = new natural.WordTokenizer();
-  const tokens = tokenizer.tokenize(String(text || '').toLowerCase()) || [];
   const freq = new Map();
-  for (const t of tokens) {
-    if (t.length < 3 || STOP.has(t) || /^\d+$/.test(t)) continue;
+  for (const t of tokenize(text)) {
     freq.set(t, (freq.get(t) || 0) + 1);
   }
   return Array.from(freq.entries())
@@ -42,19 +46,12 @@ export function analyzeCandidateFit(input) {
   const matched = jdTerms.filter((t) => resumeTerms.has(t));
   const missing = jdTerms.filter((t) => !resumeTerms.has(t)).slice(0, 12);
 
-  const tfidf = new natural.TfIdf();
-  tfidf.addDocument(resumeText.toLowerCase());
-  tfidf.addDocument((jdText || targetRole || resumeText).toLowerCase());
-  let tfidfHits = 0;
-  jdTerms.slice(0, 10).forEach((term) => {
-    if (tfidf.tfidf(term, 0) > 0) tfidfHits++;
-  });
-
+  const tfidfHits = jdTerms.slice(0, 10).filter((term) => resumeTerms.has(term)).length;
   const metricLines = resumeText.split('\n').filter((l) => /\b\d+(?:[%+]|(?:x|k|m|\s*(?:hours?|days?|weeks?|months?))\b)/i.test(l));
   const coverage = jdTerms.length ? matched.length / jdTerms.length : (resumeTerms.size >= 15 ? 0.6 : 0.35);
 
   return {
-    engine: 'natural-tfidf-deterministic',
+    engine: 'js-tfidf-deterministic',
     readinessBand: bandForRatio(coverage),
     matchedKeywords: matched,
     missingKeywords: missing,

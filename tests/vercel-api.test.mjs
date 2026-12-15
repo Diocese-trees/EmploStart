@@ -31,7 +31,7 @@ test('Vercel API: analyzeCandidateFit computes TF-IDF overlap and readiness band
     jdText: 'Looking for Backend engineer with Laravel, REST APIs, PostgreSQL, and automated unit tests.',
     targetRole: 'Backend Engineer'
   });
-  assert.equal(res.engine, 'natural-tfidf-deterministic');
+  assert.equal(res.engine, 'js-tfidf-deterministic');
   assert.ok(res.matchedKeywords.includes('laravel'));
   assert.ok(res.quantifiedLinesCount >= 1);
   assert.ok(['Competitive', 'Evidence-Backed', 'Developing', 'Foundation'].includes(res.readinessBand));

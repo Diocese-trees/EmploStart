@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { PDFParse } from 'pdf-parse';
 import mammoth from 'mammoth';
 import Papa from 'papaparse';
 import { MAX_BYTES, neutralizeFormula, readJsonBody, sendJson } from './_shared.js';
@@ -121,13 +120,11 @@ export async function parseDocumentPayload(input) {
   }
 
   if (ext === 'pdf') {
-    const parser = new PDFParse({ data: buf });
-    try {
-      const out = await parser.getText();
-      return normalizeParsedText(parsedReq.fileName, 'pdf', out?.text || '');
-    } finally {
-      if (typeof parser.destroy === 'function') await parser.destroy();
-    }
+    const { extractText, getDocumentProxy } = await import('unpdf');
+    const pdf = await getDocumentProxy(new Uint8Array(buf));
+    const out = await extractText(pdf, { mergePages: true });
+    const pdfText = Array.isArray(out?.text) ? out.text.join('\n') : String(out?.text || '');
+    return normalizeParsedText(parsedReq.fileName, 'pdf', pdfText);
   }
 
   if (ext === 'docx') {
