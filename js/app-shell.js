@@ -451,8 +451,8 @@
     if (srvKeyChk) {
       try {
         var savedSrv = localStorage.getItem('emplostart:allow_server_key:v1');
-        if (savedSrv === '0') srvKeyChk.checked = false;
-        if (aiToggleChk && srvKeyChk.checked && localStorage.getItem('emplostart:ai_opt_in:v1') !== '0') {
+        srvKeyChk.checked = savedSrv === '1';
+        if (aiToggleChk && srvKeyChk.checked) {
           aiToggleChk.checked = true;
         }
       } catch (_e3) {}
