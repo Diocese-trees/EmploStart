@@ -35,11 +35,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp -r index.html favicon.ico favicon.png css js data api assets _site/
-      - uses: actions/upload-pages-artifact@v3
+          cp -r index.html what-is-emplostart.html privacy.html terms.html more.html sw.js manifest.webmanifest robots.txt sitemap.xml favicon.ico favicon.png css js data docs assets _site/
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - id: deployment
