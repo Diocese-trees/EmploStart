@@ -873,9 +873,12 @@
         var splashBtn = document.getElementById('splash-enter');
         if (splashBtn) { splashBtn.addEventListener('click', dismissSplash); }
 
-        Array.prototype.forEach.call(document.querySelectorAll('.bottom-tab'), function (button) {
-            button.addEventListener('click', function () { showView(button.getAttribute('data-step')); });
-        });
+        // Bottom tabs are routed once cleanly by EmploStartShell (capture listener).
+        if (!window.EmploStartShell || typeof window.EmploStartShell.switchToView !== 'function') {
+            Array.prototype.forEach.call(document.querySelectorAll('.bottom-tab'), function (button) {
+                button.addEventListener('click', function () { showView(button.getAttribute('data-step')); });
+            });
+        }
 
         document.addEventListener('click', function (event) {
             var sp = event.target.closest && event.target.closest('[data-survey-pane]');
@@ -1025,7 +1028,10 @@
         if (els.questions && window.EmploStartIntake) { renderQuiz(); }
         refreshDash();
         loadResources();
-        showView('survey', false);
+        var initialView = (window.EmploStartShell && typeof window.EmploStartShell.hasSurveyCompleted === 'function' && window.EmploStartShell.hasSurveyCompleted())
+            ? 'profile'
+            : 'survey';
+        showView(initialView, false);
 
         window.setTimeout(dismissSplash, 1000);
     }

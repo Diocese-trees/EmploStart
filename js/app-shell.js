@@ -161,6 +161,10 @@
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
+    if ((viewName === 'profile' || viewName === 'tools' || viewName === 'survey') &&
+        root.EmploStartApp && typeof root.EmploStartApp.refreshDash === 'function') {
+      root.EmploStartApp.refreshDash();
+    }
   }
 
   function updateSurveyGateUI() {
@@ -221,15 +225,13 @@
 
     function closeTour() {
       overlay.hidden = true;
-      overlay.style.display = 'none';
-      if (cursorEl) cursorEl.style.display = 'none';
+      if (cursorEl) cursorEl.hidden = true;
       try { localStorage.setItem(TOUR_DONE_KEY, '1'); } catch (_e) {}
     }
 
     function openTour() {
       idx = 0;
-      overlay.style.display = '';
-      if (cursorEl) cursorEl.style.display = '';
+      if (cursorEl) cursorEl.hidden = false;
       overlay.hidden = false;
       renderStep();
     }
@@ -262,24 +264,13 @@
       replayBtn.addEventListener('click', openTour);
     }
 
-    var splashEnter = document.getElementById('splash-enter');
-    if (splashEnter) {
-      splashEnter.addEventListener('click', function () {
-        try {
-          if (localStorage.getItem(TOUR_DONE_KEY) !== '1') {
-            openTour();
-          }
-        } catch (_e) {}
-      });
+    var surveyTourBtn = document.getElementById('survey-start-tour');
+    if (surveyTourBtn) {
+      surveyTourBtn.addEventListener('click', openTour);
     }
 
-    maybeStartTourFn = function () {
-      try {
-        if (localStorage.getItem(TOUR_DONE_KEY) !== '1' && overlay.hidden) {
-          openTour();
-        }
-      } catch (_e) {}
-    };
+    // Keep first arrival 100% unblocked; users launch the tour via Guided Tour or Settings -> Replay Tour.
+    maybeStartTourFn = function () {};
   }
 
   function renderAcronymSimple() {

@@ -991,9 +991,9 @@ html[data-theme="dark"] .tbd-toast {
 .icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: 6px 8px; }
 .memory-warning { background: rgba(6, 95, 70, 0.08); border-left: 3px solid var(--accent, #065f46); padding: 10px 12px; border-radius: 6px; font-size: 0.88rem; margin-bottom: 14px; }
 .bottom-tab.is-locked { opacity: 0.55; }
-.tour-overlay { position: fixed; inset: 0; background: rgba(3, 29, 64, 0.55); z-index: 900; display: grid; place-items: center; padding: 16px; }
+.tour-overlay { position: fixed; inset: 0; background: transparent; pointer-events: none; z-index: 900; display: grid; place-items: end center; padding: 16px 16px 96px; }
 .tour-overlay[hidden] { display: none; }
-.tour-card { max-width: 420px; width: 100%; position: relative; z-index: 902; }
+.tour-card { max-width: 420px; width: 100%; position: relative; z-index: 902; pointer-events: auto; box-shadow: 0 18px 48px rgba(3, 29, 64, 0.24) !important; }
 .tour-cursor { position: fixed; width: 28px; height: 28px; border-radius: 50%; border: 3px solid #34d399; background: rgba(52, 211, 153, 0.22); pointer-events: none; z-index: 901; transition: left 240ms ease, top 240ms ease; transform: translate(-50%, -50%); }
 .video-topic-bar.is-greyed { opacity: 0.62; filter: grayscale(0.85); background: rgba(15, 23, 42, 0.04); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
 .video-topic-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -1019,7 +1019,8 @@ html[data-theme="dark"] .tbd-toast {
 .compact-form .sync-toggle input[type="checkbox"] { width: 18px; height: 18px; min-height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--accent, #065f46); }
 .btn { min-height: 38px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; }
 .bottom-nav {
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 12px 32px rgba(3, 29, 64, 0.14);
   backdrop-filter: blur(12px);
   max-width: 720px;
   left: 50%;
