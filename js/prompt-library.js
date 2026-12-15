@@ -318,20 +318,40 @@
     }
 
     function runAI() {
-        if (!window.EmploStartAI || !window.EmploStartAI.available()) {
-            els.note.textContent = 'AI execution endpoint is TBD. Copy or download the compiled prompt into Gemini, ChatGPT or Claude.';
-            if (window.EmploStartApp && window.EmploStartApp.notifyTBD) {
-                window.EmploStartApp.notifyTBD('AI Mode TBD', 'Direct AI execution inside the workbench is under construction (TBD). Copy the compiled prompt to use it anywhere.', 'library');
+        var result = compileNow();
+        if (!result) { return; }
+        var aiToggle = $('settings-ai-toggle');
+        var aiOn = aiToggle ? aiToggle.checked : false;
+        var redactToggle = $('ai-redact-pii');
+        var redactPii = redactToggle ? redactToggle.checked : true;
+
+        if (window.EmploStartAiRouter && typeof window.EmploStartAiRouter.converse === 'function') {
+            if (!aiOn) {
+                els.note.textContent = 'AI Mode is off in Settings. Turn on Enable AI Mode in Settings (with Gemini, Groq, OpenRouter, or Ollama) to run prompts here, or Copy/.txt above.';
+                return;
             }
+            els.note.textContent = 'Running prompt via $0 AI router...';
+            window.EmploStartAiRouter.converse({
+                message: result.text,
+                aiEnabled: true,
+                redactPii: redactPii
+            }).then(function (reply) {
+                var body = reply && (reply.reply || reply.error);
+                els.note.textContent = body ? String(body).slice(0, 1200) : 'Reply received.';
+            }).catch(function () {
+                els.note.textContent = 'Could not reach selected AI provider. Copy or download the prompt above instead.';
+            });
+            return;
+        }
+        if (!window.EmploStartAI || !window.EmploStartAI.available()) {
+            els.note.textContent = 'Enable AI Mode in Settings with Gemini, Groq, OpenRouter, or Ollama, or copy/download the prompt above.';
             return;
         }
         if (!window.EmploStartAI.consentGiven()) {
             els.note.textContent = 'Turn on AI mode first: the consent dialog explains exactly what would be sent.';
             return;
         }
-        var result = compileNow();
-        if (!result) { return; }
-        els.note.textContent = 'Sending…';
+        els.note.textContent = 'Sending...';
         window.EmploStartAI.ask({ prompt: result.text }).then(function (reply) {
             if (!reply.ok) { els.note.textContent = 'AI request failed (' + reply.reason + '). The local letter still works.'; return; }
             var body = reply.data && (reply.data.text || reply.data.output || reply.data.reply);

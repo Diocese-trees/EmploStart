@@ -235,7 +235,7 @@
         var progress = db.challenge_progress || {};
         var isDone = normaliseDays(progress.completed_days).indexOf(entry.day) !== -1;
         if (els.detailTitle) { els.detailTitle.textContent = 'Day ' + entry.day + ' · ' + entry.title; }
-        if (els.detailWeek) { els.detailWeek.textContent = 'Week ' + entry.week + ' — ' + (weekTitle(entry.week) || ''); }
+        if (els.detailWeek) { els.detailWeek.textContent = 'Week ' + entry.week + ': ' + (weekTitle(entry.week) || ''); }
         if (els.detailSummary) { els.detailSummary.textContent = entry.summary; }
         if (els.detailTask) { els.detailTask.textContent = entry.task; }
         if (els.detailTip) { els.detailTip.textContent = tipFor(entry.day, personaKey()); }

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emplostart.vercel.app/sitemap.xml

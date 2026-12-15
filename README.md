@@ -73,7 +73,7 @@
 - **Offline Storage & Security**: IndexedDB + WebCrypto (`AES-GCM-256`), `sessionStorage`-only AI keys, automatic PII redaction (`[REDACTED_EMAIL]`, `[REDACTED_PHONE]`, `[REDACTED_ID]`), `gitleaks` CI secret scanning
 - **Local Parsers**: Zero-dependency binary `.docx` ZIP/XML extractor, `.pdf` / `FlateDecode` stream parser, RFC-4180 `.csv` parser, and LinkedIn Profile PDF normalizer
 - **Optional `$0` Sync & AI**: Supabase Free Tier SQL + RLS (`supabase/migrations/20261214_0001_emplostart_phase1.sql`), Google Gemini Free API, Groq Free Tier, OpenRouter Free, and Local Ollama
-- **Contract & QA**: OpenAPI 3.1 (`docs/openapi-sync-v1.yaml`), Node native test runner (`npm test`, 79 tests), and Playwright Chromium PDF compilation
+- **Contract & QA**: OpenAPI 3.1 (`docs/openapi-sync-v1.yaml`), Node native test runner (`npm test`, 88 tests), and Playwright Chromium PDF compilation
 
 ---
 
@@ -102,14 +102,14 @@
 2. Open the **Tools** tab -> **Feed Context to the Model**, add custom notes, upload a `.pdf`/`.docx`/`.csv` (or LinkedIn Profile PDF), or save the 4-question check-in.
 3. Click **Delete** on any item or **Wipe All Context** to verify on-command deletion.
 4. Click **Run Pilot Snapshot** to generate your deterministic LinkedIn SMO score, Master CV lines, 4 Content Pillars, and 4 Content Types.
-5. In **AI Conversation**, toggle **Enable AI Conversation**, select **Google Gemini Free API** (or Groq/OpenRouter/Local Ollama), paste a free-tier session key, ask a question, and verify PII redaction + **Wipe Keys**.
+5. In **Settings**, toggle **Enable AI Mode**, select **Google Gemini Free API** (or Groq/OpenRouter/Local Ollama), paste a free-tier session key, then ask questions in **Helping Hand** or run prompts directly via **Your Profile -> Open Tools -> Acronym Framework -> Run with AI**, verifying PII redaction and **Wipe Keys**.
 
 ### Option 2: Self-Host on Localhost & Run Automated Tests
 See [`SELF_HOSTING.md`](SELF_HOSTING.md) for fork/clone steps, then run:
 
 ```bash
 npm run serve      # Start local server on http://127.0.0.1:8080
-npm test           # Run all 79 automated unit & contract tests
+npm test           # Run all 88 automated unit & contract tests
 npm run mirrors    # Regenerate api/prompts/P01.txt - P14.txt from JSON
 ```
 

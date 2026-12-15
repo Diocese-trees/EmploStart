@@ -398,7 +398,19 @@
                 ]));
                 announce('Loaded ' + file.name + ' locally.');
             };
-            if (ext === 'docx' && window.EmploStartDocx && window.EmploStartDocx.extractText) {
+            if (window.EmploStartIngestor && window.EmploStartIngestor.ingestFile) {
+                window.EmploStartIngestor.ingestFile(file).then(function (parsed) {
+                    var extracted = parsed && parsed.rawText ? parsed.rawText : '';
+                    if (moduleName === 'profile' && parsed && parsed.experience && parsed.experience.length) {
+                        extracted = parsed.experience.map(function (item) {
+                            return typeof item === 'string' ? item : (item.text || '');
+                        }).filter(Boolean).join('\n') || extracted;
+                    }
+                    applyText(extracted);
+                }).catch(function (err) {
+                    setResult(moduleName, el('p', { class: 'error', text: (err && err.message) ? err.message : 'Could not extract text from that file. Paste plain text instead.' }));
+                });
+            } else if (ext === 'docx' && window.EmploStartDocx && window.EmploStartDocx.extractText) {
                 file.arrayBuffer().then(function (buf) {
                     return window.EmploStartDocx.extractText(buf);
                 }).then(applyText).catch(function () {

@@ -381,8 +381,8 @@
         <p class="panel-note">Stop losing to a formatting glitch. Upload a `.docx`/`.txt`/`.md` CV or paste text to score keyword match.</p>
         <form class="grid" data-module="ats">
           <label class="wide tool-upload-box">
-            <span>Load CV file (.docx, .txt, .md) or paste text below</span>
-            <input type="file" id="ats-cv-file" accept=".docx,.txt,.md,text/plain">
+            <span>Load CV file (.pdf, .docx, .csv, .txt, .md) or paste text below</span>
+            <input type="file" id="ats-cv-file" accept=".pdf,.docx,.csv,.txt,.md,application/pdf,text/csv,text/plain">
           </label>
           <label class="wide">CV / Resume text<textarea name="resume" id="ats-resume-text" rows="5" placeholder="Paste CV plain text or choose a file above"></textarea></label>
           <label class="wide">Job description<textarea name="jd" rows="4" placeholder="Paste target job description"></textarea></label>
@@ -407,8 +407,8 @@
         <p class="panel-note">Sound like a real human worth hiring. Upload notes or edit below to sharpen headlines and bullets.</p>
         <form class="grid" data-module="profile">
           <label class="wide tool-upload-box">
-            <span>Load draft file (.docx, .txt, .md) or edit fields</span>
-            <input type="file" id="profile-cv-file" accept=".docx,.txt,.md,text/plain">
+            <span>Load draft file (.pdf, .docx, .csv, .txt, .md) or edit fields</span>
+            <input type="file" id="profile-cv-file" accept=".pdf,.docx,.csv,.txt,.md,application/pdf,text/csv,text/plain">
           </label>
           <label class="wide">Headline<input name="headline" placeholder="Operations lead moving into product with three process rebuilds" autocomplete="off"></label>
           <label class="wide">Summary<textarea name="summary" rows="2" placeholder="Operations coordinator with four years simplifying reporting and supplier workflows."></textarea></label>
@@ -466,7 +466,7 @@
           <button class="btn btn--ghost btn--sm" type="button" id="wb-precheck">Pre-Check</button>
           <button class="btn btn--ghost btn--sm" type="button" id="wb-sample">Sample</button>
           <button class="btn btn--ghost btn--sm" type="button" id="wb-reset">Reset</button>
-          <button class="btn btn--ghost btn--sm" type="button" id="wb-ai">Run AI (TBD)</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="wb-ai">Run with AI</button>
         </div>
         <pre class="workbench-output" id="wb-output" tabindex="0"></pre>
         <p class="panel-hint" id="wb-note" aria-live="polite"></p>
@@ -650,7 +650,7 @@
       <p class="panel-note">Anybody can connect their own free-tier API key (stored strictly in <code>sessionStorage</code>, cleared on tab close) or run Ollama locally:</p>
       <ol>
         <li>Get a free key from Google AI Studio (<code>AIza...</code>), Groq (<code>gsk_...</code>), or OpenRouter (<code>sk-or-...</code>).</li>
-        <li>Toggle <strong>Enable AI Mode</strong> above, then open <strong>Your Profile -&gt; AI Conversation</strong> and paste your key.</li>
+        <li>Toggle <strong>Enable AI Mode</strong> above, paste your free key below, then open <strong>Helping Hand</strong> or <strong>Your Profile -&gt; Open Tools -&gt; Acronym Framework -&gt; Run with AI</strong>.</li>
         <li>Keep <strong>Redact Emails, Phones &amp; IDs</strong> checked so PII stays masked before leaving your browser.</li>
       </ol>
     </div>
