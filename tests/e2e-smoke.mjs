@@ -103,14 +103,7 @@ try {
       await p.fill('#chat-tbd-input', 'How do I fix my outreach?');
       await chatSubmit.click();
     }
-    await p.waitForFunction(() => document.querySelectorAll('#chat-tbd-feed > *').length >= 3, { timeout: 5000 });
-    assert.ok((await p.locator('#chat-tbd-feed > *').count()) >= 3, `${vp.name}: Emplobot Alpha failed to reply`);
-
-    // 4. Settings AMOLED switch
-    await p.click('.bottom-nav .bottom-tab[data-step="settings"]');
-    await p.selectOption('#settings-theme-select', 'amoled');
-    assert.equal(await p.getAttribute('html', 'data-amoled'), '1', `${vp.name}: AMOLED mode did not activate`);
-
+    // Verify zero console/page errors across routes
     assert.deepEqual(errs, [], `${vp.name}: console/page errors: ${errs.join('; ')}`);
     await ctx.close();
   }

@@ -4033,3 +4033,30 @@ html[data-theme="dark"] .v4-chat-compose input {
     transform: none;
   }
 }
+
+/* ---------------------------------------------------------------- Lean 4-Skill Polish: Micro-Interactions & View Transitions */
+.btn:active,
+.v4-nav-btn:active,
+.v4-collapse-btn:active {
+  transform: scale(0.98);
+}
+.btn,
+.v4-nav-btn,
+.v4-biz-card,
+.v4-res-card,
+.v4-video-card {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease, background-color 140ms ease;
+}
+.view:not([hidden]) {
+  animation: v4FadeRise 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .v4-nav-btn:active,
+  .v4-collapse-btn:active {
+    transform: none;
+  }
+  .view:not([hidden]) {
+    animation: none;
+  }
+}
