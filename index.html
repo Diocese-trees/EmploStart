@@ -20,39 +20,135 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/v4-shell.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ========================================================= SPLASH SCREEN -->
-<div class="splash-screen" id="splash-screen" role="dialog" aria-label="Welcome to EmploStart">
-  <div class="splash-inner">
-    <img class="splash-mark" src="assets/img/logo-emplostart-mark.svg" width="52" height="60" alt="EmploStart logo mark">
-    <img class="splash-logo logo-light" src="assets/img/logo-emplostart-primary.svg" width="210" height="31" alt="EmploStart">
-    <img class="splash-logo logo-dark" src="assets/img/logo-emplostart-reverse.svg" width="210" height="31" alt="EmploStart">
-    <p class="splash-sub">Career clarity without paywalls or noisy forms. Everything runs in your browser.</p>
-    <div class="splash-bar" aria-hidden="true"><span></span></div>
-    <button type="button" class="btn btn--teal btn--sm" id="splash-enter">Enter App</button>
+<div class="splash-screen v4-splash-overlay" id="splash-screen" role="dialog" aria-modal="true" aria-label="Welcome to EmploStart">
+  <div class="splash-inner v4-splash-card v4-anim-rise">
+    <div class="v4-splash-brand">
+      <img class="splash-mark" src="assets/img/logo-emplostart-mark.svg" width="56" height="62" alt="EmploStart logo mark">
+      <img class="splash-logo logo-light" src="assets/img/logo-emplostart-primary.svg" width="224" height="32" alt="EmploStart">
+      <img class="splash-logo logo-dark" src="assets/img/logo-emplostart-reverse.svg" width="224" height="32" alt="EmploStart">
+    </div>
+
+    <div class="v4-roller-box" id="v4-splash-roller" aria-live="polite">
+      <p class="v4-roller-question" id="v4-splash-question">Ready for your next career move without sending files away?</p>
+      <div class="v4-roller-dots" id="v4-splash-dots" role="tablist" aria-label="Rotating questions"></div>
+    </div>
+
+    <div id="v4-splash-choice-step" class="v4-splash-step">
+      <div class="v4-splash-actions">
+        <button type="button" class="btn btn--teal v4-splash-btn" id="splash-enter">Get to know me</button>
+        <button type="button" class="btn btn--ghost v4-splash-btn" id="splash-test-out">Test it out</button>
+      </div>
+      <div class="v4-splash-sublinks">
+        <button type="button" class="link-button v4-splash-link" id="splash-signup">Sign Up · TBD</button>
+      </div>
+      <p class="v4-splash-note">Everything stays local in your browser. Emplowise does not collect your data.</p>
+    </div>
+
+    <div id="v4-splash-role-step" class="v4-splash-step v4-role-picker" hidden>
+      <label class="v4-role-label" for="v4-role-select">Pick your current career role</label>
+      <select id="v4-role-select" class="v4-role-select">
+        <option value="Student / Fresh Graduate">Student / Fresh Graduate</option>
+        <option value="Software Engineer / Developer">Software Engineer / Developer</option>
+        <option value="HR / People Operations">HR / People Operations</option>
+        <option value="Marketing / Growth Specialist">Marketing / Growth Specialist</option>
+        <option value="Operations / Logistics Coordinator">Operations / Logistics Coordinator</option>
+        <option value="Product / Project Manager">Product / Project Manager</option>
+        <option value="Data Analyst / Finance">Data Analyst / Finance</option>
+        <option value="Sales / Business Development">Sales / Business Development</option>
+        <option value="Designer / Creative">Designer / Creative</option>
+        <option value="Founder / Builder">Founder / Builder</option>
+        <option value="Returning After Career Break">Returning After Career Break</option>
+        <option value="Career Switcher">Career Switcher</option>
+        <option value="Educator / Researcher">Educator / Researcher</option>
+        <option value="New to AI / Non-Technical">New to AI / Non-Technical</option>
+      </select>
+      <label class="v4-role-label" for="v4-quick-name">Your first name (optional)</label>
+      <input type="text" id="v4-quick-name" class="v4-role-input" maxlength="48" placeholder="e.g. Ayesha, Omar, Sara" autocomplete="given-name">
+      <div class="v4-splash-actions">
+        <button type="button" class="btn btn--teal v4-splash-btn" id="v4-role-continue">Open Workspace</button>
+        <button type="button" class="btn btn--ghost v4-splash-btn" id="v4-role-back">Back</button>
+      </div>
+    </div>
   </div>
 </div>
 
+<!-- ========================================================= DESKTOP SIDEBAR -->
+<aside class="desktop-sidebar" aria-label="Primary workspace navigation">
+  <div class="v4-sidebar-brand">
+    <button type="button" class="brand v4-logo-btn" id="v4-logo-about-btn" aria-label="About EmploStart">
+      <img class="logo logo-light" src="assets/img/logo-emplostart-primary.svg" width="150" height="22" alt="EmploStart">
+      <img class="logo logo-dark" src="assets/img/logo-emplostart-reverse.svg" width="150" height="22" alt="EmploStart">
+    </button>
+  </div>
+  <nav class="v4-sidebar-nav" aria-label="Workspace sections">
+    <div class="v4-nav-group">
+      <p class="v4-nav-label">Menu</p>
+      <button type="button" class="v4-nav-btn" data-v4-route="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <span>Profile</span>
+      </button>
+      <button type="button" class="v4-nav-btn" data-v4-route="chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Helping Hand</span>
+      </button>
+      <button type="button" class="v4-nav-btn" data-v4-route="videos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        <span>Videos</span>
+      </button>
+      <button type="button" class="v4-nav-btn" data-v4-route="resources">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Resources</span>
+      </button>
+      <button type="button" class="v4-nav-btn" data-v4-route="tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Tools</span>
+        <span class="v4-nav-meta" id="v4-tools-lock-meta">Locked</span>
+      </button>
+    </div>
+
+    <div class="v4-nav-group v4-nav-bottom">
+      <button type="button" class="v4-nav-btn" data-v4-route="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="v4-sidebar-footer">
+    <div class="v4-polarity-row" role="group" aria-label="Display polarity">
+      <button type="button" class="v4-polarity-btn" data-theme-choice="light">Light</button>
+      <button type="button" class="v4-polarity-btn" data-theme-choice="dark">Obsidian</button>
+      <button type="button" class="v4-polarity-btn" data-theme-choice="amoled">AMOLED</button>
+    </div>
+    <div class="v4-sidebar-status">
+      <span>Emplobot</span>
+      <strong id="v4-sidebar-mode">Local · Offline</strong>
+    </div>
+  </div>
+</aside>
+
 <!-- ========================================================= MINIMAL TOP BAR -->
 <header class="site-header app-topbar">
-  <a class="brand" href="#main" data-nav="profile" aria-label="EmploStart home">
-    <img class="logo logo-light" src="assets/img/logo-emplostart-primary.svg" width="156" height="23" alt="EmploStart">
-    <img class="logo logo-dark" src="assets/img/logo-emplostart-reverse.svg" width="156" height="23" alt="EmploStart">
-  </a>
+  <button type="button" class="brand v4-mobile-brand v4-logo-btn" id="v4-mobile-logo-about-btn" aria-label="About EmploStart">
+    <img class="logo logo-light" src="assets/img/logo-emplostart-primary.svg" width="136" height="20" alt="EmploStart">
+    <img class="logo logo-dark" src="assets/img/logo-emplostart-reverse.svg" width="136" height="20" alt="EmploStart">
+  </button>
+  <nav class="v4-breadcrumb" id="topbar-breadcrumb" aria-label="Current location">
+    <span>EmploStart</span><span class="v4-breadcrumb-sep">/</span><span>Start</span><span class="v4-breadcrumb-sep">/</span><strong>Build Profile</strong>
+  </nav>
   <div class="header-actions">
-    <button type="button" class="btn btn--ghost btn--sm" data-nav="tools" title="Career Tools &amp; Prompts">Tools</button>
-    <a class="btn btn--ghost btn--sm icon-btn" href="docs/EmploStart-User-Manual.pdf" target="_blank" rel="noopener" title="Docs (PDF Manual)" aria-label="Docs">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-    </a>
-    <button type="button" class="btn btn--ghost btn--sm icon-btn" id="install-app-btn" title="Install EmploStart Web App" aria-label="Install app">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <button type="button" class="v4-mode-btn" id="mode-badge" data-mode="local" title="Open Helping Hand (Emplobot)">
+      <span class="v4-status-dot"></span>Local · Offline
     </button>
-    <button type="button" class="status-pill" id="mode-badge" data-mode="local" title="Local Offline / Sync Mode">Local · Offline Ready</button>
-    <button type="button" class="btn btn--ghost btn--sm icon-btn" data-nav="settings" title="Settings" aria-label="Settings">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <button type="button" class="btn btn--ghost btn--sm v4-topbar-settings-btn" data-nav="settings" data-step="settings" title="Settings" aria-label="Settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span class="v4-topbar-settings-label">Settings</span>
     </button>
   </div>
 </header>
@@ -60,275 +156,457 @@
 <main id="main" class="app-main-wrap">
   <p id="a11y-status" class="sr-only" role="status" aria-live="polite"></p>
 
-  <!-- ================================================= SURVEY (MAIN POST-SPLASH) -->
+  <!-- ================================================= SURVEY (MAIN POST-SPLASH LANDING) -->
   <section class="view" id="view-survey" data-view="survey">
-    <div class="typed-stage">
-      <p class="typed-question-display" id="emplostart-typed-question" aria-live="polite">
-        <span data-typed-text>The job market is the problem, you are not.</span><span class="typed-cursor" aria-hidden="true"></span>
-      </p>
-      <p class="typed-stage-brand">EmploStart</p>
-      <p class="typed-stage-tagline">Take care of your LinkedIn profile without a hassle</p>
+    <!-- 12-Hook Rotating Hero Header Stage -->
+    <header class="v4-hook-hero v4-anim-stage v4-delay-1" id="v4-hook-stage">
+      <div class="v4-hook-meta">
+        <span class="v4-hook-kicker">EmploStart</span>
+        <span class="v4-hook-counter" id="v4-hook-counter">01 / 12</span>
+      </div>
+      <h1 class="v4-hook-h1" id="v4-hook-h1">The job market is the problem, you are not.</h1>
+      <div class="v4-hook-dots" id="v4-hook-dots" role="tablist" aria-label="Headline hooks"></div>
+    </header>
+
+    <!-- Stage A: Two Simplified Tracks -->
+    <div class="v4-track-grid v4-anim-stage v4-delay-2" id="v4-onboard-tracks">
+      <article class="card v4-track-card v4-track-card--primary">
+        <div class="v4-track-art" id="v4-track-art-quiz" aria-hidden="true"></div>
+        <h2>Get to Know Me</h2>
+        <p class="v4-track-sub">Swipe 6 fast cards.</p>
+        <button type="button" class="btn btn--teal v4-track-cta" id="v4-start-swipe-btn">Start Swiping</button>
+      </article>
+
+      <article class="card v4-track-card">
+        <div class="v4-track-art" id="v4-track-art-quick" aria-hidden="true"></div>
+        <h2>Quick Start</h2>
+        <label class="v4-who-label" for="v4-who-dropdown">Who are you?</label>
+        <select id="v4-who-dropdown" class="v4-role-select">
+          <option value="stuck_employee">Stuck Employee</option>
+          <option value="student">Student / Fresh Grad</option>
+          <option value="founder">Founder / Builder</option>
+          <option value="women_career">Returning / Advancing</option>
+          <option value="beginner_ai_brand">New to AI</option>
+        </select>
+        <button type="button" class="btn btn--ghost v4-track-cta" id="v4-quick-skip-btn">Finish Profile</button>
+      </article>
     </div>
 
-    <div class="survey-hero card">
-      <p class="memory-warning-inline" role="note">
-        <strong>Local &amp; Private:</strong> Uploaded files stay in browser memory until cleared or saved locally in Settings.
-      </p>
-      <div class="quest-strip" id="pilot-quest-strip" aria-label="Pilot v1 progress" hidden></div>
-      <h1>Quick Career Survey</h1>
-      <p class="lede">Pick your lane and optionally add your CV or LinkedIn PDF to unlock your workspace.</p>
-
-      <div class="survey-step-block">
-        <h2>1. Pick your current lane</h2>
-        <div class="persona-grid" id="persona-grid" role="group" aria-label="Choose who you are today"></div>
+    <!-- Stage B: Fun Swipeable Questionnaire Deck -->
+    <section class="v4-swipe-stage" id="v4-swipe-wrap" hidden aria-label="Swipe questionnaire">
+      <div class="v4-swipe-head">
+        <button type="button" class="link-button v4-swipe-back" id="v4-swipe-back-btn">Back</button>
+        <span class="v4-swipe-progress" id="v4-swipe-progress">1 / 6</span>
+        <button type="button" class="link-button v4-swipe-skip" id="v4-swipe-skip-btn">Skip</button>
       </div>
+      <div class="v4-swipe-pips" id="v4-swipe-pips" aria-hidden="true"></div>
+      <div class="v4-swipe-deck">
+        <article class="card v4-swipe-card" id="v4-swipe-card" tabindex="0">
+          <div class="v4-swipe-stamp v4-swipe-stamp--left" id="v4-stamp-left" aria-hidden="true">Option A</div>
+          <div class="v4-swipe-stamp v4-swipe-stamp--right" id="v4-stamp-right" aria-hidden="true">Option B</div>
+          <div class="v4-swipe-icon" id="v4-swipe-icon" aria-hidden="true"></div>
+          <p class="v4-swipe-tag" id="v4-swipe-tag">Card 01</p>
+          <h2 class="v4-swipe-q" id="v4-swipe-q">Loading question</h2>
+        </article>
+      </div>
+      <div class="v4-swipe-controls">
+        <button type="button" class="btn btn--ghost v4-swipe-choice" id="v4-swipe-left-btn">Option A</button>
+        <button type="button" class="btn btn--teal v4-swipe-choice" id="v4-swipe-right-btn">Option B</button>
+      </div>
+      <p class="v4-swipe-hint">Drag card left or right, or tap a choice.</p>
+    </section>
 
-      <div class="survey-step-block">
-        <h2>2. Add one input (optional)</h2>
-        <div class="seg-tabs" role="tablist" aria-label="Survey intake options">
-          <button type="button" class="chip is-active" data-survey-pane="pane-files">Upload CV / Paste Portfolio</button>
-          <button type="button" class="chip" data-survey-pane="pane-story">300-Word Check</button>
-          <button type="button" class="chip" data-survey-pane="pane-quiz">12-Tap Survey</button>
-        </div>
-
-        <div class="survey-pane card-soft" id="pane-files">
-          <form id="lane-cv-form" class="compact-form">
-            <label>Upload CV, LinkedIn PDF, or Portfolio (.docx, .pdf, .csv, .txt, .md)<input id="lane-cv-file" type="file" accept=".docx,.pdf,.csv,.txt,.md,application/pdf,text/csv,text/plain"></label>
-            <label>Or paste CV, LinkedIn or portfolio summary<textarea id="lane-cv-text" rows="3" placeholder="Paste plain text here for instant local extraction"></textarea></label>
-            <div class="actions">
-              <button class="btn btn--ghost btn--sm" type="button" id="lane-cv-repair">Clean Paste</button>
-              <button class="btn btn--teal btn--sm" type="submit">Preview &amp; Save Data</button>
-            </div>
-          </form>
-
-          <details class="compact-details">
-            <summary>Add Official LinkedIn &amp; Portfolio Links</summary>
-            <form id="lane-linkedin-form" class="compact-form">
-              <label>LinkedIn URL (never scraped)<input id="lane-linkedin-url" type="url" placeholder="https://linkedin.com/in/your-name" autocomplete="off"></label>
-              <label>Pasted About / Experience text<textarea id="lane-linkedin-text" rows="3" placeholder="Paste About and Experience text"></textarea></label>
-              <div class="actions"><button class="btn btn--teal btn--sm" type="submit">Preview LinkedIn Text</button></div>
-            </form>
-          </details>
-
-          <div class="card preview" id="intake-preview" hidden>
-            <h3>Extracted Preview</h3>
-            <p class="panel-hint" id="preview-note"></p>
-            <div id="preview-table" class="preview-table"></div>
-            <div id="delta-questions" class="delta"></div>
-            <div class="actions">
-              <button class="btn btn--teal btn--sm" type="button" id="preview-save">Save to Profile</button>
-              <button class="btn btn--ghost btn--sm" type="button" id="preview-cancel">Cancel</button>
-            </div>
+    <!-- Stage C: Finish Profile & Lock In -->
+    <section class="card v4-finish-card" id="v4-finish-profile" hidden aria-label="Finish your profile">
+      <div class="v4-finish-head">
+        <div class="v4-finish-avatar-wrap">
+          <div class="v4-avatar-frame v4-finish-avatar" id="v4-fin-avatar-frame">
+            <img id="v4-fin-avatar-img" alt="Profile preview" hidden>
+            <span id="v4-fin-avatar-init" aria-hidden="true">ES</span>
           </div>
+          <label class="btn btn--ghost btn--sm file-btn" for="v4-fin-photo">Photo</label>
+          <input type="file" id="v4-fin-photo" accept="image/*" hidden>
         </div>
-
-        <div class="survey-pane card-soft" id="pane-story" hidden>
-          <div class="story-studio">
-            <label class="story-label" for="story-who">Who you are</label>
-            <textarea id="story-who" rows="2" maxlength="2000" placeholder="Operations coordinator or design graduate managing daily deliverables."></textarea>
-            <label class="story-label" for="story-where">Current friction</label>
-            <textarea id="story-where" rows="2" maxlength="2000" placeholder="Tired of broken job filters and unsure how to frame real impact."></textarea>
-            <label class="story-label" for="story-what">Target direction</label>
-            <textarea id="story-what" rows="2" maxlength="2000" placeholder="A fair-paid analyst role or clearer consulting offer."></textarea>
-            <div class="story-meta">
-              <span class="story-meter" id="story-meter" aria-live="polite">0 / 300 words</span>
-              <button type="button" class="btn btn--ghost btn--sm" id="story-example">Load Sample</button>
-            </div>
-            <div class="actions">
-              <button type="button" class="btn btn--teal btn--sm" id="story-extract">Save Story &amp; Analyse</button>
-            </div>
-            <div class="story-summary" id="story-summary" hidden></div>
-          </div>
-        </div>
-
-        <div class="survey-pane card-soft" id="pane-quiz" hidden>
-          <form id="lane-test-form">
-            <div class="mcq" id="lane-test-questions" data-guided="1"></div>
-            <div id="lane-test-result" class="lane-result" aria-live="polite"></div>
-          </form>
-          <p class="panel-hint">Need help with a term? <button type="button" class="link-button" id="quiz-coach">Ask offline guide</button>.</p>
+        <div class="v4-finish-title-wrap">
+          <p class="kicker">Final Step</p>
+          <h2>Finish Profile</h2>
+          <p class="v4-track-sub" id="v4-finish-persona-label">Ready to unlock all 6 tools.</p>
         </div>
       </div>
 
-      <div class="start-actions survey-finish-row">
-        <button type="button" class="btn btn--teal" id="survey-complete-btn">Complete Survey &amp; Enter App</button>
-        <button type="button" class="btn btn--ghost" id="persona-skip">Skip for now</button>
-        <button type="button" class="btn btn--ghost btn--sm" id="survey-start-tour">Guided Tour</button>
-        <span class="panel-hint" id="persona-note" aria-live="polite"></span>
-        <p class="panel-note" id="survey-lock-note" aria-live="polite"></p>
+      <div class="v4-finish-grid">
+        <label class="v4-fin-field">Your name
+          <input type="text" id="v4-fin-name" maxlength="64" placeholder="e.g. Ayesha Khan">
+        </label>
+        <label class="v4-fin-field">Who are you?
+          <select id="v4-fin-persona" class="v4-role-select">
+            <option value="stuck_employee">Stuck Employee</option>
+            <option value="student">Student / Fresh Grad</option>
+            <option value="founder">Founder / Builder</option>
+            <option value="women_career">Returning / Advancing</option>
+            <option value="beginner_ai_brand">New to AI</option>
+          </select>
+        </label>
+
+        <label class="v4-fin-drop">
+          <span class="v4-fin-drop-title">Attach CV / Resume</span>
+          <span class="v4-fin-drop-meta" id="v4-fin-cv-status">.pdf, .docx, .txt, .md</span>
+          <input type="file" id="v4-fin-cv-file" accept=".pdf,.docx,.csv,.txt,.md,application/pdf,text/csv,text/plain" hidden>
+        </label>
+
+        <label class="v4-fin-drop">
+          <span class="v4-fin-drop-title">Attach Portfolio File</span>
+          <span class="v4-fin-drop-meta" id="v4-fin-pf-status">.pdf, .docx, or paste URL below</span>
+          <input type="file" id="v4-fin-pf-file" accept=".pdf,.docx,.txt,.md,application/pdf,text/plain" hidden>
+        </label>
+
+        <label class="v4-fin-field v4-fin-wide">Portfolio Web URL (optional)
+          <input type="url" id="v4-fin-pf-url" placeholder="https://your-portfolio.example" autocomplete="off">
+        </label>
+
+        <label class="v4-fin-field">LinkedIn
+          <input type="url" id="v4-fin-linkedin" placeholder="https://linkedin.com/in/..." autocomplete="off">
+        </label>
+        <label class="v4-fin-field">Instagram
+          <input type="url" id="v4-fin-instagram" placeholder="https://instagram.com/..." autocomplete="off">
+        </label>
+        <label class="v4-fin-field v4-fin-wide">Other Social / GitHub
+          <input type="url" id="v4-fin-other" placeholder="https://github.com/... or x.com/..." autocomplete="off">
+        </label>
       </div>
+
+      <div class="v4-finish-actions">
+        <button type="button" class="btn btn--ghost" id="v4-fin-back-btn">Back</button>
+        <button type="button" class="btn btn--teal v4-lock-in-btn" id="v4-lock-in-btn">Lock In</button>
+      </div>
+      <p class="panel-hint" id="v4-fin-note" aria-live="polite">Saved locally inside your browser.</p>
+    </section>
+
+    <!-- Preserved legacy nodes (hidden visually, kept in DOM for engine/script compatibility) -->
+    <div class="v4-legacy-hidden" aria-hidden="true">
+      <div class="typed-stage">
+        <p class="typed-question-display" id="emplostart-typed-question"><span data-typed-text>The job market is the problem, you are not.</span><span class="typed-cursor"></span></p>
+        <p class="typed-stage-brand">EmploStart</p>
+        <p class="typed-stage-tagline">Local first.</p>
+      </div>
+      <div class="quest-strip" id="pilot-quest-strip" hidden></div>
+      <div class="persona-grid" id="persona-grid"></div>
+      <button type="button" class="chip is-active" data-survey-pane="pane-files">Files</button>
+      <button type="button" class="chip" data-survey-pane="pane-story">Story</button>
+      <button type="button" class="chip" data-survey-pane="pane-quiz">Quiz</button>
+      <div id="pane-files">
+        <form id="lane-cv-form">
+          <input id="lane-cv-file" type="file" accept=".docx,.pdf,.csv,.txt,.md,application/pdf,text/csv,text/plain">
+          <textarea id="lane-cv-text" rows="2"></textarea>
+          <button type="button" id="lane-cv-repair">Clean Paste</button>
+          <button type="submit">Preview</button>
+        </form>
+        <form id="lane-linkedin-form">
+          <input id="lane-linkedin-url" type="url">
+          <textarea id="lane-linkedin-text" rows="2"></textarea>
+          <button type="submit">Preview</button>
+        </form>
+        <div id="intake-preview" hidden>
+          <p id="preview-note"></p>
+          <div id="preview-table"></div>
+          <div id="delta-questions"></div>
+          <button type="button" id="preview-save">Save</button>
+          <button type="button" id="preview-cancel">Cancel</button>
+        </div>
+      </div>
+      <div id="pane-story" hidden>
+        <textarea id="story-who" rows="2"></textarea>
+        <textarea id="story-where" rows="2"></textarea>
+        <textarea id="story-what" rows="2"></textarea>
+        <span id="story-meter">0 / 300 words</span>
+        <button type="button" id="story-example">Load Sample</button>
+        <button type="button" id="story-extract">Save Story</button>
+        <div id="story-summary" hidden></div>
+      </div>
+      <div id="pane-quiz" hidden>
+        <form id="lane-test-form">
+          <div class="mcq" id="lane-test-questions" data-guided="1"></div>
+          <div id="lane-test-result"></div>
+        </form>
+        <button type="button" id="quiz-coach">Ask offline guide</button>
+      </div>
+      <button type="button" id="survey-complete-btn">Save Profile</button>
+      <button type="button" id="persona-skip">Load Sample</button>
+      <button type="button" id="survey-start-tour">Guided Tour</button>
+      <span id="persona-note"></span>
+      <p id="survey-lock-note"></p>
     </div>
   </section>
 
   <!-- ================================================= TAB 1: PROFILE DASHBOARD -->
-  <section class="view" id="view-profile" data-view="profile" hidden>
-    <div class="section-head-inline">
-      <div>
-        <p class="kicker">Profile Dashboard</p>
-        <h1>Your Career Snapshot</h1>
-      </div>
-      <div class="actions">
-        <button type="button" class="btn btn--ghost btn--sm" data-nav="survey">Retake Survey</button>
-        <button type="button" class="btn btn--teal btn--sm" data-nav="tools">Open Tools</button>
-      </div>
-    </div>
+  <section class="view v4-profile-view" id="view-profile" data-view="profile" hidden>
+    <!-- Sleek 3D Flip Executive Business Card -->
+    <div class="v4-profile-stage v4-anim-stage v4-delay-1" id="v4-profile-stage">
+      <div class="v4-profile-card-3d" id="v4-profile-card-3d" role="button" tabindex="0" aria-pressed="false" aria-label="Profile business card. Tap, click, or swipe horizontally to flip">
+        <!-- FRONT FACE -->
+        <article class="v4-card-face v4-card-face--front" id="v4-identity-card">
+          <div class="v4-card-top-row">
+            <span class="v4-card-wordmark">EMPLOSTART · CARD</span>
+            <span class="v4-card-flip-cue">Tap or swipe to flip</span>
+          </div>
 
-    <div class="seg-tabs" role="tablist" aria-label="Profile views">
-      <button type="button" class="chip is-active" data-profile-sub="sub-dashboard">Dashboard</button>
-      <button type="button" class="chip" data-nav="tools">Career Tools</button>
-      <button type="button" class="chip" data-profile-sub="sub-links">Links &amp; Goal</button>
-      <button type="button" class="chip" data-profile-sub="sub-vault">Local Vault</button>
-    </div>
+          <div class="v4-card-front-main">
+            <label class="v4-avatar-trigger" for="v4-avatar-input" title="Tap to update profile photo">
+              <div class="v4-avatar-frame v4-avatar-frame--lg" id="v4-avatar-frame">
+                <img id="v4-avatar-img" alt="Profile photo" hidden>
+                <span id="v4-avatar-initials" aria-hidden="true">ES</span>
+              </div>
+              <input type="file" id="v4-avatar-input" accept="image/*" hidden>
+            </label>
 
-    <div id="sub-dashboard">
-      <div class="pd-quadrants">
-        <article class="card pd-card">
-          <p class="kicker">01 · Who You Are</p>
-          <h2 id="pd-who-title">Candidate Profile</h2>
-          <p class="pd-value" id="pd-who-body">Complete the survey to populate your identity and tone.</p>
-          <div class="pd-meta" id="pd-who-meta"></div>
+            <div class="v4-card-identity">
+              <h1 id="v4-dash-name">Your Career Space</h1>
+              <p class="v4-identity-role" id="v4-dash-role">Role not selected yet</p>
+              <p class="v4-identity-meta" id="v4-dash-meta">Local profile · 0 fields</p>
+            </div>
+          </div>
+
+          <div class="v4-card-front-foot">
+            <div class="v4-identity-skills" id="v4-dash-skills"></div>
+          </div>
         </article>
 
-        <article class="card pd-card">
-          <p class="kicker">02 · What You Do</p>
-          <h2>Skills &amp; Evidence</h2>
-          <p class="pd-value" id="pd-do-body">Upload a CV or paste skills in Survey to populate what you do.</p>
-          <div class="pd-tags" id="pd-do-tags"></div>
-        </article>
+        <!-- BACK FACE -->
+        <article class="v4-card-face v4-card-face--back" aria-label="Profile details and links">
+          <div class="v4-card-top-row">
+            <span class="v4-card-wordmark">CREDENTIALS &amp; LINKS</span>
+            <button type="button" class="link-button v4-card-edit-link" id="v4-quick-edit-btn">Edit</button>
+          </div>
 
-        <article class="card pd-card">
-          <p class="kicker">03 · Who You Want To Be</p>
-          <h2>Target Lane</h2>
-          <p class="pd-value" id="pd-want-body">Set a target role in Links &amp; Goal or run Pivot Planner.</p>
-        </article>
+          <div class="v4-card-back-grid">
+            <div class="v4-card-back-col">
+              <p class="v4-card-sublabel">Links</p>
+              <div class="v4-card-back-list" id="v4-card-back-links"></div>
+            </div>
+            <div class="v4-card-back-col">
+              <p class="v4-card-sublabel">Attachments &amp; Status</p>
+              <div class="v4-card-back-list" id="v4-card-back-files"></div>
+            </div>
+          </div>
 
-        <article class="card pd-card pd-card--action">
-          <p class="kicker">04 · What You Need To Do</p>
-          <h2>Readiness &amp; Next Move</h2>
-          <div id="dash-bands" class="vault-bands"></div>
-          <p class="panel-hint" id="dash-next-text">Pick a move below for direct advice.</p>
-          <div class="actions">
-            <button type="button" class="btn btn--teal btn--sm" id="dash-next-button" data-nav="tool:ats">Direct Diagnosis</button>
-            <button type="button" class="btn btn--ghost btn--sm" id="pd-ai-advice-btn" data-nav="chat">Ask Helping Hand</button>
+          <div class="v4-card-back-foot">
+            <span class="v4-card-back-summary" id="v4-card-back-summary">Zero data leaves this browser.</span>
+            <span class="v4-card-flip-cue">Tap or swipe to return</span>
           </div>
         </article>
       </div>
     </div>
 
-    <div id="sub-links" hidden>
-      <div class="card">
-        <h2>Official Profile Links &amp; Target Role</h2>
-        <p class="panel-hint">Saved links appear as verified quick badges across tools and prompts.</p>
-        <div class="pd-link-pills" id="pd-links-pills"></div>
-        <div class="pd-links-form">
-          <label>Target role<input type="text" id="pd-goal-role" placeholder="e.g. Data Analyst, Product Lead"></label>
-          <label>LinkedIn URL<input type="url" id="pd-linkedin-url" placeholder="https://linkedin.com/in/your-name" autocomplete="off"></label>
-          <label>Portfolio / Case Study URL<input type="url" id="pd-portfolio-url" placeholder="https://your-portfolio.example" autocomplete="off"></label>
-          <label>GitHub / Work URL<input type="url" id="pd-github-url" placeholder="https://github.com/your-handle" autocomplete="off"></label>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn--teal btn--sm" id="pd-links-save">Save Links &amp; Goal</button>
-        </div>
+    <!-- Default-0 Expandable Analytics Section (opens full details on scroll or upward swipe) -->
+    <section class="v4-graphs-section v4-anim-stage v4-delay-2" id="v4-graphs-section" aria-label="Career progress graphs">
+      <div class="v4-graphs-bar">
+        <span class="v4-graphs-cue" id="v4-graphs-cue">Scroll or swipe up to expand all graph details</span>
       </div>
-    </div>
 
-    <div id="sub-vault" hidden>
-      <div class="card vault" aria-labelledby="vault-heading">
-        <div class="vault-head">
-          <h2 id="vault-heading">Private Browser Vault</h2>
-          <p class="vault-completeness" id="vault-completeness">0% complete</p>
-        </div>
-        <div id="vault-bands" class="vault-bands"></div>
-        <div class="vault-controls">
-          <label>Storage<select id="vault-mode"><option value="persistent">This browser (persists)</option><option value="session">Shared PC (wipes on close)</option></select></label>
-          <div class="actions">
-            <button type="button" class="btn btn--ghost btn--sm" id="vault-sample">Load Sample</button>
-            <button type="button" class="btn btn--ghost btn--sm" id="vault-export">Export JSON</button>
-            <label class="btn btn--ghost btn--sm file-btn">Import JSON<input type="file" id="vault-import" accept="application/json,.json" hidden></label>
-            <button type="button" class="btn btn--ghost btn--sm" id="vault-wipe">Wipe Data</button>
+      <div class="v4-charts-grid" id="v4-charts-grid">
+        <article class="card v4-chart-card" data-chart-expand="profile" tabindex="0">
+          <div class="v4-chart-head">
+            <h2>Profile Completion</h2>
+            <span class="v4-chart-sub">Factual fields filled</span>
           </div>
-        </div>
-        <p class="panel-hint" id="vault-note" aria-live="polite">Your career draft belongs to you, not an ad network. Everything stays inside this browser.</p>
+          <div class="v4-chart-body" id="v4-chart-profile"></div>
+          <div class="v4-chart-details" aria-hidden="true">
+            <div class="v4-chart-details-inner" id="v4-detail-profile"></div>
+          </div>
+        </article>
+
+        <article class="card v4-chart-card" data-chart-expand="tools" tabindex="0">
+          <div class="v4-chart-head">
+            <h2>Tool Memory</h2>
+            <span class="v4-chart-sub">6 windows with saved state</span>
+          </div>
+          <div class="v4-chart-body" id="v4-chart-tools"></div>
+          <div class="v4-chart-details" aria-hidden="true">
+            <div class="v4-chart-details-inner" id="v4-detail-tools"></div>
+          </div>
+        </article>
+
+        <article class="card v4-chart-card" data-chart-expand="activity" tabindex="0">
+          <div class="v4-chart-head">
+            <h2>Activity Split</h2>
+            <span class="v4-chart-sub">Fields, tools, days &amp; chat</span>
+          </div>
+          <div class="v4-chart-body" id="v4-chart-activity"></div>
+          <div class="v4-chart-details" aria-hidden="true">
+            <div class="v4-chart-details-inner" id="v4-detail-activity"></div>
+          </div>
+        </article>
+
+        <article class="card v4-chart-card" data-chart-expand="readiness" tabindex="0">
+          <div class="v4-chart-head">
+            <h2>Readiness Bands</h2>
+            <span class="v4-chart-sub">7 career areas by stage</span>
+          </div>
+          <div class="v4-chart-body" id="v4-chart-readiness"></div>
+          <div class="v4-chart-details" aria-hidden="true">
+            <div class="v4-chart-details-inner" id="v4-detail-readiness"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Preserved Legacy DOM IDs for zero-regression compatibility -->
+    <div class="v4-legacy-hidden" aria-hidden="true">
+      <div id="v4-dash-roller">
+        <div id="v4-roller-dots"></div>
+        <p id="v4-roller-question"></p>
+        <button type="button" id="v4-roller-opt-a">Check CV</button>
+        <button type="button" id="v4-roller-opt-b">Helping Hand</button>
+      </div>
+      <button type="button" id="v4-avatar-clear" hidden>Remove</button>
+      <span id="v4-stat-persona">Not selected</span>
+      <span id="v4-stat-vault">0% filled</span>
+      <span id="v4-stat-challenge">0 / 30 days</span>
+      <span id="v4-stat-role">Not set</span>
+      <div id="v4-dash-results"></div>
+
+      <div class="seg-tabs" role="tablist" aria-label="Profile views">
+        <button type="button" class="chip is-active" role="tab" aria-selected="true" aria-controls="sub-dashboard" tabindex="0" data-profile-sub="sub-dashboard">Dashboard</button>
+        <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="sub-links" tabindex="-1" data-profile-sub="sub-links">Links &amp; Goal</button>
+        <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="sub-vault" tabindex="-1" data-profile-sub="sub-vault">Local Vault</button>
+      </div>
+
+      <div id="sub-dashboard">
+        <h2 id="pd-who-title">Candidate Profile</h2>
+        <p id="pd-who-body"></p>
+        <div id="pd-who-meta"></div>
+        <p id="pd-do-body"></p>
+        <div id="pd-do-tags"></div>
+        <p id="pd-want-body"></p>
+        <div id="dash-bands"></div>
+        <p id="dash-next-text"></p>
+        <button type="button" id="dash-next-button" data-nav="tool:ats">Direct Diagnosis</button>
+        <button type="button" id="pd-ai-advice-btn" data-nav="chat">Helping Hand</button>
+      </div>
+
+      <div id="sub-links" hidden>
+        <div id="pd-links-pills"></div>
+        <input type="text" id="pd-goal-role">
+        <input type="url" id="pd-linkedin-url" autocomplete="off">
+        <input type="url" id="pd-portfolio-url" autocomplete="off">
+        <input type="url" id="pd-github-url" autocomplete="off">
+        <button type="button" id="pd-links-save">Save Links &amp; Goal</button>
+      </div>
+
+      <div id="sub-vault" hidden>
+        <h2 id="vault-heading">Private Browser Vault</h2>
+        <p id="vault-completeness">0% fields filled</p>
+        <div id="vault-bands"></div>
+        <select id="vault-mode"><option value="persistent">This browser (persists)</option><option value="session">Shared PC (wipes on close)</option></select>
+        <button type="button" id="vault-sample">Load Sample</button>
+        <button type="button" id="vault-export">Export JSON</button>
+        <input type="file" id="vault-import" accept="application/json,.json" hidden>
+        <button type="button" id="vault-wipe">Wipe Data</button>
+        <p id="vault-note"></p>
       </div>
     </div>
   </section>
 
   <!-- =========================================================== TAB 2: TOOLS -->
-  <section class="view" id="view-tools" data-view="tools" hidden>
-    <div class="section-head-inline">
+  <section class="view v4-hide-acronym" id="view-tools" data-view="tools" hidden>
+    <div class="v4-panel-head v4-panel-head--tight">
       <div>
-        <p class="kicker">EMPLOWISE × START Framework</p>
-        <h1>Your Profile &amp; Career Framework</h1>
+        <p class="kicker">6 Local Tools</p>
+        <h1>Career Tools</h1>
       </div>
-      <div class="seg-tabs" role="tablist" aria-label="Framework switcher">
-        <button type="button" class="chip is-active" id="tools-mode-engines" data-tools-sub="tools-engines-pane">Pilot Engines</button>
-        <button type="button" class="chip" id="tools-mode-library" data-tools-sub="library">Acronym Framework</button>
+      <div class="seg-tabs v4-legacy-hidden" role="tablist" aria-label="Framework switcher">
+        <button type="button" class="chip is-active" role="tab" aria-selected="true" aria-controls="tools-engines-pane" tabindex="0" id="tools-mode-engines" data-tools-sub="tools-engines-pane">Career Tools</button>
+        <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="library" tabindex="-1" id="tools-mode-library" data-tools-sub="library">Prompts</button>
       </div>
     </div>
     <div id="simple-acronym-grid" class="acronym-grid"></div>
 
     <div id="tools-engines-pane">
-      <section class="card-soft pilot-quick-card" aria-label="Pilot v1 core workflow">
-        <div class="section-head-inline">
-          <div>
-            <p class="kicker">Pilot v1 · Live Modules</p>
-            <h2>ATS · Master CV · LinkedIn SMO · Content Pillars &amp; Types</h2>
-          </div>
-          <button type="button" class="btn btn--teal btn--sm" id="pilot-run-bundle">Run Pilot Snapshot</button>
+      <div class="card v4-tools-gate" id="v4-tools-gate-card" hidden>
+        <p class="kicker">Finish Profile First</p>
+        <h2>Lock in your profile to open all 6 tools</h2>
+        <div class="actions">
+          <button type="button" class="btn btn--teal" id="v4-gate-build-btn">Finish Profile</button>
+          <button type="button" class="btn btn--ghost" id="v4-gate-sample-btn">Load Sample</button>
         </div>
-        <div class="compact-form">
-          <label>Target role for Pilot v1 snapshot<input id="pilot-target-role" type="text" placeholder="e.g. HR Operations Lead, Product Analyst"></label>
-        </div>
-        <div id="pilot-output-box" aria-live="polite"></div>
-      </section>
+      </div>
 
-      <section class="card-soft pilot-quick-card" id="context-manager-card" aria-label="Interactive model context">
-        <div class="section-head-inline">
-          <div>
-            <p class="kicker">Model Context · Delete On Command</p>
-            <h2>Feed Context to the Model</h2>
+      <div class="v4-tools-hub" id="v4-tools-hub" hidden></div>
+
+      <div class="v4-tool-window-bar card v4-anim-stage v4-delay-1" id="v4-tool-window-bar" hidden>
+        <div class="v4-tw-top">
+          <button type="button" class="btn btn--ghost btn--sm" id="v4-tw-back-btn">All Tools</button>
+          <div class="v4-tw-heading">
+            <p class="kicker" id="v4-tw-kicker">Tool</p>
+            <h2 id="v4-tw-title">Career Tool</h2>
           </div>
           <div class="actions">
-            <button type="button" class="btn btn--teal btn--sm" id="ctx-export-pdf">Export MD to PDF</button>
-            <button type="button" class="btn btn--ghost btn--sm" id="ctx-wipe-all">Wipe All</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="v4-tw-sample-btn">Sample</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="v4-tw-clear-btn">Clear</button>
           </div>
         </div>
-        <p class="panel-note" id="ctx-status-line" aria-live="polite">Add details, PDF/DOCX/CSV files, or questionnaire answers. Delete any item anytime.</p>
-
-        <div class="ctx-grid">
-          <form id="ctx-details-form" class="compact-form">
-            <label>Detail label<input id="ctx-detail-label" type="text" placeholder="e.g. Target Industry or Portfolio Note"></label>
-            <label>Details for model<textarea id="ctx-detail-text" rows="2" placeholder="Paste target job notes, verified outcomes, or constraints"></textarea></label>
-            <button type="submit" class="btn btn--teal btn--sm">Add Details</button>
-          </form>
-
-          <div class="compact-form">
-            <label>Upload PDF, DOCX, or CSV (CV, Portfolio, LinkedIn PDF)<input id="ctx-file-input" type="file" accept=".pdf,.docx,.csv,.txt,.md,application/pdf,text/csv,text/plain"></label>
+        <div class="v4-tw-dash" aria-label="Tool summary">
+          <div class="v4-stat-cell">
+            <span class="v4-stat-label">Profile</span>
+            <span class="v4-stat-value" id="v4-tw-input">Ready</span>
           </div>
+          <div class="v4-stat-cell">
+            <span class="v4-stat-label">Last Run</span>
+            <span class="v4-stat-value" id="v4-tw-lastrun">Not run yet</span>
+          </div>
+          <div class="v4-stat-cell">
+            <span class="v4-stat-label">Memory</span>
+            <span class="v4-stat-value" id="v4-tw-memory">Saved locally</span>
+          </div>
+          <div class="v4-stat-cell">
+            <span class="v4-stat-label">Engine</span>
+            <span class="v4-stat-value" id="v4-tw-mode">Local</span>
+          </div>
+        </div>
+      </div>
 
-          <details class="compact-details">
-            <summary>4-Question Context Check-In</summary>
-            <form id="ctx-quiz-form" class="compact-form">
-              <label>1. Primary focus<select id="ctx-q-focus"><option value="ATS Resume Match">ATS Resume Match</option><option value="Master CV Polish">Master CV Polish</option><option value="LinkedIn SMO">LinkedIn SMO</option><option value="LinkedIn Content Pillars">LinkedIn Content Pillars</option></select></label>
-              <label>2. Main bottleneck<select id="ctx-q-blocker"><option value="Missing metrics">Missing metrics</option><option value="Keyword mismatch">Keyword mismatch</option><option value="Career pivot framing">Career pivot framing</option><option value="Low recruiter visibility">Low recruiter visibility</option></select></label>
-              <label>3. Proof priority<select id="ctx-q-proof"><option value="Verified numbers">Verified numbers</option><option value="Process playbooks">Process playbooks</option><option value="Case breakdowns">Case breakdowns</option></select></label>
-              <label>4. Target timeline<select id="ctx-q-timeline"><option value="Immediate (0-30 days)">Immediate (0-30 days)</option><option value="Short-term (1-3 months)">Short-term (1-3 months)</option><option value="Exploratory">Exploratory</option></select></label>
-              <button type="submit" class="btn btn--teal btn--sm">Save Questionnaire</button>
+      <!-- Hidden legacy drawers/context bar kept in DOM for script safety -->
+      <div class="v4-legacy-hidden" aria-hidden="true">
+        <button type="button" id="v4-tw-guide-btn">Guide</button>
+        <button type="button" id="v4-tw-bot-btn">Helping Hand</button>
+        <details class="v4-drawer" id="v4-tools-snapshot-drawer">
+          <summary><span>Quick Profile Check</span><span class="v4-drawer-hint"></span></summary>
+          <div class="v4-drawer-body">
+            <input id="pilot-target-role" type="text">
+            <button type="button" id="pilot-run-bundle">Run</button>
+            <div id="pilot-output-box"></div>
+          </div>
+        </details>
+        <details class="v4-drawer" id="context-manager-card">
+          <summary><span>Saved Notes &amp; Files</span><span class="v4-drawer-hint"></span></summary>
+          <div class="v4-drawer-body">
+            <p id="ctx-status-line"></p>
+            <button type="button" id="ctx-export-pdf">Export</button>
+            <button type="button" id="ctx-wipe-all">Wipe</button>
+            <form id="ctx-details-form">
+              <input id="ctx-detail-label" type="text">
+              <textarea id="ctx-detail-text" rows="2"></textarea>
+              <button type="submit">Add</button>
             </form>
-          </details>
-        </div>
+            <input id="ctx-file-input" type="file" accept=".pdf,.docx,.csv,.txt,.md,application/pdf,text/csv,text/plain">
+            <form id="ctx-quiz-form">
+              <select id="ctx-q-focus"><option value="ATS Resume Match">ATS</option></select>
+              <select id="ctx-q-blocker"><option value="Missing metrics">Metrics</option></select>
+              <select id="ctx-q-proof"><option value="Verified numbers">Numbers</option></select>
+              <select id="ctx-q-timeline"><option value="Immediate (0-30 days)">Immediate</option></select>
+              <button type="submit">Save</button>
+            </form>
+            <div id="ctx-active-list"></div>
+          </div>
+        </details>
+        <section class="context-bar" id="context-bar">
+          <select id="engine-context"></select>
+          <input type="checkbox" id="engine-sync">
+          <span id="engine-bridge-note"></span>
+        </section>
+      </div>
 
-        <div id="ctx-active-list" aria-live="polite"></div>
-      </section>
-
-      <section class="context-bar" id="context-bar" aria-label="Target context">
-        <label for="engine-context">Context</label>
-        <select id="engine-context"></select>
-        <label class="sync-toggle"><input type="checkbox" id="engine-sync"> Sync edits back to Vault</label>
-        <span class="panel-hint" id="engine-bridge-note" aria-live="polite">Pre-filled from your Profile.</span>
-      </section>
-
-      <div class="module-nav" role="tablist" aria-label="Career tools">
+      <div class="module-nav sr-only" role="tablist" aria-label="Career tools">
         <button type="button" class="module-tab is-active" id="tab-pivot" role="tab" data-panel="pivot" aria-selected="true" aria-controls="panel-pivot" tabindex="0">01 · Pivot</button>
         <button type="button" class="module-tab" id="tab-reimagine" role="tab" data-panel="reimagine" aria-selected="false" aria-controls="panel-reimagine" tabindex="-1">02 · Reimagine</button>
         <button type="button" class="module-tab" id="tab-market" role="tab" data-panel="market" aria-selected="false" aria-controls="panel-market" tabindex="-1">03 · Market</button>
@@ -471,47 +749,53 @@
           <button class="btn btn--ghost btn--sm" type="button" id="wb-precheck">Pre-Check</button>
           <button class="btn btn--ghost btn--sm" type="button" id="wb-sample">Sample</button>
           <button class="btn btn--ghost btn--sm" type="button" id="wb-reset">Reset</button>
-          <button class="btn btn--ghost btn--sm" type="button" id="wb-ai">Run with AI</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="wb-ai">Run with Gemini</button>
         </div>
         <pre class="workbench-output" id="wb-output" tabindex="0"></pre>
         <p class="panel-hint" id="wb-note" aria-live="polite"></p>
+        <div class="v4-prompt-ai-out" id="wb-ai-output" aria-live="polite" hidden></div>
       </div>
     </section>
   </section>
 
   <!-- ======================================================= TAB 3: RESOURCES -->
   <section class="view" id="view-resources" data-view="resources" hidden>
-    <div class="section-head-inline">
-      <div>
-        <p class="kicker">Guides · FAQ · Playbooks · Do's &amp; Don'ts · Outreach</p>
-        <h1>Resources</h1>
+    <div class="v4-resources-chrome">
+      <div class="v4-panel-head v4-panel-head--tight">
+        <div>
+          <p class="kicker">Templates · Guides · Reads</p>
+          <h1>Resources</h1>
+        </div>
+      </div>
+
+      <div class="seg-tabs v4-res-tabs" id="v4-res-tabs" role="tablist" aria-label="Resource categories">
+        <button type="button" class="chip is-active" role="tab" aria-selected="true" data-v4-res-tab="all">All</button>
+        <button type="button" class="chip" role="tab" aria-selected="false" data-v4-res-tab="templates">Templates</button>
+        <button type="button" class="chip" role="tab" aria-selected="false" data-v4-res-tab="guides">Guides</button>
+        <button type="button" class="chip" role="tab" aria-selected="false" data-v4-res-tab="prompts">Prompts</button>
+        <button type="button" class="chip" role="tab" aria-selected="false" data-v4-res-tab="reads">Reads</button>
+      </div>
+
+      <div class="v4-thumb-grid" id="v4-res-thumb-grid" aria-label="Resource thumbnails"></div>
+
+      <!-- Hidden legacy containers kept in DOM for script compatibility -->
+      <div class="v4-legacy-hidden" aria-hidden="true">
+        <div id="res-native-list"></div>
+        <div id="res-native-viewer"></div>
+        <button type="button" data-res-filter="guides">Guides</button>
+        <button type="button" data-res-filter="playbooks">Playbooks</button>
+        <button type="button" data-res-filter="blogs">Blogs</button>
+        <button type="button" data-res-filter="books">Books</button>
+        <button type="button" data-res-filter="challenge">30-Day Plan</button>
       </div>
     </div>
 
-    <section class="card" aria-label="Native browser document viewer">
-      <h2>Read Natively in Browser (with PDF Download)</h2>
-      <div class="seg-tabs" id="res-native-list" role="tablist" aria-label="Native resources"></div>
-      <div id="res-native-viewer"></div>
-    </section>
-
-    <div class="seg-tabs resource-filters" role="group" aria-label="Resource categories">
-      <button type="button" class="chip is-active" data-res-filter="playbooks">Playbooks</button>
-      <button type="button" class="chip" data-res-filter="blogs">Content &amp; Blogs</button>
-      <button type="button" class="chip" data-res-filter="books">Good Reads</button>
-      <button type="button" class="chip" data-res-filter="challenge">30-Day Sprint</button>
+    <div class="v4-legacy-hidden" aria-hidden="true">
+      <section class="res-section" id="res-sec-guides"><div class="res-grid" id="res-guides-grid"></div></section>
+      <section class="res-section" id="res-sec-playbooks" hidden><div class="res-grid" id="res-playbooks-grid"></div></section>
+      <section class="res-section" id="res-sec-blogs" hidden><div class="res-grid" id="res-blogs-grid"></div></section>
+      <section class="res-section" id="res-sec-books" hidden><div class="res-grid" id="res-books-grid"></div></section>
     </div>
-
-    <section class="res-section" id="res-sec-playbooks">
-      <div class="res-grid" id="res-playbooks-grid"></div>
-    </section>
-
-    <section class="res-section" id="res-sec-blogs" hidden>
-      <div class="res-grid" id="res-blogs-grid"></div>
-    </section>
-
-    <section class="res-section" id="res-sec-books" hidden>
-      <div class="res-grid" id="res-books-grid"></div>
-    </section>
 
     <section class="res-section" id="view-challenge" hidden aria-labelledby="challenge-heading">
       <h2 id="challenge-heading" class="sr-only">30-Day Action Plan</h2>
@@ -550,94 +834,174 @@
 
   <!-- ========================================================= TAB 4: VIDEOS -->
   <section class="view" id="view-videos" data-view="videos" hidden>
-    <div class="section-head-inline">
+    <div class="v4-panel-head v4-panel-head--tight">
       <div>
-        <p class="kicker">Locked IP · Topic Bars &amp; Episode Thumbnails</p>
+        <p class="kicker">8 Series</p>
         <h1>Videos</h1>
       </div>
-      <span class="tbd-badge">GREYED OUT · LOCKED IP</span>
+      <span class="tbd-badge">COMING SOON</span>
     </div>
 
-    <div class="video-grid" id="videos-grid"></div>
+    <div class="v4-thumb-grid" id="videos-grid"></div>
   </section>
 
   <!-- =================================================== TAB 5: YOUR HELPING HAND -->
-  <section class="view" id="view-chat" data-view="chat" hidden>
-    <div class="tbd-banner" role="status">
-      <span class="tbd-badge">ALPHA TESTING · EMPLOBOT</span>
-      <div>
-        <strong>Your Helping Hand (Powered by Emplobot Alpha)</strong>
-        <p>Short experiment: ask Emplobot about job history, career planning, outreach tactics, platforms, and job boards.</p>
-      </div>
-    </div>
+  <section class="view v4-chat-view" id="view-chat" data-view="chat" hidden>
+    <div class="v4-chatroom">
+      <header class="v4-chat-roster" aria-label="Live room participants">
+        <div class="v4-chat-room-title">
+          <h1>Helping Hand</h1>
+          <span class="v4-chat-mode-label" id="v4-chat-live-status">Live Chat · Local Offline</span>
+        </div>
 
-    <div class="card chat-workspace">
-      <div class="chat-feed" id="chat-tbd-feed" aria-live="polite">
-        <div class="chat-msg chat-msg--bot">
-          <span class="tbd-mini">EMPLOBOT · ALPHA</span>
-          <p>Ask me about your job history, career planning, outreach tactics, or job boards. If you ask beyond my local notes, I will ask a targeted follow-up question.</p>
+        <div class="v4-seat-strip" aria-label="Room seats">
+          <div class="v4-seat v4-seat--live">
+            <span class="v4-seat-avatar" aria-hidden="true">EB</span>
+            <div class="v4-seat-info">
+              <strong class="v4-seat-name">Emplobot</strong>
+              <span class="v4-seat-role">Active now</span>
+            </div>
+          </div>
+
+          <div class="v4-seat v4-seat--soon">
+            <span class="v4-seat-avatar" aria-hidden="true">MD</span>
+            <div class="v4-seat-info">
+              <strong class="v4-seat-name">Moderator</strong>
+              <span class="v4-seat-role">Coming soon</span>
+            </div>
+          </div>
+
+          <div class="v4-seat v4-seat--soon">
+            <span class="v4-seat-avatar" aria-hidden="true">MT</span>
+            <div class="v4-seat-info">
+              <strong class="v4-seat-name">Mentor</strong>
+              <span class="v4-seat-role">Coming soon</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="v4-chat-feed" id="chat-tbd-feed" aria-live="polite">
+        <div class="v4-msg v4-msg--bot">
+          <div class="v4-msg-meta">
+            <span class="v4-msg-sender">Emplobot</span>
+            <span class="v4-msg-time">Now</span>
+          </div>
+          <p>Welcome to your live room. Ask anything about your CV, ATS filters, LinkedIn, outreach, interviews, fair pay, or a career pivot. Moderator and Mentor seats will join this room in future updates.</p>
         </div>
       </div>
 
-      <div class="chat-quick-chips">
-        <button type="button" class="chip" data-chat-probe="How should I frame my job history?">Job History</button>
-        <button type="button" class="chip" data-chat-probe="What outreach method and tactics work best?">Outreach Tactics</button>
-        <button type="button" class="chip" data-chat-probe="Which platforms and job boards should I target?">Platforms &amp; Boards</button>
-        <button type="button" class="chip" data-chat-probe="How do I build a career pivot plan?">Career Planning</button>
-      </div>
-
-      <form class="chat-compose" id="chat-tbd-form">
-        <label class="sr-only" for="chat-tbd-input">Ask Emplobot Alpha</label>
-        <input type="text" id="chat-tbd-input" placeholder="Ask about job history, outreach, platforms, or career plans">
-        <button type="submit" class="btn btn--teal btn--sm">Ask Emplobot</button>
+      <form class="v4-chat-compose" id="chat-tbd-form">
+        <label class="sr-only" for="chat-tbd-input">Message Helping Hand</label>
+        <input type="text" id="chat-tbd-input" autocomplete="off" placeholder="Write a message to Emplobot...">
+        <button type="submit" class="btn btn--teal v4-chat-send">Send</button>
       </form>
+    </div>
+
+    <!-- Preserved Legacy DOM IDs for zero-regression compatibility -->
+    <div class="v4-legacy-hidden" aria-hidden="true">
+      <button type="button" id="emplobot-clear-btn">Clear Chat</button>
+      <strong id="v4-bot-state-title">Local Offline mode</strong>
+      <span id="v4-bot-state-sub">Zero data leaves your browser.</span>
+      <button type="button" id="emplobot-live-toggle" aria-pressed="false">Live Gemini: Off</button>
+      <select id="bot-tone-select">
+        <option value="direct">Direct</option>
+        <option value="mentor">Mentor</option>
+        <option value="checklist">Checklist</option>
+        <option value="quirky">Quirky</option>
+      </select>
+      <select id="bot-lines-select">
+        <option value="2">2 lines</option>
+        <option value="3" selected>3 lines</option>
+        <option value="4">4 lines</option>
+      </select>
+      <input type="checkbox" id="bot-redact-pii" checked>
     </div>
   </section>
 
   <!-- ===================================================== TAB 6: SETTINGS -->
   <section class="view" id="view-settings" data-view="settings" hidden>
-    <div class="section-head-inline">
+    <div class="v4-panel-head">
       <div>
-        <p class="kicker">Preferences · Theme · LLM Keys · Install</p>
-        <h1>Settings</h1>
+        <p class="kicker">System · Preferences &amp; Privacy</p>
+        <h1>Settings &amp; Data</h1>
+        <p class="v4-panel-sub">Choose your display polarity, set Emplobot defaults, and manage local browser storage.</p>
       </div>
     </div>
 
-    <div class="card">
-      <h2>Appearance &amp; Custom Version Tuning</h2>
-      <div class="compact-form">
-        <label>Display Theme (includes True AMOLED)
-          <select id="settings-theme-select">
-            <option value="light">Light (#FAFAF8)</option>
-            <option value="dark">Obsidian Dark (#090E0C)</option>
-            <option value="amoled">True AMOLED (#000000)</option>
-          </select>
-        </label>
-        <label>Emplobot Reply Length
-          <select id="settings-reply-lines">
-            <option value="2">2 lines (compact)</option>
-            <option value="3" selected>3 lines (balanced)</option>
-            <option value="4">4 lines (detailed)</option>
-          </select>
-        </label>
-        <label>Tone &amp; Coaching Style
-          <select id="settings-tone">
-            <option value="direct" selected>Direct Corporate</option>
-            <option value="mentor">Guided Mentor</option>
-            <option value="checklist">Action Checklist</option>
-          </select>
-        </label>
-        <div class="actions">
-          <button type="button" class="btn btn--ghost btn--sm" id="settings-ai-power-btn" aria-pressed="false">AI Mode: Off (Local Only)</button>
+    <div class="v4-settings-grid">
+      <div class="card v4-span-2">
+        <h2>Appearance &amp; Theme</h2>
+        <div class="v4-theme-picker" role="group" aria-label="Display theme options">
+          <button type="button" class="v4-theme-card" data-theme-choice="light">
+            <span class="v4-swatch v4-swatch--light" aria-hidden="true"></span>
+            <strong>Paper White</strong>
+            <span>#FAFAF8 · #065F46</span>
+          </button>
+          <button type="button" class="v4-theme-card" data-theme-choice="dark">
+            <span class="v4-swatch v4-swatch--dark" aria-hidden="true"></span>
+            <strong>Obsidian Dark</strong>
+            <span>#090E0C · #34D399</span>
+          </button>
+          <button type="button" class="v4-theme-card" data-theme-choice="amoled">
+            <span class="v4-swatch v4-swatch--amoled" aria-hidden="true"></span>
+            <strong>True AMOLED</strong>
+            <span>#000000 · #34D399</span>
+          </button>
         </div>
-        <label class="sync-toggle"><input type="checkbox" id="ai-redact-pii" checked> Redact Emails, Phones &amp; IDs before cloud calls</label>
-        <label class="sync-toggle"><input type="checkbox" id="settings-storage-perm"> Allow local browser storage persistence (with my permission)</label>
-        <div class="actions">
-          <button type="button" class="btn btn--teal btn--sm" id="settings-save-tune">Save Settings</button>
-          <button type="button" class="btn btn--ghost btn--sm" id="settings-replay-tour">Replay Tour</button>
-          <button type="button" class="btn btn--ghost btn--sm" id="settings-install-btn">Install App</button>
+        <div class="compact-form">
+          <label>Quick theme menu
+            <select id="settings-theme-select">
+              <option value="light">Light (#FAFAF8)</option>
+              <option value="dark">Obsidian Dark (#090E0C)</option>
+              <option value="amoled">True AMOLED (#000000)</option>
+            </select>
+          </label>
         </div>
-        <p class="panel-hint" id="settings-tune-status" aria-live="polite"></p>
+      </div>
+
+      <div class="card">
+        <h2>Emplobot Defaults</h2>
+        <div class="compact-form">
+          <label>Reply Length
+            <select id="settings-reply-lines">
+              <option value="2">2 lines (compact)</option>
+              <option value="3" selected>3 lines (balanced)</option>
+              <option value="4">4 lines (detailed)</option>
+            </select>
+          </label>
+          <label>Tone &amp; Coaching Style
+            <select id="settings-tone">
+              <option value="direct" selected>Direct Corporate</option>
+              <option value="mentor">Guided Mentor</option>
+              <option value="checklist">Action Checklist</option>
+              <option value="quirky">Quirky Banter</option>
+            </select>
+          </label>
+          <div class="actions">
+            <button type="button" class="btn btn--ghost btn--sm" id="settings-ai-power-btn" aria-pressed="false">Live Gemini: Off (Local Only)</button>
+          </div>
+          <label class="sync-toggle"><input type="checkbox" id="ai-redact-pii" checked> Redact emails, phones &amp; IDs before Live Gemini calls</label>
+          <p class="panel-hint">No API key required. Live Gemini runs automatically through the server when enabled.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Privacy, Vault &amp; App</h2>
+        <div class="compact-form">
+          <label class="sync-toggle"><input type="checkbox" id="settings-storage-perm"> Allow local browser storage persistence</label>
+          <div class="actions">
+            <button type="button" class="btn btn--teal btn--sm" id="settings-save-tune">Save Settings</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="settings-install-btn">Install App</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="settings-replay-tour">Replay Tour</button>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn--ghost btn--sm v4-danger-btn" id="v4-reset-data-btn">Remove All My Data</button>
+            <a class="btn btn--ghost btn--sm" href="docs/EmploStart-User-Manual.pdf" target="_blank" rel="noopener">PDF Manual</a>
+          </div>
+          <p class="panel-hint">Removing all data wipes your local profile, saved notes, tool runs, and locks tools until you build a profile again.</p>
+          <p class="panel-hint" id="settings-tune-status" aria-live="polite"></p>
+        </div>
       </div>
     </div>
   </section>
@@ -728,34 +1092,37 @@
       <p class="panel-hint" id="beta-copy-status" aria-live="polite"></p>
     </div>
   </section>
-</main>
 
-<!-- Bottom Taper -->
-<footer class="site-footer">
-  <div class="footer-privacy-lock">
-    <strong>Emplowise does not collect your data.</strong>
-    <span>Web-native local application today · Desktop &amp; Mobile native apps in future.</span>
-  </div>
-  <nav class="foot-links" aria-label="Bottom taper links">
-    <a class="link-button" href="what-is-emplostart.html">What Is EmploStart?</a> ·
-    <a class="link-button" href="https://emplowise.vercel.app/" target="_blank" rel="noopener">Emplowise</a> ·
-    <a class="link-button" href="privacy.html">Privacy Policy</a> ·
-    <a class="link-button" href="terms.html">Terms</a> ·
-    <a class="link-button" href="more.html">More</a> ·
-    <button type="button" class="link-button" data-nav="page:contact">Contact</button> ·
-    <button type="button" class="link-button" data-nav="page:beta">Beta testing</button>
-  </nav>
-</footer>
+  <!-- ============================================ SIGN UP (TBD) -->
+  <section class="view" id="view-signup" data-view="signup" hidden>
+    <div class="v4-panel-head">
+      <div>
+        <p class="kicker">Accounts &amp; Cloud Sync · TBD</p>
+        <h1>Sign Up</h1>
+        <p class="v4-panel-sub">Account creation and cross-device sync are under construction.</p>
+      </div>
+      <span class="tbd-badge">UNDER CONSTRUCTION · TBD</span>
+    </div>
+    <div class="card v4-signup-card">
+      <h2>No account needed right now</h2>
+      <p class="panel-hint">EmploStart runs locally inside your browser without storing personal files on our servers. You can test every single career tool right now with zero sign-up.</p>
+      <div class="actions">
+        <button type="button" class="btn btn--teal" data-nav="survey">Test it out</button>
+        <button type="button" class="btn btn--ghost" data-nav="resources">Read Tool Guides</button>
+      </div>
+    </div>
+  </section>
+</main>
 
 <!-- ============================================== BOTTOM TAB NAVIGATION BAR -->
 <nav class="bottom-nav" aria-label="Primary app tabs">
   <button type="button" class="bottom-tab" data-step="profile">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
-    <span>Your Profile</span>
+    <span>Profile</span>
   </button>
-  <button type="button" class="bottom-tab" data-step="chat">
+  <button type="button" class="bottom-tab" data-step="chat" aria-label="Helping Hand">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    <span>Helping Hand</span>
+    <span>Helping</span>
   </button>
   <button type="button" class="bottom-tab" data-step="videos">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
@@ -765,11 +1132,47 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
     <span>Resources</span>
   </button>
-  <button type="button" class="bottom-tab" data-step="settings">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    <span>Settings</span>
+  <button type="button" class="bottom-tab" data-step="tools">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <span>Tools</span>
   </button>
 </nav>
+
+<!-- Quick Edit Profile Dialog -->
+<dialog id="v4-quick-edit-dialog" aria-labelledby="v4-qe-title">
+  <p class="kicker">Profile</p>
+  <h2 id="v4-qe-title">Edit Your Profile</h2>
+  <form id="v4-qe-form" class="compact-form">
+    <label>Full Name<input type="text" id="v4-qe-name" maxlength="64" placeholder="Your name"></label>
+    <label>Current Career Role<input type="text" id="v4-qe-role" maxlength="80" placeholder="e.g. Operations Coordinator"></label>
+    <label>Location<input type="text" id="v4-qe-location" maxlength="64" placeholder="Karachi, Pakistan"></label>
+    <label>Target Role<input type="text" id="v4-qe-target" maxlength="80" placeholder="e.g. Product Manager"></label>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn--ghost btn--sm" id="v4-qe-cancel">Cancel</button>
+      <button type="submit" class="btn btn--teal btn--sm">Save Profile</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- About Dialog (Triggered by Clicking the Logo) -->
+<dialog id="v4-about-dialog" aria-labelledby="v4-about-title">
+  <p class="kicker">About</p>
+  <h2 id="v4-about-title">EmploStart</h2>
+  <p><strong>Emplowise does not collect your data.</strong> Web-native local application today, with Desktop and Mobile native apps planned ahead.</p>
+  <div class="v4-about-links">
+    <a class="btn btn--ghost btn--sm" href="what-is-emplostart.html">What Is EmploStart?</a>
+    <a class="btn btn--ghost btn--sm" href="privacy.html">Privacy Policy</a>
+    <a class="btn btn--ghost btn--sm" href="terms.html">Terms</a>
+    <a class="btn btn--ghost btn--sm" href="more.html">More</a>
+    <button type="button" class="btn btn--ghost btn--sm" data-about-nav="contact">Contact</button>
+    <button type="button" class="btn btn--ghost btn--sm" data-about-nav="help">How to Help</button>
+    <button type="button" class="btn btn--ghost btn--sm" data-about-nav="beta">Beta Roadmap</button>
+    <button type="button" class="btn btn--ghost btn--sm" data-about-nav="signup">Sign Up · TBD</button>
+  </div>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn--teal btn--sm" id="v4-about-close">Close</button>
+  </div>
+</dialog>
 
 <div class="tour-overlay" id="tour-overlay" role="dialog" aria-modal="true" aria-labelledby="tour-title" hidden>
   <div class="tour-cursor" id="tour-cursor" aria-hidden="true"></div>
@@ -790,7 +1193,7 @@
     <div class="coach-head">
       <div>
         <h2 id="coach-title">Offline Local Guide</h2>
-        <span class="coach-badge">Runs Locally · Live Chat TBD</span>
+        <span class="coach-badge">Runs Locally · Live Gemini in Helping Hand</span>
       </div>
       <button type="button" class="coach-close" id="coach-close" aria-label="Close guide">×</button>
     </div>
@@ -824,13 +1227,14 @@
       <li>Survey-first Profile Dashboard (Who you are, What you do, Who you want to be, What you need to do &amp; Official Links).</li>
       <li>Six deterministic Career Tools (text + `.docx`/`.txt`/`.md` files) and 14 guided EMPLOWISE × START prompts.</li>
       <li>Resources hub (Playbooks, Blogs, Books &amp; 30-Day Sprint).</li>
+      <li>Unified Emplobot (11 offline topics plus optional server-backed Live Gemini toggle).</li>
     </ul>
   </div>
   <div class="status-block">
     <h3>Under Construction (TBD)</h3>
     <ul>
-      <li>Bite-Size Expert Videos (9-topic series).</li>
-      <li>Live Mentor &amp; Profile-Aware AI Chat.</li>
+      <li>Bite-Size Expert Videos (4-topic series, LOCKED IP).</li>
+      <li>Live Mentor Q&amp;A reviews.</li>
       <li>Desktop &amp; Mobile Native apps.</li>
     </ul>
   </div>
@@ -863,6 +1267,38 @@
   </div>
 </dialog>
 
+<dialog id="reset-confirm-dialog" aria-labelledby="reset-confirm-title">
+  <h2 id="reset-confirm-title">Reset local workspace data?</h2>
+  <p>This clears your saved vault, challenge progress, chat history, and preferences in this browser.</p>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn--ghost btn--sm" id="reset-confirm-cancel">Cancel</button>
+    <button type="button" class="btn btn--teal btn--sm" id="reset-confirm-yes">Clear Data</button>
+  </div>
+</dialog>
+
+<!-- Full-Screen PDF & Document Viewer (Download + TL;DR only) -->
+<dialog id="v4-doc-fullscreen" class="v4-doc-fs" aria-labelledby="v4-doc-title">
+  <div class="v4-doc-fs-bar">
+    <div class="v4-doc-fs-title-wrap">
+      <p class="kicker" id="v4-doc-kicker">Document</p>
+      <h2 id="v4-doc-title">Resource Preview</h2>
+    </div>
+    <div class="v4-doc-fs-actions">
+      <button type="button" class="btn btn--teal btn--sm" id="v4-doc-download">Download</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="v4-doc-tldr-btn" aria-expanded="false">TL;DR</button>
+      <button type="button" class="v4-doc-close" id="v4-doc-close" aria-label="Close document">×</button>
+    </div>
+  </div>
+  <div class="v4-doc-tldr-box" id="v4-doc-tldr-box" hidden>
+    <p class="kicker">TL;DR Summary</p>
+    <p id="v4-doc-tldr-text"></p>
+  </div>
+  <div class="v4-doc-fs-body">
+    <iframe id="v4-doc-frame" class="v4-doc-frame" title="PDF document viewer" hidden></iframe>
+    <article id="v4-doc-sheet" class="v4-doc-sheet" hidden></article>
+  </div>
+</dialog>
+
 <div class="tbd-toast" id="tbd-toast" role="alert" aria-live="assertive" hidden>
   <div class="tbd-toast-inner">
     <span class="tbd-badge" id="tbd-toast-badge">UNDER CONSTRUCTION · TBD</span>
@@ -891,6 +1327,7 @@
 <script src="js/ai-grounding.js" defer></script>
 <script src="js/ai-router.js" defer></script>
 <script src="js/app-shell.js" defer></script>
+<script src="js/emplobot-v4.js" defer></script>
 <script src="js/theme.js" defer></script>
 <script src="js/personas.js" defer></script>
 <script src="js/story-parser.js" defer></script>
@@ -906,5 +1343,6 @@
 <script src="js/pilot-v1.js" defer></script>
 <script src="js/context-manager.js" defer></script>
 <script src="js/typed-question.js" defer></script>
+<button type="button" id="install-app-btn" hidden aria-hidden="true"></button>
 </body>
 </html>
