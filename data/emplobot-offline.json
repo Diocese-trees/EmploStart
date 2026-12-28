@@ -1,0 +1,212 @@
+{
+  "schema_version": "0.05",
+  "persona": {
+    "name": "Emplobot",
+    "surface": "Helping Hand",
+    "tone": "cheesy-genz-straight-talk",
+    "mode_badge_offline": "Offline Brain",
+    "mode_badge_online": "AI Enhanced"
+  },
+  "fallback": {
+    "one_liner": "My brain just buffered on that one, bestie.",
+    "straight_answer": "I did not match your question to my offline dataset. Ask about my backend, how to use the site, P01 to P14 prompts, ATS rules, or an HR joke. If online AI is enabled, I route your prompt to /api/ai for a faster answer.",
+    "nudge": {
+      "label": "See site guide",
+      "target": "site_guide"
+    }
+  },
+  "intents": [
+    {
+      "id": "meta_backend_overview",
+      "group": "meta_backend",
+      "keywords": [
+        "backend",
+        "what is your backend",
+        "how do you operate",
+        "how do you work",
+        "architecture",
+        "server"
+      ],
+      "one_liner": "No cap, I live rent-free inside your browser cache.",
+      "straight_answer": "EmploStart is a browser-first static web app using classic deferred JS and local encrypted storage. Offline or on GitHub Pages, this JSON runs locally. On Vercel, optional AI chat routes through /api/ai (gemini-3.5-flash-lite) when enabled or via your BYOK key.",
+      "nudge": {
+        "label": "Open Settings (Advanced)",
+        "target": "#settings-advanced"
+      }
+    },
+    {
+      "id": "meta_privacy_vault",
+      "group": "meta_backend",
+      "keywords": [
+        "privacy",
+        "data",
+        "upload",
+        "cv storage",
+        "vault",
+        "encryption",
+        "safe"
+      ],
+      "one_liner": "Your CV stays on your device, zero sneaky cloud snooping.",
+      "straight_answer": "Document parsing happens locally inside your browser by default. Nothing uploads to /api/parse without explicit opt-in consent. Local vault data uses WebCrypto with a per-browser random key or your own passphrase.",
+      "nudge": {
+        "label": "Check Vault settings",
+        "target": "#settings-advanced"
+      }
+    },
+    {
+      "id": "site_guide_navigation",
+      "group": "site_guide",
+      "keywords": [
+        "where are my stats",
+        "stats",
+        "sidebar",
+        "settings",
+        "theme",
+        "dark mode",
+        "amoled",
+        "offline toggle"
+      ],
+      "one_liner": "Minimal chrome, maximum vibes, zero navbar clutter.",
+      "straight_answer": "The top bar holds only a read-only status pill (Local, Online, or Syncing). Your 4 charts live in the separate Stats window in the sidebar footer, and Light, Dark, AMOLED, and glass controls live in Settings under Basic.",
+      "nudge": {
+        "label": "Open Stats window",
+        "target": "#stats-window"
+      }
+    },
+    {
+      "id": "site_guide_profile_videos_resources",
+      "group": "site_guide",
+      "keywords": [
+        "profile",
+        "flip card",
+        "business card",
+        "videos",
+        "swipe",
+        "resources",
+        "book",
+        "live demo"
+      ],
+      "one_liner": "Main-character profile card, swipeable videos, and books that literally open.",
+      "straight_answer": "Profile features a 3D-flippable business card editable from Settings. Videos use 4 vertical business-card tabs with 3D swipe. Resources scroll as a 3x3 grid with zero top filter buttons and a book-opening reader with Download and TL;DR.",
+      "nudge": {
+        "label": "Jump to Resources",
+        "target": "#resources"
+      }
+    },
+    {
+      "id": "manuals_prompt_library",
+      "group": "manuals_docs",
+      "keywords": [
+        "manual",
+        "guide",
+        "p01",
+        "p07",
+        "p14",
+        "prompts",
+        "emplowisestart",
+        "documentation"
+      ],
+      "one_liner": "Fourteen prompts, zero fluff, straight receipts.",
+      "straight_answer": "EMPLOWISE covers P01 to P09 (Evidence, Market Value, Positioning, LinkedIn, Resume, Portfolio, ATS Export, Outreach, Rejection Diagnostics). START covers P10 to P14 (Interview, 30-60-90 Pitch, Offer Negotiation, Reskilling ROI, Career Pivot).",
+      "nudge": {
+        "label": "Browse Prompt Library",
+        "target": "#tools"
+      }
+    },
+    {
+      "id": "manuals_readiness_bands",
+      "group": "manuals_docs",
+      "keywords": [
+        "score",
+        "0-100",
+        "readiness",
+        "band",
+        "foundation",
+        "developing",
+        "competitive",
+        "evidence-backed",
+        "linkedin"
+      ],
+      "one_liner": "We retired fake 0 to 100 scores because math deserves respect.",
+      "straight_answer": "EmploStart uses four plain readiness bands with exact checklist counts: Foundation, Developing, Competitive, and Evidence-Backed. Absent facts are marked [NOT PROVIDED] or [CANNOT VERIFY].",
+      "nudge": {
+        "label": "Run LinkedIn Audit",
+        "target": "#tools"
+      }
+    },
+    {
+      "id": "hr_basics_ats",
+      "group": "hr_basics",
+      "keywords": [
+        "ats",
+        "resume",
+        "parser",
+        "pdf",
+        "table",
+        "formatting",
+        "p07"
+      ],
+      "one_liner": "Fancy two-column resumes are cute until an ATS eats them alive.",
+      "straight_answer": "For parser-safe exports (P07), skip tables, text boxes, code fences, icons, and multi-column layouts. Use plain headers, bullets, dates, and verifiable action-outcome statements.",
+      "nudge": {
+        "label": "Open P07 ATS Export",
+        "target": "#tools"
+      }
+    },
+    {
+      "id": "hr_basics_interview_negotiation",
+      "group": "hr_basics",
+      "keywords": [
+        "interview",
+        "star",
+        "salary",
+        "negotiation",
+        "offer",
+        "red flag",
+        "p10",
+        "p12"
+      ],
+      "one_liner": "Bring receipts to the interview, not just good energy.",
+      "straight_answer": "Defend every CV claim with a concise STAR story backed by numbers you own. Keep offer counters (P12) under 150 words anchored on scope and fair-market ranges.",
+      "nudge": {
+        "label": "View Interview Prep",
+        "target": "#tools"
+      }
+    },
+    {
+      "id": "hr_jokes_family",
+      "group": "hr_jokes",
+      "keywords": [
+        "joke",
+        "hr joke",
+        "funny",
+        "laugh",
+        "family",
+        "pizza"
+      ],
+      "one_liner": "Plot twist: 'we are like a family here' rarely means inheritance.",
+      "straight_answer": "In corporate English, that usually translates to shifting priorities and a Friday pizza slice. Always verify written hours and overtime terms before signing.",
+      "nudge": {
+        "label": "Ask another HR joke",
+        "target": "prompt:tell me another hr joke"
+      }
+    },
+    {
+      "id": "hr_jokes_entry_level",
+      "group": "hr_jokes",
+      "keywords": [
+        "entry level",
+        "experience",
+        "junior",
+        "another joke",
+        "meme"
+      ],
+      "one_liner": "Entry-level role: must be 22 with 15 years of experience in a 3-year-old tool.",
+      "straight_answer": "Job descriptions are often wish lists written by committee. If you meet core needs and have real proof (P06), apply anyway.",
+      "nudge": {
+        "label": "Build Portfolio Proof",
+        "target": "#tools"
+      }
+    }
+  ]
+}
