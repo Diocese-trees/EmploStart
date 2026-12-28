@@ -45,13 +45,13 @@
 
 | Light Mode | Dark Mode |
 | :---: | :---: |
-| ![EmploStart Desktop Light Mode](docs/media/desktop-light.jpg) | ![EmploStart Desktop Dark Mode](docs/media/desktop-dark.jpg) |
+| ![EmploStart Desktop Light Mode](docs/media/desktop-light.png) | ![EmploStart Desktop Dark Mode](docs/media/desktop-dark.png) |
 
 ### Mobile (`375 × 812`)
 
 | Light Mode | Dark Mode |
 | :---: | :---: |
-| <img src="docs/media/mobile-light.jpg" width="280" alt="EmploStart Mobile Light Mode"> | <img src="docs/media/mobile-dark.jpg" width="280" alt="EmploStart Mobile Dark Mode"> |
+| <img src="docs/media/mobile-light.png" width="280" alt="EmploStart Mobile Light Mode"> | <img src="docs/media/mobile-dark.png" width="280" alt="EmploStart Mobile Dark Mode"> |
 
 ---
 
@@ -73,7 +73,8 @@
 - **Offline Storage & Security**: IndexedDB + WebCrypto (`AES-GCM-256`), `sessionStorage`-only AI keys, automatic PII redaction (`[REDACTED_EMAIL]`, `[REDACTED_PHONE]`, `[REDACTED_ID]`), `gitleaks` CI secret scanning
 - **Local Parsers**: Zero-dependency binary `.docx` ZIP/XML extractor, `.pdf` / `FlateDecode` stream parser, RFC-4180 `.csv` parser, and LinkedIn Profile PDF normalizer
 - **Optional `$0` Sync & AI**: Supabase Free Tier SQL + RLS (`supabase/migrations/20261214_0001_emplostart_phase1.sql`), Google Gemini Free API, Groq Free Tier, OpenRouter Free, and Local Ollama
-- **Contract & QA**: OpenAPI 3.1 (`docs/openapi-sync-v1.yaml`), Node native test runner (`npm test`, 108 tests including `tests/stress-demo.test.mjs`), 3-viewport E2E smoke test, backup funnel (`tools/backup-funnel.ps1`), and versioned changelog ([`CHANGELOG.md`](CHANGELOG.md), [`changelog/v0.045b/`](changelog/v0.045b/README.md))
+- **Contract & QA**: OpenAPI 3.1 (`docs/openapi-sync-v1.yaml`), Node native test runner (`npm test`, 108 tests including `tests/stress-demo.test.mjs`), 3-viewport E2E smoke test, backup funnel (`tools/backup-funnel.ps1`), live audit ([`docs/LIVE_AUDIT_V0045B.md`](docs/LIVE_AUDIT_V0045B.md)), and versioned changelog ([`CHANGELOG.md`](CHANGELOG.md), [`changelog/v0.045b/`](changelog/v0.045b/README.md))
+- **v0.045b Highlights**: Animated Splash tagline (`"Give your career a lifeline"`), collapsible desktop sidebar (`236px` -> `64px`), 3D-flip Profile Business Card with zero-default expandable graphs, 6 flair business-card Tools, thumbnail Resources with fullscreen `Download` + `TL;DR` viewer, 8 Video series tiles, and unified 3-radius geometry (`12px` / `8px` / `4px`).
 
 ---
 
