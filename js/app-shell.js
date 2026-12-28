@@ -208,7 +208,13 @@
   function answerEmplobotAlpha(query, maxLines) {
     var q = String(query || '').toLowerCase();
     var reply;
-    if (/job history|resume|cv|experience/.test(q)) {
+    if (root.EmploStartCoach && typeof root.EmploStartCoach.answer === 'function') {
+      var coachRes = root.EmploStartCoach.answer(String(query || ''), { persona: '' });
+      if (coachRes && coachRes.reply) {
+        reply = String(coachRes.reply);
+      }
+    }
+    if (!reply && /job history|resume|cv|experience/.test(q)) {
       reply = 'Emplobot Alpha: Upload your DOCX or PDF CV in Your Profile so we can map your job history into verifiable bullets. Which past role felt most under-valued?';
     } else if (/outreach|cold|email|referral|dm/.test(q)) {
       reply = 'Emplobot Alpha: Keep outreach under 90 words targeting one problem plus one proof link, then follow up on Day 5. Which platform are you prioritizing for outreach?';
