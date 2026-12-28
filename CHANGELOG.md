@@ -4,6 +4,27 @@ All notable changes are organized by version inside [`changelog/`](changelog/), 
 
 ---
 
+## [v0.045b] - 2026-12-28 (Non-Technical Summary)
+
+- **Cleaner, faster onboarding.** Added a full-bleed Splash screen, 12 rotating hero hooks, a 6-card swipeable quiz, and a Finish Profile step with photo, CV, portfolio, and social links.
+- **3D-flip Profile Business Card & honest zero-default charts.** Flip the card to view links and attachments, and scroll or swipe up on the 4 graphs to inspect detailed breakdowns.
+- **Focused live Helping Hand chatroom.** Unified offline 11-topic guidance with optional server-backed Gemini chat, plus reserved Moderator and Mentor presence seats.
+- **Flair business-card Tools, thumbnail Resources & 8 Video series.** All 6 tools remember inputs locally, Resources open fullscreen with `Download` + `TL;DR`, and Videos show clean icon series tiles.
+- **Unified icons and stronger security kept intact.** Standardized all SVG icon strokes and wired the chatroom directly to the hardened `v0.03` `/api/ai` proxy.
+
+### [v0.045b] Technical Version
+
+Full record: [`changelog/v0.045b/README.md`](changelog/v0.045b/README.md)
+
+| Area | Files Changed | Technical Change |
+| --- | --- | --- |
+| UI/UX Port | `index.html`, `css/v4-shell.css`, `js/emplobot-v4.js` | Ported Alpha `v4.5` shell, 3D-flip card, zero-default SVG charts, 6 flair business cards, 14 thumbnail Resources + `<dialog>` viewer, 8 Video series tiles, and custom themed scrollbars. |
+| AI Proxy Wiring | `js/emplobot-v4.js` | Replaced `/api/emplobot` calls with hardened Vercel `/api/ai` endpoint (`EMPLOSTART_ALLOW_SERVER_AI`, `gemini-3.5-flash-lite`, `x-goog-api-key`, rate limit, PII redaction). |
+| Icon Hygiene | `js/emplobot-v4.js` | Standardized `makeFlatIcon()` `stroke-width` to `1.75` across all inline SVGs. |
+| Offline PWA | `sw.js` | Precached `./css/v4-shell.css` and `./js/emplobot-v4.js`; bumped `CACHE_NAME` to `emplostart-offline-v2026-12-28-v0.045b`. |
+
+---
+
 ## [v0.03] - 2026-12-28 (Non-Technical Summary)
 
 - **Your files stay on your device by default.** EmploStart now reads resumes, CVs, and LinkedIn PDFs directly inside your browser instead of uploading them automatically.
