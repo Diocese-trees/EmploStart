@@ -32,7 +32,7 @@
 
 | Project | Role | Live URL | GitHub Repository |
 | :--- | :--- | :--- | :--- |
-| **EmploStart App** | Offline-first Pilot v1 workspace, Explainer, and User Manual | [emplostart.vercel.app](https://emplostart.vercel.app/) | [`Diocese-trees/EmploStart`](https://github.com/Diocese-trees/EmploStart) |
+| **EmploStart App** | Offline-first Pilot v1 workspace, Explainer, and User Manual | [emplostart.vercel.app](https://emplostart.vercel.app/) *(Primary)* · GitHub Pages *(Static Fallback)* | [`Diocese-trees/EmploStart`](https://github.com/Diocese-trees/EmploStart) |
 | **Emplowise Main Website** | Corporate HR outsourcing platform, Services, Pricing, Emplobot & Docs | [emplowise.vercel.app](https://emplowise.vercel.app/) | [`Diocese-trees/Emplowise-Website-Phase-I`](https://github.com/Diocese-trees/Emplowise-Website-Phase-I) |
 | **Emplowise Docs** | Brand kit source of truth, design tokens, DOCX/PPTX & PDF generators | N/A | [`Diocese-trees/Emplowise-Docs`](https://github.com/Diocese-trees/Emplowise-Docs) |
 | **Private IP Repository** | Locked bite-size videos, internal datasets, and proprietary research | N/A | [`Diocese-trees/Emplowise-Private-IP`](https://github.com/Diocese-trees/Emplowise-Private-IP) *(private)* |
