@@ -48,3 +48,107 @@ paths:
       responses:
         "200":
           description: Vault synced
+  /api/parse:
+    post:
+      summary: Optional opt-in serverless document parser (5 MB max JSON body)
+      description: Not invoked by default; browser-side parsing is the default. Accepts base64-encoded CSV, DOCX, PDF, or text up to 5 MB.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fileName, contentBase64]
+              properties:
+                fileName:
+                  type: string
+                mimeType:
+                  type: string
+                contentBase64:
+                  type: string
+      responses:
+        "200":
+          description: Parsed CandidateProfile payload
+        "400":
+          description: Invalid payload or file exceeds 5 MB limit
+        "405":
+          description: Method Not Allowed
+  /api/convert:
+    post:
+      summary: Convert Markdown to PDF or CSV/DOCX/PDF to Markdown (5 MB max JSON body)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mode]
+              properties:
+                mode:
+                  type: string
+                  enum: [md_to_pdf, to_markdown]
+      responses:
+        "200":
+          description: Converted document payload
+        "400":
+          description: Invalid request or payload limit exceeded
+        "405":
+          description: Method Not Allowed
+  /api/analyze:
+    post:
+      summary: Experimental deterministic TF-IDF resume-to-JD analyzer (5 MB max JSON body)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [resumeText, jdText]
+              properties:
+                resumeText:
+                  type: string
+                jdText:
+                  type: string
+                targetRole:
+                  type: string
+      responses:
+        "200":
+          description: Deterministic TF-IDF readiness band and keyword overlap
+        "400":
+          description: Invalid request payload
+        "405":
+          description: Method Not Allowed
+  /api/ai:
+    post:
+      summary: Deployment-gated AI proxy with PII redaction and deterministic fallback
+      description: Disabled by default unless EMPLOSTART_ALLOW_SERVER_AI=true; enforces optional EMPLOSTART_SERVER_AI_TOKEN auth and per-IP rate limiting (20 req / 10 min).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message:
+                  type: string
+                contextText:
+                  type: string
+                provider:
+                  type: string
+                  enum: [auto, gemini_free, groq_free, openrouter_free, hf_free]
+                redactPii:
+                  type: boolean
+                allowServerKey:
+                  type: boolean
+      responses:
+        "200":
+          description: Grounded AI reply or deterministic local fallback
+        "400":
+          description: Validation error
+        "401":
+          description: Unauthorized server AI request when EMPLOSTART_SERVER_AI_TOKEN is set
+        "405":
+          description: Method Not Allowed
+        "429":
+          description: Server AI rate limit exceeded

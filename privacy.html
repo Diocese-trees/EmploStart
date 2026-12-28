@@ -34,7 +34,7 @@
 
   <section class="card mt-20">
     <h2>1. Local-First Storage &amp; Encryption</h2>
-    <p>Resumes, CVs (<code>.docx</code>, <code>.pdf</code>, <code>.txt</code>, <code>.md</code>), portfolio logs (<code>.csv</code>), LinkedIn Profile PDFs, and questionnaire answers are processed inside your browser and stored locally in IndexedDB (encrypted via WebCrypto AES-GCM-256) and <code>localStorage</code>. Nothing is sent to Emplowise servers.</p>
+    <p>Resumes, CVs (<code>.docx</code>, <code>.pdf</code>, <code>.txt</code>, <code>.md</code>), portfolio logs (<code>.csv</code>), LinkedIn Profile PDFs, and questionnaire answers are parsed inside your browser by default. Working state is stored locally in browser <code>localStorage</code>, and optional offline IndexedDB backup envelopes use WebCrypto <code>AES-GCM-256</code> with a user passphrase or per-browser random key (never a fixed passphrase). Nothing is sent to Emplowise servers during default local parsing; optional server-side parsing only runs if you explicitly opt in on a self-hosted or Vercel deployment.</p>
     <p>Using <strong>Shared PC</strong> mode wipes persistent local storage when your browser tab closes. Using <strong>Delete</strong> or <strong>Wipe All Context</strong> deletes your stored model context immediately on command.</p>
 
     <h2>2. Zero LinkedIn Scraping</h2>

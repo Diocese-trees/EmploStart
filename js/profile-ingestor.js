@@ -172,17 +172,19 @@
     return btoa(bin);
   }
 
-  async function ingestFile(file) {
+  async function ingestFile(file, opts) {
     if (!file || !file.name) throw new Error('No file selected');
     if (typeof file.size === 'number' && file.size > MAX_UPLOAD_BYTES) {
       throw new Error('File exceeds the 5 MB local safety limit');
     }
+    var options = opts || {};
     var name = file.name;
     var ext = name.indexOf('.') !== -1 ? name.split('.').pop().toLowerCase() : 'txt';
     var buf = typeof file.arrayBuffer === 'function' ? await file.arrayBuffer() : null;
 
-    // Prefer native Vercel open-source parsing (/api/parse) when online; fall back cleanly offline
-    if (buf && typeof fetch === 'function' && root.location && /^https?:$/.test(root.location.protocol) && typeof btoa === 'function') {
+    // Browser-side parsing is the strict default. Server parsing requires explicit opt-in consent.
+    if (options.allowServerParse === true && options.serverParseConsent === true &&
+        buf && typeof fetch === 'function' && root.location && /^https?:$/.test(root.location.protocol) && typeof btoa === 'function') {
       try {
         var apiRes = await fetch('/api/parse', {
           method: 'POST',

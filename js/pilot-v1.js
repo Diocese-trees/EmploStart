@@ -65,10 +65,15 @@
     ];
 
     var passed = checks.filter(function (c) { return c.pass; }).length;
-    var score = Math.round((passed / checks.length) * 100);
+    var total = checks.length;
+    var readinessBand = passed === total
+      ? 'Competitive'
+      : (passed >= 4 ? 'Evidence-Backed' : (passed >= 2 ? 'Developing' : 'Foundation'));
     return {
       module: 'linkedin_smo',
-      score: score,
+      readinessBand: readinessBand,
+      passedCount: passed,
+      totalCount: total,
       checks: checks,
       missingActions: checks.filter(function (c) { return !c.pass; }).map(function (c) { return c.label; })
     };
@@ -196,7 +201,7 @@
         card.className = 'card-soft pilot-summary-card';
 
         var h3 = document.createElement('h3');
-        h3.textContent = 'Pilot v1 Snapshot · LinkedIn SMO ' + smo.score + '/100';
+        h3.textContent = 'Pilot v1 Snapshot · LinkedIn SMO: ' + smo.readinessBand + ' (' + smo.passedCount + '/' + smo.totalCount + ' checks)';
         card.appendChild(h3);
 
         var p1 = document.createElement('p');

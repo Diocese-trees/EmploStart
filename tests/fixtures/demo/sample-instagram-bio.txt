@@ -1,0 +1,14 @@
+HANDLE: @zainab.peopleops.demo
+NAME: Zainab Tariq | People Ops & Hiring Systems
+BIO:
+Helping SMEs in Karachi build clean HR systems
+Onboarding checklists | Payroll audits | Fair hiring rubrics
+5 yrs building practical people ops
+Free SME Onboarding Checklist below
+LINK: https://example.test/zainab-checklist
+
+CONTENT PILLARS:
+1. Onboarding Systems: 3-slide checklists for day-one readiness
+2. Payroll Hygiene: Common SME deduction and attendance mistakes
+3. Fair Hiring: Turning vague job posts into structured scorecards
+4. Career Proof: Documenting measurable HR impact without fluff

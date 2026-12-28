@@ -63,7 +63,9 @@ test('Vercel API: runServerAi redacts PII and falls back cleanly when no server 
 
 test('Vercel API: runServerAi respects allowServerKey=false toggle even if GEMINI_API_KEY is set', async () => {
   const prevGemini = process.env.GEMINI_API_KEY;
+  const prevAllow = process.env.EMPLOSTART_ALLOW_SERVER_AI;
   process.env.GEMINI_API_KEY = 'dummy-key-for-toggle-check';
+  process.env.EMPLOSTART_ALLOW_SERVER_AI = 'true';
   try {
     const out = await runServerAi({
       message: 'Should stay local',
@@ -73,6 +75,51 @@ test('Vercel API: runServerAi respects allowServerKey=false toggle even if GEMIN
   } finally {
     if (prevGemini !== undefined) process.env.GEMINI_API_KEY = prevGemini;
     else delete process.env.GEMINI_API_KEY;
+    if (prevAllow !== undefined) process.env.EMPLOSTART_ALLOW_SERVER_AI = prevAllow;
+    else delete process.env.EMPLOSTART_ALLOW_SERVER_AI;
+  }
+});
+
+test('Phase 1 (IA-02 & BB-03): runServerAi blocks anonymous server-key use by default and uses x-goog-api-key header with gemini-3.5-flash-lite when enabled', async () => {
+  const prevGemini = process.env.GEMINI_API_KEY;
+  const prevAllow = process.env.EMPLOSTART_ALLOW_SERVER_AI;
+  process.env.GEMINI_API_KEY = 'test-gemini-key';
+  delete process.env.EMPLOSTART_ALLOW_SERVER_AI;
+  try {
+    // Caller cannot enable server key when deployment kill switch is not 'true'
+    const blocked = await runServerAi({
+      message: 'Hello',
+      allowServerKey: true
+    });
+    assert.equal(blocked.mode, 'deterministic');
+
+    // When explicitly enabled by deployment, uses gemini-3.5-flash-lite + x-goog-api-key header (no ?key= in URL)
+    process.env.EMPLOSTART_ALLOW_SERVER_AI = 'true';
+    let capturedUrl = '';
+    let capturedHeaders = {};
+    const mockFetch = async (url, init) => {
+      capturedUrl = String(url);
+      capturedHeaders = init?.headers || {};
+      return {
+        ok: true,
+        json: async () => ({ candidates: [{ content: { parts: [{ text: 'Grounded reply.' }] } }] })
+      };
+    };
+    const allowed = await runServerAi({
+      message: 'Hello',
+      provider: 'gemini_free',
+      allowServerKey: true
+    }, mockFetch);
+    assert.equal(allowed.mode, 'gemini_free');
+    assert.equal(allowed.reply, 'Grounded reply.');
+    assert.match(capturedUrl, /gemini-3\.5-flash-lite:generateContent$/);
+    assert.equal(capturedUrl.includes('?key='), false);
+    assert.equal(capturedHeaders['x-goog-api-key'], 'test-gemini-key');
+  } finally {
+    if (prevGemini !== undefined) process.env.GEMINI_API_KEY = prevGemini;
+    else delete process.env.GEMINI_API_KEY;
+    if (prevAllow !== undefined) process.env.EMPLOSTART_ALLOW_SERVER_AI = prevAllow;
+    else delete process.env.EMPLOSTART_ALLOW_SERVER_AI;
   }
 });
 

@@ -36,8 +36,8 @@
     gemini_free: {
       id: 'gemini_free',
       label: 'Google Gemini Free API ($0)',
-      endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
-      model: 'gemini-2.5-flash',
+      endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
+      model: 'gemini-3.5-flash-lite',
       requiresKey: true,
       isCloud: true
     }
@@ -194,7 +194,8 @@
       var bodyObj;
 
       if (p.id === 'gemini_free') {
-        endpoint = p.endpoint + '?key=' + encodeURIComponent(route.apiKey);
+        endpoint = p.endpoint;
+        headers['x-goog-api-key'] = route.apiKey;
         bodyObj = buildGeminiPayload(safeMsg, conversationHistory, contextText);
       } else {
         if (route.apiKey) headers.Authorization = 'Bearer ' + route.apiKey;

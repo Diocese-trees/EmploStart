@@ -84,9 +84,11 @@
       throw new Error(json.error_description || json.msg || 'Authentication failed');
     }
     if (json.access_token) {
+      var expiresInSec = Number(json.expires_in || 3600);
       var session = {
         accessToken: json.access_token,
         refreshToken: json.refresh_token || '',
+        expiresAt: Date.now() + (expiresInSec * 1000),
         userId: (json.user && json.user.id) || '',
         email: (json.user && json.user.email) || email,
         updatedAt: new Date().toISOString()
@@ -97,18 +99,83 @@
     return { signedIn: false, otpSent: true };
   }
 
+  function isSessionExpiring(session) {
+    if (!session || !session.accessToken) return true;
+    if (!session.expiresAt) return true;
+    return Date.now() >= (Number(session.expiresAt) - 60000);
+  }
+
+  async function refreshAccessToken(cfg, session) {
+    var config = cfg || getConfig();
+    var current = session || loadSession();
+    if (!config.supabaseUrl || !config.supabaseAnonKey || !current || !current.refreshToken || typeof fetch !== 'function') {
+      saveSession(null);
+      updateBadgeUI();
+      throw new Error('Supabase session expired and cannot be refreshed; reverted to local offline mode.');
+    }
+    var res = await fetch(config.supabaseUrl + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: config.supabaseAnonKey
+      },
+      body: JSON.stringify({ refresh_token: current.refreshToken })
+    });
+    var json = await res.json().catch(function () { return {}; });
+    if (!res.ok || !json.access_token) {
+      saveSession(null);
+      updateBadgeUI();
+      throw new Error(json.error_description || json.msg || 'Supabase token refresh failed; reverted to local offline mode.');
+    }
+    var expiresInSec = Number(json.expires_in || 3600);
+    var rotated = {
+      accessToken: json.access_token,
+      refreshToken: json.refresh_token || current.refreshToken,
+      expiresAt: Date.now() + (expiresInSec * 1000),
+      userId: (json.user && json.user.id) || current.userId || '',
+      email: (json.user && json.user.email) || current.email || '',
+      updatedAt: new Date().toISOString()
+    };
+    saveSession(rotated);
+    updateBadgeUI();
+    return rotated;
+  }
+
+  function getOrCreateDeviceKey() {
+    var DEVICE_KEY_NAME = 'emplostart:device_vault_key:v1';
+    try {
+      if (typeof localStorage !== 'undefined') {
+        var existing = localStorage.getItem(DEVICE_KEY_NAME);
+        if (existing && existing.trim()) return existing.trim();
+      }
+      if (typeof root.crypto !== 'undefined' && root.crypto && typeof root.crypto.getRandomValues === 'function') {
+        var bytes = root.crypto.getRandomValues(new Uint8Array(32));
+        var bin = '';
+        for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        var generated = typeof btoa === 'function' ? btoa(bin) : Buffer.from(bytes).toString('base64');
+        if (typeof localStorage !== 'undefined') localStorage.setItem(DEVICE_KEY_NAME, generated);
+        return generated;
+      }
+    } catch (_eKey) {}
+    return '';
+  }
+
   function signOut() {
     saveSession(null);
     updateBadgeUI();
     return getModeStatus();
   }
 
-  async function syncVaultPayload(vaultData) {
+  async function syncVaultPayload(vaultData, opts) {
     var cfg = getConfig();
     var session = loadSession();
+    var options = opts || {};
     if (root.EmploStartVaultCrypto && typeof root.EmploStartVaultCrypto.saveOfflineVault === 'function') {
-      var env = await root.EmploStartVaultCrypto.encryptVaultPayload(vaultData, 'emplostart-local-device');
-      await root.EmploStartVaultCrypto.saveOfflineVault('primary', env);
+      var pass = (options.passphrase && String(options.passphrase).trim()) || getOrCreateDeviceKey();
+      if (pass) {
+        var env = await root.EmploStartVaultCrypto.encryptVaultPayload(vaultData, pass);
+        await root.EmploStartVaultCrypto.saveOfflineVault('primary', env);
+      }
     }
     if (cfg.localApiBase && typeof fetch === 'function') {
       var clientId = (vaultData && vaultData.clientId) || 'local-default';
@@ -120,6 +187,9 @@
       return { synced: true, target: 'localhost-api' };
     }
     if (session && session.accessToken && cfg.supabaseUrl && cfg.supabaseAnonKey && typeof fetch === 'function') {
+      if (isSessionExpiring(session)) {
+        session = await refreshAccessToken(cfg, session);
+      }
       var res = await fetch(cfg.supabaseUrl + '/rest/v1/candidate_vaults', {
         method: 'POST',
         headers: {
@@ -262,6 +332,8 @@
   var api = {
     getConfig: getConfig,
     getModeStatus: getModeStatus,
+    isSessionExpiring: isSessionExpiring,
+    refreshAccessToken: refreshAccessToken,
     requestMagicLinkOrPasswordSignIn: requestMagicLinkOrPasswordSignIn,
     signOut: signOut,
     syncVaultPayload: syncVaultPayload,

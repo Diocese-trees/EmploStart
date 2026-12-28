@@ -18,7 +18,7 @@ Run EmploStart 100% locally on Windows, macOS, or Linux with zero paid hosting, 
 
 ## 3. Configure Environment Safely (Optional)
 
-By default, EmploStart runs **100% offline in your browser** with zero `.env` or API keys required.
+By default, EmploStart parses files in your browser and runs **100% offline** with zero `.env` or API keys required. Optional `/api/parse` server parsing never runs unless explicitly opted in.
 
 If you enable optional `$0` cloud sync (Supabase Free Tier) or `$0` AI (Groq / Gemini Free Tier / local Ollama):
 

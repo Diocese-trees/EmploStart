@@ -1,5 +1,5 @@
 /* EmploStart Phase 5: Zero-Dependency Offline Service Worker */
-const CACHE_NAME = 'emplostart-offline-v2026-12-15-r12';
+const CACHE_NAME = 'emplostart-offline-v2026-12-27-r13';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -14,6 +14,12 @@ const PRECACHE_URLS = [
   './css/app.css',
   './js/theme-init.js',
   './js/theme.js',
+  './js/engines/ats.js',
+  './js/engines/interview.js',
+  './js/engines/profile.js',
+  './js/engines/pivot.js',
+  './js/engines/reimagine.js',
+  './js/engines/market.js',
   './js/vault-crypto.js',
   './js/auth-sync.js',
   './js/candidate-vault.js',
@@ -23,6 +29,11 @@ const PRECACHE_URLS = [
   './js/profile-ingestor.js',
   './js/intake-engine.js',
   './js/intake-ui.js',
+  './js/prompt-compiler.js',
+  './js/engine-bridge.js',
+  './js/prompt-library.js',
+  './js/challenge-30.js',
+  './js/guided-chat.js',
   './js/personas.js',
   './js/story-parser.js',
   './js/pilot-v1.js',
@@ -33,6 +44,12 @@ const PRECACHE_URLS = [
   './js/app-shell.js',
   './js/app.js',
   './js/guided-app.js',
+  './js/typed-question.js',
+  './data/challenge-30.json',
+  './data/coach-knowledge.json',
+  './data/prompt-library.json',
+  './data/resources.json',
+  './data/toolkit.json',
   './docs/EmploStart-User-Manual.pdf'
 ];
 

@@ -1,3 +1,7 @@
+/**
+ * Experimental/optional serverless candidate fit analyzer.
+ * Not wired to primary Alpha client flows (default client flows run locally in-browser).
+ */
 import { z } from 'zod';
 import { readJsonBody, sendJson } from './_shared.js';
 

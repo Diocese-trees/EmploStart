@@ -118,8 +118,8 @@ html[data-theme="dark"] .splash-screen .logo-light { display: none; }
   display: flex; align-items: center; justify-content: space-between; gap: .75rem;
   min-height: var(--header-h);
   padding: .45rem var(--gutter);
-  background: var(--glass);
-  backdrop-filter: blur(8px);
+  background: var(--surface, var(--bg));
+  border-bottom: 1px solid var(--border-subtle);
 }
 .header-actions { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; justify-content: flex-end; }
 
@@ -1020,8 +1020,8 @@ html[data-theme="dark"] .quest-chip.is-done { background: rgba(52, 211, 153, 0.1
 .btn { min-height: 38px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; }
 .bottom-nav {
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 12px 32px rgba(15, 25, 22, 0.14);
-  backdrop-filter: blur(12px);
+  background: var(--surface, var(--bg));
+  box-shadow: none;
   max-width: 720px;
   left: 50%;
   right: auto;
