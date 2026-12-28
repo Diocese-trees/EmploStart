@@ -39,7 +39,10 @@ test('Phase 3 Master CV and LinkedIn SMO run deterministically without inventing
   assert.equal(master.verifiedBullets[1].verifiedMetric, true);
 
   const smo = pilot.auditLinkedInSmo(sampleProfile, 'HR Research Lead');
-  assert.equal(smo.score, 100);
+  assert.equal(smo.readinessBand, 'Competitive');
+  assert.equal(smo.passedCount, 6);
+  assert.equal(smo.totalCount, 6);
+  assert.equal(smo.score, undefined);
 
   const content = pilot.buildLinkedInContentPlan(sampleProfile, 'HR Research Lead');
   assert.equal(content.pillars.length, 4);
@@ -54,4 +57,10 @@ test('Phase 3 deliverables include separate explainer page, compiled PDF manual,
   const src = fs.readFileSync(path.resolve('js', 'pilot-v1.js'), 'utf8');
   assert.equal(/\binnerHTML\b/.test(src), false);
   assert.equal(/\bon(click|change|submit)\s*=/.test(src), false);
+});
+
+test('Phase 3 (BB-07): css/app.css enforces flat no-blur styling and includes prefers-reduced-motion', () => {
+  const css = fs.readFileSync(path.resolve('css', 'app.css'), 'utf8');
+  assert.equal(/backdrop-filter\s*:/i.test(css), false, 'css/app.css must not use backdrop-filter');
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/i);
 });

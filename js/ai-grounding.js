@@ -1,5 +1,6 @@
 /*
- * EmploStart Phase 4: $0 Free-Tier AI Adapter & Strict Zero-Hallucination Grounding Validator
+ * EmploStart Phase 4 (Experimental Grounding Helper): $0 Free-Tier AI Adapter & Strict Zero-Hallucination Validator
+ * Note: Primary Alpha conversational routing is handled by js/ai-router.js; this module remains isolated for grounded bullet checks.
  * Supports: Groq Free Tier, Google Gemini AI Studio Free Tier, Local Ollama ($0 offline)
  * Every AI suggestion must cite a verbatim source_quote and introduce zero fabricated numbers/metrics.
  * Falls back automatically to deterministic EmploStartPilot outputs.
@@ -18,8 +19,8 @@
     gemini_free: {
       id: 'gemini_free',
       label: 'Google Gemini Free Tier ($0)',
-      endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
-      model: 'gemini-2.5-flash',
+      endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
+      model: 'gemini-3.5-flash-lite',
       requiresKey: true
     },
     ollama_local: {

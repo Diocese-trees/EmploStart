@@ -57,19 +57,19 @@
 
 ## What Works Today
 
-- **Encrypted Offline-First Vault (`$0`)**: Stores data locally in IndexedDB encrypted with WebCrypto `AES-GCM-256` (`PBKDF2`, 100k iterations), paired with an offline PWA Service Worker (`sw.js`) and `Shared PC` auto-wipe toggle.
+- **Local-First Vault & Optional WebCrypto Backup (`$0`)**: Stores working state locally in browser `localStorage` (`emplostart_vault_v2`) and supports offline IndexedDB backup envelopes encrypted via WebCrypto `AES-GCM-256` (`PBKDF2`, 100k iterations) using a user passphrase or per-browser random key (no fixed repo passphrase, no silent plaintext fallback), paired with an offline PWA Service Worker (`sw.js`) and `Shared PC` auto-wipe toggle.
 - **Dual-Mode Auth & Optional `$0` Sync (`js/auth-sync.js`)**: Runs `Local · Offline Ready` with zero forced login, plus an interactive `#mode-badge` modal for optional Supabase Free Tier sync or one-click `.json` local vault export.
-- **Zero-Scraping File Ingestion (`js/profile-ingestor.js`)**: Extracts `.docx` (native ZIP + XML), `.pdf` (including `FlateDecode` streams), `.csv` portfolios, `.txt`/`.md`, and official **LinkedIn Profile PDF** exports into one canonical `CandidateProfile` JSON schema with line/row citations.
+- **Zero-Scraping Browser File Ingestion (`js/profile-ingestor.js`)**: Parses `.docx` (native ZIP + XML), `.pdf` (including `FlateDecode` streams), `.csv` portfolios, `.txt`/`.md`, and official **LinkedIn Profile PDF** exports inside the browser by default (zero automatic upload to `/api/parse`), producing one canonical `CandidateProfile` JSON schema with line/row citations.
 - **Pilot v1 Live Modules & Gamified Quest (`js/pilot-v1.js`)**: Covers **ATS Analyzer**, **Master CV Builder**, **LinkedIn SMO Audit**, **LinkedIn Content Pillars** (4 pillars), and **LinkedIn Content Types** (4 formats), tracked by the 4-step `#pilot-quest-strip` readiness bar.
 - **Interactive Model Context Builder (`js/context-manager.js`)**: Feed context via custom details, file uploads (PDF/DOCX/CSV), or a 4-question mini-questionnaire, and delete any entry or wipe all model context on command.
-- **`$0` Multi-Provider AI Router & Gemini Conversation (`js/ai-router.js`, `js/ai-grounding.js`)**: Priority route across `deterministic` (offline) -> `ollama_local` (`$0` offline) -> `groq_free` -> `openrouter_free` -> `gemini_free` (`gemini-2.5-flash` multi-turn conversation), enforcing `source_quote` grounding and blocking unverified numbers.
+- **`$0` Multi-Provider AI Router & Gemini Conversation (`js/ai-router.js`, `js/ai-grounding.js`)**: Priority route across `deterministic` (offline) -> `ollama_local` (`$0` offline) -> `groq_free` -> `openrouter_free` -> `gemini_free` (`gemini-3.5-flash-lite` multi-turn conversation), enforcing `source_quote` grounding and blocking unverified numbers.
 - **Separate Explainer Page & PDF Manual**: Dedicated explainer at [`what-is-emplostart.html`](what-is-emplostart.html) and compiled PDF manual at [`docs/EmploStart-User-Manual.pdf`](docs/EmploStart-User-Manual.pdf).
 
 ---
 
 ## Tool Stack
 
-- **Frontend & PWA**: Vanilla ES Modules, Brand Kit 2026 CSS Design Tokens (`Outfit` + `Plus Jakarta Sans`), Service Worker (`sw.js`), Web Manifest (`manifest.webmanifest`)
+- **Frontend & PWA**: Classic `<script defer>` browser modules attached to `window` (zero bundler required), Brand Kit 2026 CSS Design Tokens (`Outfit` + `Plus Jakarta Sans`), Service Worker (`sw.js`), Web Manifest (`manifest.webmanifest`)
 - **Offline Storage & Security**: IndexedDB + WebCrypto (`AES-GCM-256`), `sessionStorage`-only AI keys, automatic PII redaction (`[REDACTED_EMAIL]`, `[REDACTED_PHONE]`, `[REDACTED_ID]`), `gitleaks` CI secret scanning
 - **Local Parsers**: Zero-dependency binary `.docx` ZIP/XML extractor, `.pdf` / `FlateDecode` stream parser, RFC-4180 `.csv` parser, and LinkedIn Profile PDF normalizer
 - **Optional `$0` Sync & AI**: Supabase Free Tier SQL + RLS (`supabase/migrations/20261214_0001_emplostart_phase1.sql`), Google Gemini Free API, Groq Free Tier, OpenRouter Free, and Local Ollama

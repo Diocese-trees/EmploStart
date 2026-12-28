@@ -1,12 +1,32 @@
 import { z } from 'zod';
 import { readJsonBody, redactSensitiveData, sendJson } from './_shared.js';
 
+const GEMINI_MODEL = process.env.EMPLOSTART_GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent';
+
+const rateBuckets = new Map();
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX_REQUESTS = 20;
+
+function checkRateLimit(clientIp) {
+  const now = Date.now();
+  const key = String(clientIp || 'unknown');
+  const entry = rateBuckets.get(key);
+  if (!entry || now - entry.start > RATE_WINDOW_MS) {
+    rateBuckets.set(key, { start: now, count: 1 });
+    return true;
+  }
+  if (entry.count >= RATE_MAX_REQUESTS) return false;
+  entry.count += 1;
+  return true;
+}
+
 const AiRequestSchema = z.object({
   message: z.string().min(1).max(8000),
   contextText: z.string().max(12000).optional().default(''),
   provider: z.enum(['auto', 'gemini_free', 'groq_free', 'openrouter_free', 'hf_free']).optional().default('auto'),
   redactPii: z.boolean().optional().default(true),
-  allowServerKey: z.boolean().optional().default(true)
+  allowServerKey: z.boolean().optional().default(false)
 });
 
 function pickServerProvider(preferred) {
@@ -14,7 +34,8 @@ function pickServerProvider(preferred) {
     {
       id: 'gemini_free',
       key: process.env.GEMINI_API_KEY || '',
-      endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent'
+      endpoint: GEMINI_ENDPOINT,
+      model: GEMINI_MODEL
     },
     {
       id: 'groq_free',
@@ -48,12 +69,12 @@ export async function runServerAi(input, fetchFn = globalThis.fetch) {
   const safeMsg = reqData.redactPii ? redactSensitiveData(reqData.message) : reqData.message;
   const safeCtx = reqData.redactPii ? redactSensitiveData(reqData.contextText) : reqData.contextText;
 
-  if (!reqData.allowServerKey || process.env.EMPLOSTART_ALLOW_SERVER_AI === 'false') {
+  if (process.env.EMPLOSTART_ALLOW_SERVER_AI !== 'true' || !reqData.allowServerKey) {
     return {
       ok: true,
       mode: 'deterministic',
       redacted: reqData.redactPii,
-      reply: 'Server API key is turned Off. Running deterministically in local mode.'
+      reply: 'Server API key is disabled by deployment policy or local toggle. Running deterministically in local mode.'
     };
   }
 
@@ -75,10 +96,8 @@ export async function runServerAi(input, fetchFn = globalThis.fetch) {
     let bodyObj;
 
     if (provider.id === 'gemini_free') {
-      const isExpressKey = provider.key.startsWith('AQ.');
-      url = isExpressKey
-        ? ('https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(provider.key))
-        : (provider.endpoint + '?key=' + encodeURIComponent(provider.key));
+      url = provider.endpoint;
+      headers['x-goog-api-key'] = provider.key;
       bodyObj = {
         systemInstruction: {
           parts: [{
@@ -139,6 +158,19 @@ export async function runServerAi(input, fetchFn = globalThis.fetch) {
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return sendJson(res, 405, { ok: false, error: 'Method Not Allowed' });
+  }
+  const requiredToken = process.env.EMPLOSTART_SERVER_AI_TOKEN || '';
+  if (requiredToken) {
+    const authHeader = String(req.headers?.authorization || '');
+    const bearer = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    const tokenHeader = String(req.headers?.['x-emplostart-ai-token'] || '').trim();
+    if (bearer !== requiredToken && tokenHeader !== requiredToken) {
+      return sendJson(res, 401, { ok: false, error: 'Unauthorized server AI request' });
+    }
+  }
+  const clientIp = req.headers?.['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown';
+  if (!checkRateLimit(clientIp)) {
+    return sendJson(res, 429, { ok: false, error: 'Server AI rate limit exceeded' });
   }
   try {
     const body = await readJsonBody(req);

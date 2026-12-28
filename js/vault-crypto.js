@@ -33,10 +33,14 @@
   }
 
   async function deriveKey(passphrase, saltBytes) {
+    var cleanPass = typeof passphrase === 'string' ? passphrase.trim() : '';
+    if (!cleanPass) {
+      throw new Error('A non-empty passphrase is required for AES-GCM-256 vault encryption');
+    }
     var enc = new TextEncoder();
     var baseKey = await root.crypto.subtle.importKey(
       'raw',
-      enc.encode(String(passphrase || 'emplostart-local-device')),
+      enc.encode(cleanPass),
       'PBKDF2',
       false,
       ['deriveKey']
@@ -53,7 +57,7 @@
   async function encryptVaultPayload(data, passphrase) {
     var json = JSON.stringify(data || {});
     if (!hasWebCrypto()) {
-      return { alg: 'plain-fallback', payload: json, updatedAt: new Date().toISOString() };
+      throw new Error('WebCrypto AES-GCM-256 is unavailable in this browser context; cannot encrypt vault');
     }
     var salt = root.crypto.getRandomValues(new Uint8Array(16));
     var iv = root.crypto.getRandomValues(new Uint8Array(12));
@@ -75,7 +79,7 @@
   async function decryptVaultPayload(envelope, passphrase) {
     if (!envelope || typeof envelope !== 'object') return null;
     if (envelope.alg === 'plain-fallback') {
-      return JSON.parse(envelope.payload);
+      throw new Error('Legacy plain-fallback envelope detected; use migrateLegacyEnvelope() to inspect or re-encrypt');
     }
     if (envelope.alg !== 'AES-GCM-256' || !hasWebCrypto()) {
       throw new Error('Unsupported or unavailable vault decryption mode');
@@ -129,9 +133,30 @@
     });
   }
 
+  async function migrateLegacyEnvelope(envelope, newPassphrase) {
+    if (!envelope || typeof envelope !== 'object') throw new Error('Invalid legacy envelope');
+    var data = null;
+    if (envelope.alg === 'plain-fallback') {
+      data = JSON.parse(envelope.payload);
+    } else if (envelope.alg === 'AES-GCM-256') {
+      var salt = fromBase64(envelope.salt);
+      var iv = fromBase64(envelope.iv);
+      var cipher = fromBase64(envelope.payload);
+      var enc = new TextEncoder();
+      var legacyKey = await root.crypto.subtle.importKey('raw', enc.encode('emplostart-local-device'), 'PBKDF2', false, ['deriveKey']);
+      var derived = await root.crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: 100000, hash: 'SHA-256' }, legacyKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      var plainBuf = await root.crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, derived, cipher);
+      data = JSON.parse(new TextDecoder().decode(plainBuf));
+    } else {
+      throw new Error('Unsupported legacy envelope format');
+    }
+    return encryptVaultPayload(data, newPassphrase);
+  }
+
   var api = {
     encryptVaultPayload: encryptVaultPayload,
     decryptVaultPayload: decryptVaultPayload,
+    migrateLegacyEnvelope: migrateLegacyEnvelope,
     saveOfflineVault: saveOfflineVault,
     loadOfflineVault: loadOfflineVault
   };

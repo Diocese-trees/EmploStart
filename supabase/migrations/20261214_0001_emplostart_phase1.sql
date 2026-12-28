@@ -25,7 +25,7 @@ create table if not exists public.pilot_runs (
   module_key text not null check (module_key in ('ats', 'master_cv', 'linkedin_smo', 'linkedin_pillars', 'linkedin_types')),
   input_summary jsonb not null default '{}'::jsonb,
   output_json jsonb not null default '{}'::jsonb,
-  ai_mode text not null default 'deterministic' check (ai_mode in ('deterministic', 'groq_free', 'gemini_free', 'ollama_local')),
+  ai_mode text not null default 'deterministic' check (ai_mode in ('deterministic', 'groq_free', 'openrouter_free', 'hf_free', 'gemini_free', 'ollama_local')),
   created_at timestamptz not null default now()
 );
 
