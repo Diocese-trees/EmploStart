@@ -3285,8 +3285,31 @@
     saveInterviewDraft: saveInterviewDraft
   };
 
+  function bindSidebarCollapse() {
+    var btn = document.getElementById('v4-sidebar-collapse-btn');
+    if (!btn) return;
+    function apply(collapsed) {
+      document.body.classList.toggle('v4-sidebar-collapsed', collapsed);
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+      btn.textContent = collapsed ? '»' : '«';
+    }
+    var saved = false;
+    try { saved = localStorage.getItem('emplostart:v4_sidebar_collapsed') === '1'; } catch (_e) {}
+    apply(saved);
+    btn.addEventListener('click', function () {
+      var next = !document.body.classList.contains('v4-sidebar-collapsed');
+      apply(next);
+      try { localStorage.setItem('emplostart:v4_sidebar_collapsed', next ? '1' : '0'); } catch (_e) {}
+    });
+  }
+
   if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-    else init();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { init(); bindSidebarCollapse(); });
+    } else {
+      init();
+      bindSidebarCollapse();
+    }
   }
 })(typeof window !== 'undefined' ? window : globalThis);

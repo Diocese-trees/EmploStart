@@ -3953,3 +3953,49 @@ html[data-theme="dark"] .v4-chat-compose input {
 
 
 
+
+/* ---------------------------------------------------------------- v0.045b Polish: Collapsible Sidebar & Splash Timing */
+.v4-collapse-btn {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0 6px;
+  margin-left: auto;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+@media (min-width: 960px) {
+  body.v4-sidebar-collapsed {
+    --v4-sidebar-w: 64px;
+  }
+  body.v4-sidebar-collapsed .desktop-sidebar .v4-logo-btn,
+  body.v4-sidebar-collapsed .desktop-sidebar .v4-nav-label,
+  body.v4-sidebar-collapsed .desktop-sidebar .v4-nav-btn span,
+  body.v4-sidebar-collapsed .desktop-sidebar .v4-nav-meta,
+  body.v4-sidebar-collapsed .desktop-sidebar .v4-sidebar-footer {
+    display: none;
+  }
+  body.v4-sidebar-collapsed .v4-sidebar-brand {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  body.v4-sidebar-collapsed .v4-collapse-btn {
+    margin-left: 0;
+  }
+  body.v4-sidebar-collapsed .v4-nav-btn {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+.v4-splash-card {
+  animation: v4FadeRise 680ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v4-splash-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

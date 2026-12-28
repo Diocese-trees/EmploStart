@@ -73,7 +73,7 @@
 - **Offline Storage & Security**: IndexedDB + WebCrypto (`AES-GCM-256`), `sessionStorage`-only AI keys, automatic PII redaction (`[REDACTED_EMAIL]`, `[REDACTED_PHONE]`, `[REDACTED_ID]`), `gitleaks` CI secret scanning
 - **Local Parsers**: Zero-dependency binary `.docx` ZIP/XML extractor, `.pdf` / `FlateDecode` stream parser, RFC-4180 `.csv` parser, and LinkedIn Profile PDF normalizer
 - **Optional `$0` Sync & AI**: Supabase Free Tier SQL + RLS (`supabase/migrations/20261214_0001_emplostart_phase1.sql`), Google Gemini Free API, Groq Free Tier, OpenRouter Free, and Local Ollama
-- **Contract & QA**: OpenAPI 3.1 (`docs/openapi-sync-v1.yaml`), Node native test runner (`npm test`, 108 tests including `tests/stress-demo.test.mjs`), 3-viewport E2E smoke test, and versioned changelog ([`CHANGELOG.md`](CHANGELOG.md), [`changelog/v0.03/`](changelog/v0.03/README.md))
+- **Contract & QA**: OpenAPI 3.1 (`docs/openapi-sync-v1.yaml`), Node native test runner (`npm test`, 108 tests including `tests/stress-demo.test.mjs`), 3-viewport E2E smoke test, backup funnel (`tools/backup-funnel.ps1`), and versioned changelog ([`CHANGELOG.md`](CHANGELOG.md), [`changelog/v0.045b/`](changelog/v0.045b/README.md))
 
 ---
 
