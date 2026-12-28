@@ -3999,3 +3999,37 @@ html[data-theme="dark"] .v4-chat-compose input {
     transform: none;
   }
 }
+
+/* ---------------------------------------------------------------- Unified 3-Radius Geometry System & Splash Tagline */
+:root {
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-chip: 4px;
+}
+.v4-splash-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+}
+.v4-splash-tagline {
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  animation: v4FadeRise 720ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+.card, .v4-biz-card, .v4-res-card, .v4-video-card, .v4-profile-card-3d, .v4-chart-card {
+  border-radius: var(--radius-card) !important;
+}
+.btn, input:not([type="checkbox"]):not([type="radio"]), select, textarea, .v4-collapse-btn, .v4-nav-btn {
+  border-radius: var(--radius-control) !important;
+}
+.badge, .tbd-badge, .v4-nav-meta, .v4-chip {
+  border-radius: var(--radius-chip) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v4-splash-tagline {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
