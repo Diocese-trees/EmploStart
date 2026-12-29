@@ -5,6 +5,7 @@
   "description": "EmploStart: a free method against structural unemployment, local by default with opt-in AI.",
   "type": "module",
   "scripts": {
+    "start": "node server.mjs",
     "test": "node --test tests/*.test.mjs tests/check-*.mjs",
     "serve": "python3 -m http.server 8080",
     "mirrors": "node tools/generate-prompt-mirrors.mjs"
