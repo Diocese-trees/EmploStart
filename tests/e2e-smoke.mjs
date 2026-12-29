@@ -26,6 +26,11 @@ function startStaticServer(dir) {
   return new Promise((resolve) => {
     const srv = http.createServer((req, res) => {
       let cleanUrl = decodeURIComponent((req.url || '/').split('?')[0]);
+      if (cleanUrl === '/api/health') {
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, geminiAvailable: false, model: null }));
+        return;
+      }
       if (cleanUrl === '/') cleanUrl = '/index.html';
       const target = path.join(dir, cleanUrl.replace(/^\/+/, ''));
       if (!target.startsWith(dir) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
